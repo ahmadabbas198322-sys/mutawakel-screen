@@ -576,11 +576,12 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 /* live TV in the card area */
 #tvWrap{display:none}
 #stage.card.tv #card{display:none!important}
-#stage.card.tv #tvWrap{display:block;flex:1;margin:26px 40px 20px;background:#000;position:relative;border:3px solid var(--bar);min-height:0;z-index:6}
-#stage.land.card.tv #tvWrap{grid-area:card;margin:30px 20px 30px 34px;align-self:center;height:auto;aspect-ratio:16/9;flex:none}
+#stage.card.tv #tvWrap{display:flex;align-items:center;justify-content:center;flex:1;margin:26px 40px 20px;min-height:0;z-index:6}
+#tvIn{position:relative;background:#000;border:3px solid var(--bar);width:100%;aspect-ratio:16/9}
+#stage.land.card.tv #tvWrap{grid-area:card;margin:40px 30px 40px 40px;align-self:stretch}
 #stage.land.pro #dates .day{font-size:54px;white-space:nowrap}#stage.land.pro #dates{padding:0 20px}
 #stage.card.tv #nightDim{display:none}
-#tvV{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#tvV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #tvName{position:absolute;top:18px;right:22px;padding:6px 20px;border-radius:30px;background:rgba(0,0,0,.55);color:#fff;font:700 30px var(--uiFont,'Tajawal'),sans-serif}
 #tvName::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#e53935;margin-left:10px;vertical-align:middle;box-shadow:0 0 8px #e53935}
 #tvSt{position:absolute;left:0;right:0;bottom:50%;text-align:center;color:#ddd;font:600 34px var(--uiFont,'Tajawal'),sans-serif}
@@ -599,7 +600,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
    </div>
    <div id="nextLine"></div>
    <div id="card"><div class="ck" id="cardKind"></div><div class="cb" id="cardBody"></div><div class="cs" id="cardSrc"></div></div>
-   <div id="tvWrap"><video id="tvV" playsinline webkit-playsinline preload="none"></video><div id="tvName"></div><div id="tvSt"></div></div>
+   <div id="tvWrap"><div id="tvIn"><video id="tvV" playsinline webkit-playsinline preload="none"></video><div id="tvName"></div><div id="tvSt"></div></div></div>
    <div id="tbl">
    <div id="thead"><div>الأذان<small>Azan</small></div><div>الصلاة<small>Prayer</small></div><div>الإقامة<small>Iqama</small></div></div>
    <div id="rows"></div>
@@ -1328,7 +1329,10 @@ function tvLoad(){ const v=$('tvV'), us=tvUrls(TV.on); if(!us.length) return; co
     h.on(Hls.Events.ERROR,(e,d)=>{ if(d&&d.fatal){ tvNext(); } }); }
   else v.src=u;
   TV.last=-1; TV.lt=Date.now(); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); }
-function tvWatch(){ if(!TV.on||TV.paused) return; const v=$('tvV');
+function tvFit(){ const v=$('tvV'), w=$('tvWrap'), b=$('tvIn'); const r=(v.videoWidth&&v.videoHeight)? v.videoWidth/v.videoHeight : 16/9;
+  const W=w.clientWidth, Hh=w.clientHeight; if(!W||!Hh) return; let bw=W, bh=W/r; if(bh>Hh){ bh=Hh; bw=Hh*r; }
+  const k=Math.round(bw)+'x'+Math.round(bh); if(b._k!==k){ b._k=k; b.style.aspectRatio='auto'; b.style.width=Math.round(bw)+'px'; b.style.height=Math.round(bh)+'px'; } }
+function tvWatch(){ tvFit(); if(!TV.on||TV.paused) return; const v=$('tvV');
   if(v.currentTime!==TV.last){ TV.last=v.currentTime; TV.lt=Date.now(); if(v.currentTime>0){ $('tvSt').textContent=''; TV.retry=0; } }
   else if(Date.now()-TV.lt>25000){ TV.lt=Date.now(); tvNext(); } }
 /* called every tick: shows the channel in the card area unless held for the adhan */
