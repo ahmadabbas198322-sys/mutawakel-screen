@@ -131,6 +131,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #tickTrack{position:absolute;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;
   font-family:'Amiri',serif;font-size:50px;will-change:transform}
 #tickTrack span.sep{opacity:.55;margin:0 34px}
+#tickTrack .tc{display:flex;align-items:center;flex:none;white-space:nowrap}
+#clock,#bottom,#nextLine{will-change:transform;contain:layout paint}
 
 /* overlays */
 .ov{position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5}
@@ -865,7 +867,7 @@ function qSources(n){ const r=RECS[S.rec]||RECS.ghamdi, out=[]; if(DLP[S.rec]){ 
 function qLoad(){ const a=qAudio(), n=Q.list[Q.i]; Q.src=qSources(n); Q.k=0; a.src=Q.src[0]; try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} npShow(); }
 function qSrcFail(){ if(!Q) return; Q.k++; if(Q.k<Q.src.length){ QA.src=Q.src[Q.k]; try{QA.play().catch(()=>{})}catch(e){} } else { Q.err=true; npShow(); setTimeout(qNext,15000); } }
 function qNext(){ if(!Q) return; Q.i++; Q.err=false; if(Q.i>=Q.list.length){ Q=null; npShow(); return; } qLoad(); }
-function qStop(){ Q=null; DK=null; if(DKA){ try{DKA.pause()}catch(e){} DKA.removeAttribute('src'); } if(QA){ try{QA.pause()}catch(e){} QA.removeAttribute('src'); } npShow(); cardShownIdx=-1; const st=$('stage'); st.classList.remove('card','dk'); setTimeout(()=>{lastRowsKey=''; if(!tickAnim||tickAnim.playState!=='running') buildTicker();},50); }
+function qStop(){ Q=null; DK=null; if(DKA){ try{DKA.pause()}catch(e){} DKA.removeAttribute('src'); } if(QA){ try{QA.pause()}catch(e){} QA.removeAttribute('src'); } npShow(); cardShownIdx=-1; const st=$('stage'); st.classList.remove('card','dk'); setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
 function qPlay(key){ const p=PL[key]; if(!p) return; qStop();
   if(p.d){ DK={key, d:p.d, list:ADHKAR[p.d], i:0, until:0}; dkShow(); npShow(); return; }
   Q={key, list:p.s.slice(), i:0}; qLoad(); }
@@ -1129,8 +1131,8 @@ function cardTick(state,next,t,today,inSun){
         if(cardShownIdx!==key){ cardShownIdx=key; showCard(it); } }
       return;
     }
-    if(st0.classList.contains('iqc')){ st0.classList.remove('card','iqc'); cardShownIdx=-1; setTimeout(()=>{lastRowsKey=''; if(!tickAnim||tickAnim.playState!=='running') buildTicker();},50); }
-  } else if(st0.classList.contains('iqc')){ st0.classList.remove('card','iqc'); cardShownIdx=-1; setTimeout(()=>{lastRowsKey=''; if(!tickAnim||tickAnim.playState!=='running') buildTicker();},50); }
+    if(st0.classList.contains('iqc')){ st0.classList.remove('card','iqc'); cardShownIdx=-1; setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
+  } else if(st0.classList.contains('iqc')){ st0.classList.remove('card','iqc'); cardShownIdx=-1; setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
   if(prepWindow(state,t)){
     const x = state.mode==='iqama'? state.x : (today.list.find(p=>p.az.getTime()<=t&&p.k!=='sunrise')? [...today.list].reverse().find(p=>p.az.getTime()<=t) : today.list[0]);
     const st=$('stage'); if(!st.classList.contains('card')) st.classList.add('card');
@@ -1148,7 +1150,7 @@ function cardTick(state,next,t,today,inSun){
     if(real<cardForce){ on=true; idx=Math.floor(t/cyc)+1; }
     else { on=(t%cyc)<dur; idx=Math.floor(t/cyc); }
   }
-  const st=$('stage'); if(st.classList.contains('card')!==on){ st.classList.toggle('card',on); if(!on) setTimeout(()=>{lastRowsKey=''; if(!tickAnim||tickAnim.playState!=='running') buildTicker();},50); }
+  const st=$('stage'); if(st.classList.contains('card')!==on){ st.classList.toggle('card',on); if(!on) setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
   if(!on) return;
   const items=cardItems(kNow(),t,today); if(!items.length) return;
   const i=idx%items.length;
@@ -1238,14 +1240,26 @@ function itemHtml(it){
   return `<span>${esc(it.x)}</span>`;
 }
 function buildTicker(){
-  const tr=$('tickTrack'), items=tickerItems();
-  const seg=items.map(itemHtml).join('<span class="sep">۞</span>')+'<span class="sep">۞</span>';
-  tr.innerHTML=seg+seg; tr.style.direction='rtl';
-  if(tickAnim) tickAnim.cancel();
+  /* rolling window: only two small chunks live in the track at a time, so the moving layer stays small
+     and the compositor can scroll it smoothly on weak TV GPUs (a track holding every item was tens of
+     thousands of px wide and stuttered every time the clock updated) */
+  const tr=$('tickTrack'); tickItems=tickerItems(); if(!tickItems.length) return;
+  if(tickAnim){ tickAnim.onfinish=null; tickAnim.cancel(); tickAnim=null; }
+  if(tickIdx>=tickItems.length) tickIdx=0;
+  tickA=tickChunk(); tickB=tickChunk(); tickRun(tr);
+}
+let tickItems=[],tickIdx=0,tickA='',tickB='';
+function tickChunk(){ let h='',n=0,len=0; const N=tickItems.length;
+  while(n<N && (n<2 || len<260)){ const it=tickItems[tickIdx%N]; tickIdx=(tickIdx+1)%N; h+=itemHtml(it)+'<span class="sep">۞</span>'; len+=String(it.x||'').length; n++; }
+  return '<span class="tc">'+h+'</span>'; }
+function tickRun(tr){
+  tr.innerHTML=tickA+tickB; tr.style.direction='rtl'; tr.style.right='0';
   requestAnimationFrame(()=>{
-    const half=tr.scrollWidth/2; if(!half){ setTimeout(buildTicker,1500); return; }  /* hidden (e.g. behind a card): try again shortly */
-    tr.style.right='0';
-    tickAnim=tr.animate([{transform:`translateX(0)`},{transform:`translateX(${half}px)`}],{duration:half/S.tickSpeed*1000,iterations:Infinity});
+    const a=tr.firstElementChild, w=a?a.getBoundingClientRect().width/(window._stageScale||1):0;
+    const w2=a?a.offsetWidth:0; const dist=w2||w;
+    if(!dist){ setTimeout(buildTicker,1500); return; }
+    tickAnim=tr.animate([{transform:'translateX(0)'},{transform:`translateX(${dist}px)`}],{duration:dist/S.tickSpeed*1000,iterations:1,fill:'forwards'});
+    tickAnim.onfinish=()=>{ tickA=tickB; tickB=tickChunk(); if(tickAnim){tickAnim.onfinish=null;} const old=tickAnim; tickAnim=null; tickRun(tr); try{old&&old.cancel()}catch(e){} };
   });
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
