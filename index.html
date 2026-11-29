@@ -413,7 +413,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-widget .dg{flex:1;direction:ltr;gap:0}
 #stage.th-widget .dg .w1,#stage.th-widget .dg .w2{font-size:150px;font-weight:800;line-height:.86;letter-spacing:4px;color:#d9dde8}
 #stage.th-widget .dg .w2{background:linear-gradient(180deg,#c7ccd9 0%,rgba(199,204,217,.12) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#stage.th-widget .dg .wd{font-size:34px;font-weight:700;color:#aeb5c7;margin-top:14px;letter-spacing:2px}
+#stage.th-widget .dg .wd{display:none}
+#stage.th-widget .dg{padding-top:10px;overflow:hidden}
 #stage.th-widget #dates{height:140px;margin:16px 40px 0;border-radius:44px;padding:0 50px}
 #stage.th-widget #dates .day{font-family:'Aref Ruqaa',serif;font-size:118px;line-height:1;background:linear-gradient(180deg,#fff,#c3c9d8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px 18px}
 #stage.th-widget #dates .dl{font-size:42px;color:#c9cfdc}
@@ -1369,7 +1370,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1795965575';
+(function(){ if(window.ANDROID_TV) return; var V='1795970507';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
