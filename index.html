@@ -630,6 +630,17 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.land.th-flip2 #dates .day{font-size:54px;white-space:nowrap}
 
 #stage.th-flip2{--cardHl:#c0392b}#stage.th-wood{--cardHl:#8a3d0c}#stage.fcal{--cardHl:#e53935}
+
+#cd .fl.cdf{--w:.74em;--h:1.16em;--fz:1em;display:inline-block;vertical-align:middle;margin:0 .05em;border-radius:12px}
+#cd .fl.cdf .fa,#cd .fl.cdf .fu{border-radius:12px 12px 0 0}#cd .fl.cdf .fb,#cd .fl.cdf .fd{border-radius:0 0 12px 12px}
+#cd .fl.cdf b{font-size:1em}
+#cd .fl.cdf::before{left:-3px;right:-3px;height:10px;margin-top:-5px}
+#cd .cc{font-style:normal;display:inline-block;vertical-align:middle;margin:0 .04em;transform:translateY(-.06em)}
+#stage.th-flip #cd .cc{color:#ffb547}
+#stage.th-flip2 #cd .fl.cdf .fa,#stage.th-flip2 #cd .fl.cdf .fu{background:linear-gradient(180deg,#45474d,#3a3c41)}
+#stage.th-flip2 #cd .fl.cdf .fb,#stage.th-flip2 #cd .fl.cdf .fd{background:linear-gradient(180deg,#34363a,#2c2e32)}
+#stage.th-flip2 #cd .fl.cdf{box-shadow:0 0 0 3px #26282c}
+#stage.th-flip2 #cd .fl.cdf b{color:#fafafa}#stage.th-flip2 #cd .cc{color:#26282c}
 </style>
 </head>
 <body>
@@ -1020,6 +1031,12 @@ function calTick(now){ if(!_cal) calBuild(); const hj=hijri(now), anim=!document
   const h=now.getHours()%12, m=now.getMinutes(), s=now.getSeconds();
   $('cH').setAttribute('transform',`rotate(${h*30+m*.5} 100 100)`); $('cM').setAttribute('transform',`rotate(${m*6+s*.1} 100 100)`); $('cS').setAttribute('transform',`rotate(${s*6} 100 100)`);
   const dt=String(fmtT(now)); const e=$('cDT'); if(e.textContent!==dt) e.textContent=dt; }
+
+/* flip themes: countdown digits flip like the clock */
+function CD(x){ x=String(x); if(S.theme==='flip'||S.theme==='flip2') cdTiles(x); else { const e=$('cd'); if(e._tk){ e._tk=''; delete _w['cdh']; } H('cd',digits(x)); } }
+function cdTiles(x){ const e=$('cd'), pat=x.replace(/\d/g,'0')+S.theme; delete _w['cdh'];
+  if(e._tk!==pat){ e._tk=pat; e.innerHTML=x.split('').map(c=>/\d/.test(c)?'<div class="fl cdf"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>':`<i class="cc">${c}</i>`).join(''); e._fl=[...e.querySelectorAll('.fl')]; }
+  const ds=x.replace(/\D/g,''); const anim=!document.hidden; e._fl.forEach((t,i)=>flSet(t,ds[i],anim)); }
 /* write to the screen only when something changed, so the moving ticker is never disturbed */
 const _w={};
 function _set(id,k,v,f){ const key=id+k; if(_w[key]===v) return; _w[key]=v; f($(id),v); }
@@ -1056,7 +1073,7 @@ function tick(){
   renderRows(today,hiKey);
   $('bottom').classList.toggle('wide', !iqm);
   if(iqm){
-    H('cdLbl','الإقامة بعد<small>Iqama after</small>'); H('cd',digits(fmtDur(state.left))); C('cd','num iqm');
+    H('cdLbl','الإقامة بعد<small>Iqama after</small>'); CD((fmtDur(state.left))); C('cd','num iqm');
     H('cdLbl','الإقامة بعد<small>Iqama after</small>');
     F('cd','150px');
   } else {
@@ -1065,7 +1082,7 @@ function tick(){
     const target = toSun? sr : next.az.getTime();
     H('cdLbl',toSun ? 'المتبقي على الشروق<small>Time to Sunrise</small>'
                                  : `المتبقي على أذان ${next.n}<small>Time to next Azan</small>`);
-    H('cd',digits(fmtDur(target-t,true))); C('cd','num');
+    CD((fmtDur(target-t,true))); C('cd','num');
     F('cd','172px');
   }
   // clock area: countdown for the last minute, then hold at 0
@@ -1075,7 +1092,7 @@ function tick(){
   if(S.theme==='wood'){ try{rollTick(now)}catch(e){} }
   if(S.theme==='flipcal'||S.theme==='flipcal2'){ try{calTick(now)}catch(e){} }
   H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); D('ss',S.showSec?'':'none');
-  if(lastMin){ H('cd',digits(state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
+  if(lastMin){ CD((state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
   cardTick(state,next,t,today,inSun);
   // overlays
   const showIq = state.mode==='iqama' && S.fullIqama && state.left<=60000*1 ;
@@ -1616,7 +1633,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1795990636';
+(function(){ if(window.ANDROID_TV) return; var V='1795991482';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
