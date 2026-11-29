@@ -814,7 +814,7 @@ function applyLook(){
   const useImg=S.nameMode!=='text'; $('nameImg').style.display=useImg?'':'none'; nm.style.display=useImg?'none':'';
   st.setProperty('--nameMask','url('+(S.nameImg||NAME_IMG)+')'); st.setProperty('--nsc',(S.nameImgScale||100)/100); st.setProperty('--brandMask','url('+BRAND_VEC+')');
   $('ss').style.display=S.showSec?'':'none';
-  fitName(); layout(); buildTicker(); try{fitCard()}catch(e){}
+  fitName(); layout(); buildTicker(); setTimeout(()=>{try{fitCard()}catch(e){}},60);
 }
 function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
 /* any calligraphy image (dark ink on white, or transparent PNG) -> trimmed transparent mask, so it takes the theme colour */
@@ -1137,7 +1137,7 @@ function cardTick(state,next,t,today,inSun){
     if(real<cardForce){ on=true; idx=Math.floor(t/cyc)+1; }
     else { on=(t%cyc)<dur; idx=Math.floor(t/cyc); }
   }
-  const st=$('stage'); if(st.classList.contains('card')!==on){ st.classList.toggle('card',on); if(!on) setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
+  const st=$('stage'); if(st.classList.contains('card')!==on){ st.classList.toggle('card',on); if(on) setTimeout(()=>{try{fitCard()}catch(e){}},40); if(!on) setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
   if(!on) return;
   const items=cardItems(kNow(),t,today); if(!items.length) return;
   const i=idx%items.length;
@@ -1185,6 +1185,7 @@ function showCard(it){
 }
 function fitCard(){
   const box=$('cardBody'), inner=box.firstElementChild; if(!inner) return;
+  if(!$('stage').classList.contains('card')||box.clientHeight<200){ box.style.fontSize=''; return; }
   let fs = $('stage').classList.contains('land')?84:96;
   for(;fs>30;fs-=3){ box.style.fontSize=fs+'px'; if(inner.offsetHeight<=box.clientHeight-30 && inner.scrollWidth<=box.clientWidth) break; }
 }
@@ -1536,7 +1537,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1795984289';
+(function(){ if(window.ANDROID_TV) return; var V='1795984540';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
