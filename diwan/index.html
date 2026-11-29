@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شاشة الديوانيات</title>
-<link href="fonts/fonts.css" rel="stylesheet"><script>window.ANDROID_TV=true;</script><style>#ticker{contain:strict}#tickTrack{will-change:transform}</style>
+<link href="fonts/fonts.css" rel="stylesheet"><script>window.ANDROID_TV=true;</script><style>#ticker{contain:strict}#tickTrack{will-change:transform}</style><script src="hls.min.js" defer></script>
 <style>
 :root{
   --bg:#f4f6fa; --bg2:#e9edf5; --pattern:rgba(30,50,110,.10);
@@ -572,6 +572,17 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-wood.card #card{background:rgba(255,248,236,.72);border:0;box-shadow:0 14px 30px rgba(60,35,10,.3)}
 #stage.th-wood #card .ck{background:#3b2616;color:#f3e2c4}
 #stage.th-wood #card .rh{color:#8a3d0c}#stage.th-wood #card .cb,#stage.th-wood #card .rb{color:#2e1d0f}#stage.th-wood #card .cs{color:#6b4a2b}
+
+/* live TV in the card area */
+#tvWrap{display:none}
+#stage.card.tv #card{display:none!important}
+#stage.card.tv #tvWrap{display:block;flex:1;margin:26px 40px 20px;border-radius:30px;overflow:hidden;background:#000;position:relative;border:3px solid var(--bar);min-height:0}
+#stage.land.card.tv #tvWrap{grid-area:card;margin:40px 40px 40px 10px}
+#tvV{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#tvName{position:absolute;top:18px;right:22px;padding:6px 20px;border-radius:30px;background:rgba(0,0,0,.55);color:#fff;font:700 30px var(--uiFont,'Tajawal'),sans-serif}
+#tvName::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#e53935;margin-left:10px;vertical-align:middle;box-shadow:0 0 8px #e53935}
+#tvSt{position:absolute;left:0;right:0;bottom:50%;text-align:center;color:#ddd;font:600 34px var(--uiFont,'Tajawal'),sans-serif}
+#tvSt:empty{display:none}
 </style>
 </head>
 <body>
@@ -586,6 +597,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
    </div>
    <div id="nextLine"></div>
    <div id="card"><div class="ck" id="cardKind"></div><div class="cb" id="cardBody"></div><div class="cs" id="cardSrc"></div></div>
+   <div id="tvWrap"><video id="tvV" playsinline webkit-playsinline preload="none"></video><div id="tvName"></div><div id="tvSt"></div></div>
    <div id="tbl">
    <div id="thead"><div>الأذان<small>Azan</small></div><div>الصلاة<small>Prayer</small></div><div>الإقامة<small>Iqama</small></div></div>
    <div id="rows"></div>
@@ -674,7 +686,7 @@ const PR = [{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'ا�
 
 /* ---------- settings ---------- */
 const DEF = {
- name:'ديوانية مرجاح المرجاح المطيري', ann:'', welOn:true, welText:'حيّاكم الله', welDay:-1, welFrom:17, welTo:23, nightOn:true, nightFrom:0, nightDim:70, radio:'sa', imsak:10, rec:'ghamdi', autoQ:true, qVol:90, uiFont:'Tajawal', nameImgScale:100, orient:'l', nameMode:'image', nameImg:'', nameFont:'Amiri', nameSize:150, theme:'classic',
+ holdMode:'azan', tv:'', name:'ديوانية مرجاح المرجاح المطيري', ann:'', welOn:true, welText:'حيّاكم الله', welDay:-1, welFrom:17, welTo:23, nightOn:true, nightFrom:0, nightDim:70, radio:'sa', imsak:10, rec:'ghamdi', autoQ:true, qVol:90, uiFont:'Tajawal', nameImgScale:100, orient:'l', nameMode:'image', nameImg:'', nameFont:'Amiri', nameSize:150, theme:'classic',
  h12:true, showSec:true, showSun:true, duha:15, rotate:0,
  tz:3, lat:29.3375, lng:47.9744, fajrAng:18, ishaAng:17.5, country:'KW', city:0, cardOn:true, occIq:true, cardEvery:2, cardDur:75, cardQuiet:2, prepOn:false, prepAfter:2, prepBefore:2, prepMid:true, prepJum:false, tzFix:0, zone:'Asia/Kuwait', method:'kuwait', asrH:false,
  adj:{fajr:0,sunrise:1,dhuhr:1,asr:1,maghrib:1,isha:1},
@@ -1035,12 +1047,12 @@ function qLoad(){ const a=qAudio(), n=Q.list[Q.i]; Q.src=qSources(n); Q.k=0; a.s
 function qSrcFail(){ if(!Q) return; Q.k++; if(Q.k<Q.src.length){ QA.src=Q.src[Q.k]; try{QA.play().catch(()=>{})}catch(e){} } else { Q.err=true; npShow(); setTimeout(qNext,15000); } }
 function qNext(){ if(!Q) return; Q.i++; Q.err=false; if(Q.i>=Q.list.length){ Q=null; npShow(); return; } qLoad(); }
 function qStop(){ Q=null; DK=null; if(DKA){ try{DKA.pause()}catch(e){} DKA.removeAttribute('src'); } if(QA){ try{QA.pause()}catch(e){} QA.removeAttribute('src'); } npShow(); cardShownIdx=-1; const st=$('stage'); st.classList.remove('card','dk'); setTimeout(()=>{lastRowsKey=''; if(!tickAnim) buildTicker();},50); }
-function qPlay(key){ const p=PL[key]; if(!p) return; qStop();
+function qPlay(key){ const p=PL[key]; if(!p) return; if(TV.on) tvStop(); qStop();
   if(p.d){ DK={key, d:p.d, list:ADHKAR[p.d], i:0, until:0}; dkShow(); npShow(); return; }
   Q={key, list:p.s.slice(), i:0}; qLoad(); }
 let qHeld=false;
 function npShow(){ const el=$('np'); if(!el) return;
-  let h=''; if(Q){ const n=Q.list[Q.i]; h=`<span class="eq"><i></i><i></i><i></i></span><span>سورة ${SN[n]||n}</span><span class="rc">${qHeld?'متوقف لوقت الصلاة · يكمل بعدها':Q.err?'تعذّر التشغيل — تأكد من الإنترنت':(Q.radio?'':(RECS[S.rec]||RECS.ghamdi).n)}</span>`; }
+  let h=''; if(Q){ const n=Q.list[Q.i]; h=`<span class="eq"><i></i><i></i><i></i></span><span>سورة ${SN[n]||n}</span><span class="rc">${qHeld?(S.holdMode==='prayer'?'متوقف لوقت الصلاة · يكمل بعدها':'متوقف وقت الأذان · يكمل بعده'):Q.err?'تعذّر التشغيل — تأكد من الإنترنت':(Q.radio?'':(RECS[S.rec]||RECS.ghamdi).n)}</span>`; }
   else if(DK) h=`<span class="eq"><i></i><i></i><i></i></span><span>${PL[DK.key].n}</span><span class="rc">${DK.held?'متوقف لوقت الصلاة':(DK.i+1)+' / '+DK.list.length}</span>`;
   el.innerHTML=h; el.classList.toggle('on',!!h); $('stage').classList.toggle('npon',!!h); }
 /* adhkar shown one by one on the screen */
@@ -1065,13 +1077,23 @@ function dkShow(){ if(!DK) return; const it=DK.list[DK.i];
   npShow(); }
 function dkTick(next,t,today,inSun){ if(!DK) return false;
   if(next){ const nextAz = inSun? today.sunrise.getTime() : next.az.getTime(); H('nextLine',`<span>${inSun?'الشروق':next.n}</span><span class="num">${fmtT(new Date(nextAz))}</span><span class="nl">المتبقي</span><span class="num">${digits(fmtDur(nextAz-t,true))}</span>`); } if(Date.now()>=DK.until){ DK.i++; if(DK.i>=DK.list.length){ DK=null; qStop(); return false; } dkShow(); } return true; }
-/* pause during adhan and prayer, then continue */
+/* pause for the adhan (or adhan+prayer, per setting), then continue */
+function p0az(today,t){ let r=0; for(const p of today.list){ if(p.k!=='sunrise'&&p.az.getTime()<=t) r=p.az.getTime(); } return r; }
 
 function qQuiet(state,t,next,today){ const nextAz=next&&next.az?next.az.getTime():0;
-  const inPray = today && today.list.some(p=>p.k!=='sunrise' && p.iq && t>=p.iq.getTime() && t<p.iq.getTime()+((p.jum?S.jumuahPray:S.pray[p.k])||10)*60000);
   const near = nextAz && nextAz-t < 60000 && nextAz-t > 0;
-  const sx = state.x && state.x.k==='sunrise';
-  const hold = near || inPray || (!sx && (state.mode==='iqama' || state.mode==='zero')) || state.mode==='prayer' || state.mode==='adhkar';
+  let hold;
+  if(S.holdMode==='prayer'){
+    const inPray = today && today.list.some(p=>p.k!=='sunrise' && p.iq && t>=p.iq.getTime() && t<p.iq.getTime()+((p.jum?S.jumuahPray:S.pray[p.k])||10)*60000);
+    const sx = state.x && state.x.k==='sunrise';
+    hold = near || inPray || (!sx && (state.mode==='iqama' || state.mode==='zero')) || state.mode==='prayer' || state.mode==='adhkar';
+  } else { /* default: pause only while the adhan is being called, then resume */
+    const a=adhanAudio(), adhOn=!!(a && !a.paused && !a.ended);
+    const dur=(a && isFinite(a.duration) && a.duration>30)? a.duration*1000+15000 : 4*60000;
+    const azWin = today && today.list.some(p=>p.k!=='sunrise' && t>=p.az.getTime() && t<p.az.getTime()+dur);
+    hold = near || adhOn || (azWin && !(S.adhanInApp && a && a.ended && t>p0az(today,t)+30000));
+  }
+  tvHeld=hold;
   if(DKA && DK){ if(hold && !DKA.paused){ DKA.pause(); DK.held=true; npShow(); } else if(!hold && DK.held){ DK.held=false; try{DKA.play().catch(()=>{})}catch(e){} npShow(); } }
   if(QA && Q){ if(hold && !QA.paused){ QA.pause(); qHeld=true; npShow(); } else if(!hold && qHeld){ qHeld=false; try{QA.play().catch(()=>{})}catch(e){} npShow(); } }
   if(!Q && qHeld){ qHeld=false; }
@@ -1079,7 +1101,7 @@ function qQuiet(state,t,next,today){ const nextAz=next&&next.az?next.az.getTime(
 /* daily schedule */
 function qFired(k){ try{ const o=JSON.parse(localStorage.getItem('diwan.fired')||'{}'); return o.d===new Date().toDateString() && o.k.includes(k); }catch(e){ return false; } }
 function qMark(k){ try{ let o=JSON.parse(localStorage.getItem('diwan.fired')||'{}'); if(o.d!==new Date().toDateString()) o={d:new Date().toDateString(),k:[]}; o.k.push(k); localStorage.setItem('diwan.fired',JSON.stringify(o)); }catch(e){} }
-function qSchedule(t,today,now,hold){ if(!S.autoQ || Q || DK || hold) return;
+function qSchedule(t,today,now,hold){ if(!S.autoQ || Q || DK || hold || TV.on) return;
   const L=today.list, P=k=>L.find(p=>p.k===k), after=x=>x.iq.getTime()+((x.jum?S.jumuahPray:S.pray[x.k])||10)*60000+5*60000;
   const fr=now.getDay()===5, slots=[
    ['sabah', after(P('fajr'))],
@@ -1285,7 +1307,40 @@ function prepWindow(state,t){
   const az=x.az.getTime(), iq=x.iq.getTime(), d=S.cardDur*1000, span=iq-az;
   return prepMarks(x).some(m=>t>=m && t<m+d);
 }
+
+/* ---------- live TV channels (internet) ---------- */
+const TVCH={
+ quran:{n:'قناة القرآن الكريم',u:['http://m.live.net.sa:1935/live/quran/playlist.m3u8','https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8','http://m.live.net.sa:1935/live/quran/gmswf.m3u8']},
+ sunnah:{n:'قناة السنة النبوية',u:['http://m.live.net.sa:1935/live/sunnah/playlist.m3u8','https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8','http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8']}};
+let TV={on:'',i:0,hls:null,last:0,lt:0,shown:false,paused:false,retry:0}, tvHeld=false;
+function tvUrls(k){ const u=TVCH[k].u; return location.protocol==='https:'? u.filter(x=>x.startsWith('https')) : u; }
+function tvStart(k){ if(!TVCH[k]) return; if(Q||DK) qStop(); TV.on=k; TV.i=0; TV.retry=0; S.tv=k; save(); TV.paused=false; tvLoad(); }
+function tvKill(){ const v=$('tvV'); if(TV.hls){ try{TV.hls.destroy()}catch(e){} TV.hls=null; } try{v.pause()}catch(e){} v.removeAttribute('src'); try{v.load()}catch(e){} }
+function tvStop(){ TV.on=''; S.tv=''; save(); tvKill(); const st=$('stage'); st.classList.remove('tv'); TV.shown=false; }
+function tvNext(){ if(!TV.on) return; TV.i++; const us=tvUrls(TV.on); if(TV.i>=us.length){ TV.i=0; TV.retry++; $('tvSt').textContent='تعذّر الاتصال بالبث · إعادة المحاولة…'; clearTimeout(TV.rt); TV.rt=setTimeout(()=>{ if(TV.on&&!TV.paused) tvLoad(); }, Math.min(60000,10000*TV.retry)); return; } tvLoad(); }
+function tvLoad(){ const v=$('tvV'), us=tvUrls(TV.on); if(!us.length) return; const u=us[TV.i%us.length]; tvKill();
+  $('tvSt').textContent='جاري تشغيل البث…'; $('tvName').textContent=TVCH[TV.on].n;
+  v.volume=Math.max(0,Math.min(1,(S.qVol||80)/100));
+  const nat=v.canPlayType('application/vnd.apple.mpegurl');
+  if(!nat && window.Hls && Hls.isSupported()){ const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,maxBufferLength:20}); TV.hls=h; h.loadSource(u); h.attachMedia(v);
+    h.on(Hls.Events.ERROR,(e,d)=>{ if(d&&d.fatal){ tvNext(); } }); }
+  else v.src=u;
+  TV.last=-1; TV.lt=Date.now(); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); }
+function tvWatch(){ if(!TV.on||TV.paused) return; const v=$('tvV');
+  if(v.currentTime!==TV.last){ TV.last=v.currentTime; TV.lt=Date.now(); if(v.currentTime>0){ $('tvSt').textContent=''; TV.retry=0; } }
+  else if(Date.now()-TV.lt>25000){ TV.lt=Date.now(); tvNext(); } }
+/* called every tick: shows the channel in the card area unless held for the adhan */
+function tvTick(state,next,t,today,inSun){ const st=$('stage');
+  if(!TV.on){ if(TV.shown){ TV.shown=false; st.classList.remove('tv'); } return false; }
+  if(tvHeld){ if(!TV.paused){ TV.paused=true; tvKill(); } if(TV.shown){ TV.shown=false; st.classList.remove('tv'); } return false; }
+  if(TV.paused){ TV.paused=false; tvLoad(); }
+  if(!TV.shown){ TV.shown=true; st.classList.remove('iqc','dk'); cardShownIdx=-1; }
+  st.classList.add('card','tv'); tvWatch();
+  if(state.mode==='iqama' && state.x && state.x.k!=='sunrise') H('nextLine',`<span>إقامة ${state.x.n}</span><span class="nl">بعد</span><span class="num">${digits(fmtDur(state.left))}</span>`);
+  else if(next){ const nextAz = inSun? today.sunrise.getTime() : next.az.getTime(); H('nextLine',`<span>${inSun?'الشروق':next.n}</span><span class="num">${fmtT(new Date(nextAz))}</span><span class="nl">المتبقي</span><span class="num">${digits(fmtDur(nextAz-t,true))}</span>`); }
+  return true; }
 function cardTick(state,next,t,today,inSun){
+  if(tvTick(state,next,t,today,inSun)) return;
   const real=Date.now();
   const st0=$('stage');
   if(state.mode==='iqama'){
@@ -1448,6 +1503,7 @@ function buildSettings(){
   $('setBody').innerHTML=`<div id="menu"></div>`+
   sec('القرآن والأذكار',`
    <div class="f"><label>القارئ</label>${cyc("iRec",Object.entries(RECS).map(([k,r])=>[k,r.n+(canDL()&&dlHave(k)>=GSET.length?' (محفوظ في الجهاز)':' (من الإنترنت)')]),S.rec)}</div>
+   <div class="f"><label>إيقاف الصوت للصلاة</label>${cyc("iHold",[['azan','وقت الأذان فقط'],['prayer','من الأذان حتى نهاية الصلاة']],S.holdMode==='prayer'?'prayer':'azan')}</div>
    <div class="f"><label>التشغيل التلقائي حسب الجدول</label>${cyc("iAutoQ",[['1','تشغيل'],['0','إيقاف']],S.autoQ?'1':'0')}</div>
    <div class="f"><label>مستوى الصوت (%)</label>${stepper('qVol',10,100,10)}</div>
    <div class="f"><label>تشغيل الآن</label><div class="row" style="display:flex;flex-wrap:wrap;gap:12px">${Object.entries(PL).filter(([k,p])=>!p.radio).map(([k,p])=>`<button type="button" class="btn" data-act="play:${k}">${p.n}</button>`).join('')}<button type="button" class="btn" data-act="qstop">إيقاف</button></div></div>
@@ -1456,7 +1512,10 @@ function buildSettings(){
    <p class="note" style="opacity:.75;font-size:.8em;margin:.4em 0 0">الجدول: أذكار الصباح بعد الفجر · ${'البقرة'} بعد الشروق (والكهف يوم الجمعة) · يس بعد الظهر · أذكار المساء بعد العصر · الرحمن والواقعة بعد المغرب · قصار السور بعد العشاء. يتوقف الصوت وقت الأذان والصلاة ثم يكمل.</p>`)+
   sec('إذاعة القرآن الكريم',`
    <div class="f"><label>اختر الإذاعة</label><div style="display:flex;flex-direction:column;gap:12px;flex:1">${Object.entries(RADIOS).map(([k,r])=>`<button type="button" class="btn" data-act="radio:${k}">▶ ${r.n}</button>`).join('')}<button type="button" class="btn" data-act="qstop">⏹ إيقاف الإذاعة</button></div></div>
-   <p class="note" style="opacity:.75;font-size:.8em;margin:.4em 0 0">بث مباشر يحتاج إنترنت. الإذاعة تتوقف تلقائياً وقت الأذان والصلاة ثم ترجع.</p>`)+
+   <p class="note" style="opacity:.75;font-size:.8em;margin:.4em 0 0">بث مباشر يحتاج إنترنت. الإذاعة تتوقف تلقائياً للأذان ثم ترجع (حسب إعداد «إيقاف الصوت للصلاة»).</p>`)+
+  sec('القنوات المباشرة',`
+   <div class="f"><label>اختر القناة</label><div style="display:flex;flex-direction:column;gap:12px;flex:1">${Object.entries(TVCH).map(([k,c])=>`<button type="button" class="btn" data-act="tv:${k}">▶ ${c.n}</button>`).join('')}<button type="button" class="btn" data-act="tvstop">■ إيقاف البث</button></div></div>
+   <p class="note" style="opacity:.75;font-size:.8em;margin:.4em 0 0">بث مرئي مباشر يحتاج إنترنت (تقريباً 1 جيجا كل ساعتين إلى ثلاث). يظهر مكان البطاقات، ويتوقف وقت الأذان ثم يرجع.</p>`)+
   sec('الثيم والألوان',`<div class="themes">${th}</div>`)+
   sec('اتجاه الشاشة',`
    <div class="f"><label>تصميم الشاشة</label>${cyc("iOrient",[['p','طولي'],['l','عرضي']],S.orient==='l'?'l':'p')}</div>
@@ -1625,6 +1684,8 @@ $('set').addEventListener('click',e=>{
   if(b.dataset.theme){S.theme=b.dataset.theme;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('sel',x===b));live();return}
   if(b.dataset.act&&b.dataset.act.startsWith('play:')){ qPlay(b.dataset.act.slice(5)); closeAll(); return }
   if(b.dataset.act==='qstop'){ qStop(); closeAll(); return }
+  if(b.dataset.act&&b.dataset.act.startsWith('tv:')){ tvStart(b.dataset.act.slice(3)); closeAll(); toast('جاري تشغيل '+TVCH[TV.on].n); return }
+  if(b.dataset.act==='tvstop'){ tvStop(); closeAll(); toast('تم إيقاف البث'); return }
   if(b.dataset.act&&b.dataset.act.startsWith('radio:')){ S.radio=b.dataset.act.slice(6); save(); qPlay('radio'); closeAll(); toast('جاري تشغيل '+RADIOS[S.radio].n); return }
   if(b.dataset.act&&b.dataset.act.startsWith('dl:')){ dlStart(b.dataset.act.slice(3),true); dlRefresh(); return }
   if(b.dataset.act&&b.dataset.act.startsWith('del:')){ dlDelete(b.dataset.act.slice(4)); return }
@@ -1675,6 +1736,7 @@ function setField(id,v){
   if(t.id==='iWelD'){S.welDay=+t.value; live(); return}
   if(t.id==='iNight'){S.nightOn=t.value==='1'; live(); return}
   if(t.id==='iAutoQ'){S.autoQ=t.value==='1'; live(); return}
+  if(t.id==='iHold'){S.holdMode=t.value; live(); return}
   if(t.id==='iOccIq'){S.occIq=t.value==='1'; live(); return}
   if(t.id==='iPrep'){S.prepOn=t.value==='1'; live(); return}
   if(t.id==='iPrepM'){S.prepMid=t.value==='1'; live(); return}
@@ -1728,6 +1790,7 @@ addEventListener('resize',layout);
 
 applyLook(); tick(); syncAdhanSoon();
 setInterval(tick,250);
+setTimeout(()=>{ if(S.tv&&TVCH[S.tv]) tvStart(S.tv); },3000);
 fixDigitWidth();
 document.fonts&&document.fonts.ready.then(()=>{fitName();buildTicker();for(const k in _dw) delete _dw[k];fixDigitWidth()});
 /* re-measure digit widths once the real digit font has actually loaded (fonts.ready can resolve before it is even requested,
