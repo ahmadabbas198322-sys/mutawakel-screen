@@ -439,6 +439,54 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.land.th-widget #dates .day{font-size:92px}
 #stage.land.th-widget #dates .dl{font-size:34px}
 #stage.land.th-widget #bottom{margin:16px 30px 8px}
+/* ===== 9 flip clock (split-flap cards) ===== */
+#flip{display:none}
+#stage.th-flip #clock{display:none}
+#stage.th-flip #flip{display:flex;direction:ltr;align-items:center;justify-content:center;gap:18px;height:250px;margin-top:4px}
+#stage.th-flip .fg{display:flex;gap:10px}
+#stage.th-flip .fc{font-style:normal;font:800 120px/1 'Tajawal',sans-serif;color:#ffb547;margin:0 2px;transform:translateY(-8px)}
+.fl{--w:168px;--h:236px;--fz:210px;position:relative;width:var(--w);height:var(--h);perspective:700px;border-radius:16px;box-shadow:0 14px 26px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.04) inset}
+.fl.sm{--w:74px;--h:104px;--fz:92px;border-radius:10px;align-self:flex-end;margin-bottom:6px}
+.fl>div{position:absolute;left:0;right:0;height:50%;overflow:hidden}
+.fl .fa,.fl .fu{top:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#34353d,#2a2b31)}
+.fl .fb,.fl .fd{bottom:0;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#232429,#1c1d21)}
+.fl.sm .fa,.fl.sm .fu{border-radius:10px 10px 0 0}.fl.sm .fb,.fl.sm .fd{border-radius:0 0 10px 10px}
+.fl b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font:800 var(--fz)/1 'Tajawal',sans-serif;color:#f5f5f7}
+.fl.sm b{color:#ffb547}
+.fl .fa b,.fl .fu b{top:0}.fl .fb b,.fl .fd b{bottom:0}
+.fl .fu{z-index:2;transform-origin:50% 100%;backface-visibility:hidden}
+.fl .fd{z-index:2;transform-origin:50% 0;transform:rotateX(90deg);backface-visibility:hidden}
+.fl.go .fu{animation:flu .28s ease-in forwards}
+.fl.go .fd{animation:fld .28s .28s ease-out forwards}
+@keyframes flu{to{transform:rotateX(-90deg)}}
+@keyframes fld{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#0c0c0f;z-index:3}
+.fl::before{content:"";position:absolute;top:50%;left:-4px;right:-4px;height:14px;margin-top:-7px;z-index:4;
+  background:radial-gradient(circle at 4px 50%,#4a4b52 3px,transparent 4px),radial-gradient(circle at calc(100% - 4px) 50%,#4a4b52 3px,transparent 4px)}
+#stage.th-flip:not(.land) #name{height:220px}
+#stage.th-flip #dates{height:120px}
+#stage.th-flip #dates .day{color:#ffb547}
+#stage.th-flip #thead{background:transparent;border:0;border-bottom:2px solid rgba(255,181,71,.35);border-radius:0}
+#stage.th-flip #rows .row{height:134px;margin-bottom:8px;background:transparent;border:0}
+#stage.th-flip #rows .row.six{height:116px}
+#stage.th-flip #rows .row.sun{height:78px}
+#stage.th-flip .row .az,#stage.th-flip .row .iq{margin:8px 10px;height:calc(100% - 16px);display:flex;align-items:center;justify-content:center;border-radius:14px;position:relative;font-size:96px;
+  background:linear-gradient(180deg,#30313a 0,#2a2b31 49.4%,#0c0c0f 49.5%,#0c0c0f 50.8%,#222328 50.9%,#1b1c20 100%);box-shadow:0 8px 16px rgba(0,0,0,.45)}
+#stage.th-flip .row.sun .az,#stage.th-flip .row.sun .iq{font-size:52px;margin:6px 60px;height:calc(100% - 12px)}
+#stage.th-flip .row .nm::before,#stage.th-flip .row .nm::after{opacity:0}
+#stage.th-flip #rows .row.next .az,#stage.th-flip #rows .row.next .iq{box-shadow:0 0 0 3px #ffb547,0 0 22px rgba(255,181,71,.45)}
+#stage.th-flip #rows .row.next .nm{color:#ffb547}
+#stage.th-flip #bottom{background:rgba(255,255,255,.03);border:2px solid rgba(255,181,71,.3);border-radius:24px}
+#stage.th-flip #bottom #cd .d{background:linear-gradient(180deg,#30313a 0,#2a2b31 49.4%,#0c0c0f 49.5%,#0c0c0f 51%,#222328 51.1%,#1b1c20 100%);border-radius:10px;margin:0 4px;width:calc(var(--dw,.6em) + 22px);line-height:1.18;box-shadow:0 6px 12px rgba(0,0,0,.45)}
+#stage.th-flip #bottom #cd{color:#f5f5f7;font-size:112px!important}
+#stage.th-flip #ticker{border-top:2px solid rgba(255,181,71,.3)}
+#stage.land.th-flip #flip{height:200px;gap:12px}
+#stage.land.th-flip .fl{--w:120px;--h:170px;--fz:150px}
+#stage.land.th-flip .fl.sm{--w:56px;--h:78px;--fz:68px}
+#stage.land.th-flip .fc{font-size:90px}
+#stage.land.th-flip .row .az,#stage.land.th-flip .row .iq{font-size:80px}
+#stage.th-flip.card #card{background:rgba(255,255,255,.03);border:2px solid rgba(255,181,71,.3)}
+#stage.th-flip #card .ck{background:#ffb547;color:#111}
 </style>
 </head>
 <body>
@@ -448,7 +496,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
    <div id="top">
    <div id="name"><div id="nameImg"></div><div id="nameTxt"></div></div>
    <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span></div>
-   <div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
+   <div id="flip"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
    <div id="nextLine"></div>
@@ -523,6 +571,7 @@ const THEMES = {
  mihrab:{n:'المحراب الأزرق',c:'bgi bgp pill',bgImg:'mihrab',v:{bg:'#0d2463',bg2:'#060f33',pattern:'rgba(230,199,124,.08)',ink:'#f6efdc',muted:'#c9c2a8',line:'#e6c77c',bar:'linear-gradient(180deg,rgba(230,199,124,.28),rgba(230,199,124,.12))',barInk:'#f1d38a',azan:'#f1d38a',iqama:'#ffffff',sec:'#f1d38a',hl:'linear-gradient(180deg,#f0d58e,#c9a35a)',hlInk:'#0a1a4a',hlAzan:'#0a1a4a',hlIqama:'#0a1a4a',panel:'rgba(255,255,255,.06)',tick:'#081440',tickInk:'#f1d38a'}},
  green:{n:'الأخضر الرسمي',c:'pro th-green bgi',bgImg:'green',v:{bg:'#f6faf6',bg2:'#e3efe6',pattern:'rgba(47,122,85,.08)',ink:'#0b3d2e',muted:'#5f7a6c',line:'#b8923f',bar:'linear-gradient(180deg,#17694a,#0b3d2e)',barInk:'#f3d58a',azan:'#0f5132',iqama:'#9a6f12',sec:'#b8923f',hl:'linear-gradient(180deg,#17694a,#0b3d2e)',hlInk:'#ffffff',hlAzan:'#ffffff',hlIqama:'#f3d58a',panel:'rgba(255,255,255,.62)',tick:'#0b3d2e',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(240,248,242,.5) 100%)',hdrInk:'#0b3d2e',hdrAcc:'#b8923f',btm:'linear-gradient(160deg,#17694a 0%,#0a3627 100%)',btmInk:'#ffffff'}},
  widget:{n:'بطاقات زجاجية',c:'',v:{bg:'#1d2440',bg2:'#03050c',pattern:'rgba(0,0,0,0)',ink:'#e9ecf4',muted:'#8f97ad',line:'#c9cfdd',bar:'rgba(255,255,255,.05)',barInk:'#cfd5e3',azan:'#ffffff',iqama:'#b7c4e6',sec:'#c9cfdd',hl:'#e6e9f1',hlInk:'#0b0f1f',hlAzan:'#0b0f1f',hlIqama:'#33416b',panel:'rgba(255,255,255,.05)',tick:'#151b30',tickInk:'#e9ecf4'}},
+ flip:{n:'ساعة الكروت',c:'nopat',v:{bg:'#15161b',bg2:'#08080b',pattern:'rgba(0,0,0,0)',ink:'#f5f5f7',muted:'#8b8d98',line:'#ffb547',bar:'transparent',barInk:'#ffb547',azan:'#f5f5f7',iqama:'#ffb547',sec:'#ffb547',hl:'transparent',hlInk:'#f5f5f7',hlAzan:'#f5f5f7',hlIqama:'#ffb547',panel:'rgba(255,255,255,.03)',tick:'#0b0b0e',tickInk:'#ffd48a'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}}
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
@@ -779,6 +828,19 @@ function wgtTick(now){ if(!_wd) wgtBuild(); const h=now.getHours()%12, m=now.get
   const dn=$('dayName').textContent; if($('wDay').textContent!==dn) $('wDay').textContent=dn;
   const dt=String(fmtT(now)); if($('wDT').textContent!==dt) $('wDT').textContent=dt;
   const g=p2(now.getDate())+' / '+p2(now.getMonth()+1)+' / '+now.getFullYear(); if($('wG').textContent!==g) $('wG').textContent=g; }
+
+/* flip clock theme */
+let _fl=0;
+function flipBuild(){ const mk=c=>`<div class="fl ${c}"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>`;
+  $('flip').innerHTML=`<div class="fg">${mk('')}${mk('')}</div><i class="fc">:</i><div class="fg">${mk('')}${mk('')}</div><div class="fg">${mk('sm')}${mk('sm')}</div>`;
+  _fl=[...$('flip').querySelectorAll('.fl')]; }
+function flSet(el,v,anim){ if(el.dataset.v===v) return; const o=el.dataset.v; el.dataset.v=v; const B=el.querySelectorAll('b');
+  clearTimeout(el._t); el.classList.remove('go');
+  if(!anim||o===undefined){ B.forEach(b=>b.textContent=v); return; }
+  B[0].textContent=v; B[1].textContent=o; B[2].textContent=o; B[3].textContent=v; void el.offsetWidth; el.classList.add('go');
+  el._t=setTimeout(()=>{ if(el.dataset.v===v){ B.forEach(b=>b.textContent=v); el.classList.remove('go'); } },640); }
+function flipTick(now){ if(!_fl) flipBuild(); const f=String(fmtT(now)).replace(/[^0-9]/g,'').padStart(4,'0').slice(-4);
+  const s=String(now.getSeconds()).padStart(2,'0'); const anim=!document.hidden; (f+s).split('').forEach((c,i)=>flSet(_fl[i],c,anim)); }
 /* write to the screen only when something changed, so the moving ticker is never disturbed */
 const _w={};
 function _set(id,k,v,f){ const key=id+k; if(_w[key]===v) return; _w[key]=v; f($(id),v); }
@@ -834,6 +896,7 @@ function tick(){
   // clock area: countdown for the last minute, then hold at 0
   const lastMin = (state.mode==='iqama' && state.left<=60000) || state.mode==='zero';
   if(S.theme==='widget'){ try{wgtTick(now)}catch(e){} }
+  if(S.theme==='flip'){ try{flipTick(now)}catch(e){} }
   H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); D('ss',S.showSec?'':'none');
   if(lastMin){ H('cd',digits(state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
   nightTick(t,today,now); const qHold=qQuiet(state,t,next,today); qSchedule(t,today,now,qHold);
