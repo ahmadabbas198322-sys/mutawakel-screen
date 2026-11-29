@@ -609,7 +609,8 @@ const $=id=>document.getElementById(id);
 function applyLook(){
   const th=THEMES[S.theme]||THEMES.classic, st=$('stage').style;
   for(const k in th.v) st.setProperty('--'+k,th.v[k]);
-  const sg=$('stage'); [...sg.classList].forEach(c=>{if(/^th-|^(bgi|bgp|pill|nopat)$/.test(c)) sg.classList.remove(c)});
+  const sg=$('stage'); [...sg.classList].forEach(c=>{if(/^th-|^(bgi|bgp|pill|nopat|pro)$/.test(c)) sg.classList.remove(c)});
+  for(const t of Object.values(THEMES)) for(const k in t.v) if(!(k in th.v)) st.removeProperty('--'+k);
   sg.classList.add('th-'+(THEMES[S.theme]?S.theme:'classic')); (th.c||'').split(' ').filter(Boolean).forEach(c=>sg.classList.add(c));
   if(th.bgImg&&THEME_BG[th.bgImg]) st.setProperty('--bgImg',THEME_BG[th.bgImg]); else st.removeProperty('--bgImg');
   if(S.theme==='led'&&document.fonts) document.fonts.load("100px DSEG7").then(()=>{try{fixDigitWidth()}catch(e){}});
