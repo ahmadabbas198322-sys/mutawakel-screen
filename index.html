@@ -221,7 +221,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #card .ck{align-self:center;font-size:40px;font-weight:700;padding:6px 34px;border-radius:40px;background:var(--bar);color:var(--barInk,#fff);flex:none}
 #card .cb{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.75;font-family:'Amiri',serif;min-height:0;padding:20px 0}
 #card .cb>div{max-width:100%}
-#card .rh{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:800;color:var(--azan);font-size:.72em;line-height:1.45;margin-bottom:.45em}
+#card .rh{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:800;color:var(--cardHl,var(--azan));font-size:.72em;line-height:1.45;margin-bottom:.45em}
 #card .rb{font-size:.92em}
 #card .cs{text-align:center;font-size:38px;opacity:.75;flex:none;font-family:'Amiri',serif}
 #card .tg i{font-style:normal;display:inline-block;unicode-bidi:isolate;line-height:1.6;margin:0 .08em}
@@ -619,6 +619,17 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-flipcal2 #bottom .lbl{color:#141414}#stage.th-flipcal2 #bottom .lbl small{color:#777}
 #stage.th-flipcal2 #bottom #cd{color:#141414}
 #stage.th-flipcal2 #bottom svg *{stroke:#141414}
+
+/* landscape fit for tiled countdowns */
+#stage #bottom #cd{white-space:nowrap}
+#stage.land.th-flip #bottom #cd,#stage.land.th-flip2 #bottom #cd,#stage.land.th-wood #bottom #cd{font-size:104px!important}
+#stage.land.th-flip #bottom #cd .d,#stage.land.th-flip2 #bottom #cd .d,#stage.land.th-wood #bottom #cd .d{width:calc(var(--dw,.6em) + 14px);margin:0 3px}
+#stage.land.th-flip2 #flip{margin:6px 20px 0;padding:0 22px;gap:14px}
+#stage.land.th-flip2 .fl.pr{--w:200px;--h:156px;--fz:140px}
+#stage.land.th-flip2 .fl.ps{--w:58px;--h:70px;--fz:50px}
+#stage.land.th-flip2 #dates .day,#stage.land.th-flip #dates .day,#stage.land.th-wood #dates .day{font-size:54px;white-space:nowrap}
+
+#stage.th-flip2{--cardHl:#c0392b}#stage.th-wood{--cardHl:#8a3d0c}#stage.fcal{--cardHl:#e53935}
 </style>
 </head>
 <body>
@@ -1605,7 +1616,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1795989501';
+(function(){ if(window.ANDROID_TV) return; var V='1795990176';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>

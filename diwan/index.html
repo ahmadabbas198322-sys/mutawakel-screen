@@ -212,7 +212,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #card .ck{align-self:center;font-size:40px;font-weight:700;padding:6px 34px;border-radius:40px;background:var(--bar);color:var(--barInk,#fff);flex:none}
 #card .cb{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.75;font-family:'Amiri',serif;min-height:0;padding:20px 0}
 #card .cb>div{max-width:100%}
-#card .rh{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:800;color:var(--azan);font-size:.72em;line-height:1.45;margin-bottom:.45em}
+#card .rh{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:800;color:var(--cardHl,var(--azan));font-size:.72em;line-height:1.45;margin-bottom:.45em}
 #card .rb{font-size:.92em}
 #card .cs{text-align:center;font-size:38px;opacity:.75;flex:none;font-family:'Amiri',serif}
 #card .tg i{font-style:normal;display:inline-block;unicode-bidi:isolate;line-height:1.6;margin:0 .08em}
@@ -241,7 +241,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 
 #np{display:none;align-items:center;justify-content:center;gap:18px;height:74px;margin:0 40px 10px;border-radius:40px;background:var(--bar);color:var(--barInk,#fff);font-size:40px;font-weight:700;flex:none}
 #nightDim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 2s;z-index:50}#np.on{display:flex}
-#card .wl{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:900;color:var(--azan);font-size:1.35em;line-height:1.3}#card .wls{font-size:.6em;opacity:.8;margin-top:.4em}#card .taf{font-family:'Amiri',serif;font-size:.5em;line-height:1.7;margin-top:.7em;opacity:.9}#card .big{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:900;font-size:2.4em;color:var(--azan);line-height:1.1}#brandRow{gap:18px}#brand{flex:none}#np{flex:1 1 auto;min-width:0;margin:0!important;height:56px!important;font-size:28px!important;gap:12px!important;padding:0 20px;white-space:nowrap;overflow:hidden}#np>span{overflow:hidden;text-overflow:ellipsis}#np .rc{flex:0 1 auto}#np>span:not(.rc){flex:none}#np .eq{display:inline-flex;gap:5px;align-items:flex-end;height:34px}#np .eq i{width:7px;background:currentColor;border-radius:3px;animation:eqA 1s ease-in-out infinite}
+#card .wl{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:900;color:var(--azan);font-size:1.35em;line-height:1.3}#card .wls{font-size:.6em;opacity:.8;margin-top:.4em}#card .taf{font-family:'Amiri',serif;font-size:.5em;line-height:1.7;margin-top:.7em;opacity:.9}#card .big{font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:900;font-size:2.4em;color:var(--cardHl,var(--azan));line-height:1.1}#brandRow{gap:18px}#brand{flex:none}#np{flex:1 1 auto;min-width:0;margin:0!important;height:56px!important;font-size:28px!important;gap:12px!important;padding:0 20px;white-space:nowrap;overflow:hidden}#np>span{overflow:hidden;text-overflow:ellipsis}#np .rc{flex:0 1 auto}#np>span:not(.rc){flex:none}#np .eq{display:inline-flex;gap:5px;align-items:flex-end;height:34px}#np .eq i{width:7px;background:currentColor;border-radius:3px;animation:eqA 1s ease-in-out infinite}
 #np .eq i:nth-child(2){animation-delay:.2s}#np .eq i:nth-child(3){animation-delay:.4s}@keyframes eqA{0%,100%{height:8px}50%{height:34px}}
 #np .rc{opacity:.8;font-weight:500;font-size:.85em}
 
@@ -635,6 +635,17 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-flipcal2 #bottom .lbl{color:#141414}#stage.th-flipcal2 #bottom .lbl small{color:#777}
 #stage.th-flipcal2 #bottom #cd{color:#141414}
 #stage.th-flipcal2 #bottom svg *{stroke:#141414}
+
+/* landscape fit for tiled countdowns */
+#stage #bottom #cd{white-space:nowrap}
+#stage.land.th-flip #bottom #cd,#stage.land.th-flip2 #bottom #cd,#stage.land.th-wood #bottom #cd{font-size:104px!important}
+#stage.land.th-flip #bottom #cd .d,#stage.land.th-flip2 #bottom #cd .d,#stage.land.th-wood #bottom #cd .d{width:calc(var(--dw,.6em) + 14px);margin:0 3px}
+#stage.land.th-flip2 #flip{margin:6px 20px 0;padding:0 22px;gap:14px}
+#stage.land.th-flip2 .fl.pr{--w:200px;--h:156px;--fz:140px}
+#stage.land.th-flip2 .fl.ps{--w:58px;--h:70px;--fz:50px}
+#stage.land.th-flip2 #dates .day,#stage.land.th-flip #dates .day,#stage.land.th-wood #dates .day{font-size:54px;white-space:nowrap}
+
+#stage.th-flip2{--cardHl:#c0392b}#stage.th-wood{--cardHl:#8a3d0c}#stage.fcal{--cardHl:#e53935}
 </style>
 </head>
 <body>
