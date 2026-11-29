@@ -586,6 +586,43 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #tvName::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#e53935;margin-left:10px;vertical-align:middle;box-shadow:0 0 8px #e53935}
 #tvSt{position:absolute;left:0;right:0;bottom:50%;text-align:center;color:#ddd;font:600 34px var(--uiFont,'Tajawal'),sans-serif}
 #tvSt:empty{display:none}
+/* ===== 12 flip calendar clock (white frame, black panel) ===== */
+#cal{display:none}
+#stage.th-flipcal #clock,#stage.th-flipcal #dates{display:none}
+#stage.th-flipcal #cal{display:grid;direction:ltr;grid-template-columns:400px 1fr;grid-template-rows:100px minmax(0,1fr) minmax(0,1fr);gap:18px;height:560px;margin:6px 40px 0;padding:24px;border-radius:44px;
+  background:#141414;box-shadow:0 0 0 22px #fdfdfd,0 0 0 24px #d9d9d9,0 26px 40px 22px rgba(0,0,0,.22),inset 0 0 0 2px #2a2a2a}
+#cal .kcm{grid-column:1;grid-row:1}#cal .kcy{grid-column:2;grid-row:1}#cal .kck{grid-column:1;grid-row:2/4}#cal .kcd{grid-column:2;grid-row:2}#cal .kcw{grid-column:2;grid-row:3}
+#cal .fl{--w:100%;--h:100%;--fz:150px;width:100%;height:100%;border-radius:14px;box-shadow:0 6px 14px rgba(0,0,0,.6)}
+#cal .fl .fa,#cal .fl .fu{border-radius:14px 14px 0 0;background:linear-gradient(180deg,#2b2b2b,#222)}
+#cal .fl .fb,#cal .fl .fd{border-radius:0 0 14px 14px;background:linear-gradient(180deg,#1d1d1d,#171717)}
+#cal .fl b{direction:rtl;white-space:nowrap;font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:800;color:#f6f6f6}
+#cal .fl::after{background:#080808;height:3px;margin-top:-1.5px}
+#cal .fl::before{left:-6px;right:-6px;height:30px;margin-top:-15px;background:radial-gradient(circle at 5px 50%,#555 4px,transparent 5px),radial-gradient(circle at calc(100% - 5px) 50%,#555 4px,transparent 5px)}
+#cal .kcy .fl{--fz:54px}#cal .kcm .fl{--fz:52px}#cal .kcd .fl{--fz:200px}#cal .kcw .fl{--fz:110px}
+#cal .kck{display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}#cal>div{min-height:0}
+#cal .kck svg{height:100%;width:auto;max-width:100%}
+#stage.th-flipcal:not(.land) #name{height:190px}
+#stage.th-flipcal #thead{margin-top:40px;height:62px;background:#141414;border-radius:16px;color:#fff;border:0}
+#stage.th-flipcal #rows .row{height:114px;margin-bottom:6px;background:transparent;border:0}
+#stage.th-flipcal #rows .row.six{height:100px}#stage.th-flipcal #rows .row.sun{height:72px}
+#stage.th-flipcal .row .az,#stage.th-flipcal .row .iq{margin:7px 12px;height:calc(100% - 16px);display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:82px;font-weight:800;color:#f6f6f6;
+  background:linear-gradient(180deg,#2b2b2b 0,#222 49.4%,#080808 49.5%,#080808 51%,#1d1d1d 51.1%,#171717 100%);box-shadow:0 0 0 6px #fdfdfd,0 0 0 7.5px #d4d4d4,0 8px 16px 6px rgba(0,0,0,.18)}
+#stage.th-flipcal .row.sun .az,#stage.th-flipcal .row.sun .iq{font-size:48px;margin:6px 60px;height:calc(100% - 12px)}
+#stage.th-flipcal .row .iq{color:#ffd7d2}
+#stage.th-flipcal .row .nm{color:#141414;font-weight:800}
+#stage.th-flipcal .row .nm::before,#stage.th-flipcal .row .nm::after{opacity:0}
+#stage.th-flipcal #rows .row.next .az,#stage.th-flipcal #rows .row.next .iq{box-shadow:0 0 0 6px #e53935,0 8px 18px 6px rgba(229,57,53,.25)}
+#stage.th-flipcal #rows .row.next .nm{color:#e53935}
+#stage.th-flipcal #bottom{background:#141414;border:0;border-radius:30px;box-shadow:0 0 0 14px #fdfdfd,0 0 0 15.5px #d4d4d4,0 16px 26px 14px rgba(0,0,0,.16);margin:22px 34px 18px}
+#stage.th-flipcal #bottom .lbl{color:#fff}#stage.th-flipcal #bottom .lbl small{color:#aaa}
+#stage.th-flipcal #bottom #cd{color:#f6f6f6;font-size:110px!important}
+#stage.th-flipcal #bottom svg *{stroke:#fff}
+#stage.th-flipcal #ticker{background:#141414}
+#stage.land.th-flipcal #cal{height:430px;grid-template-columns:280px 1fr;grid-template-rows:70px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:18px;margin:16px 30px 0}
+#stage.land.th-flipcal #cal .kcy .fl{--fz:36px}#stage.land.th-flipcal #cal .kcm .fl{--fz:34px}#stage.land.th-flipcal #cal .kcd .fl{--fz:150px}#stage.land.th-flipcal #cal .kcw .fl{--fz:76px}
+#stage.land.th-flipcal .row .az,#stage.land.th-flipcal .row .iq{font-size:74px}
+#stage.th-flipcal.card #card{background:#fff;border:0;box-shadow:0 0 0 14px #fdfdfd,0 0 0 15.5px #d4d4d4,0 16px 26px 14px rgba(0,0,0,.14)}
+#stage.th-flipcal #card .ck{background:#141414;color:#fff}#stage.th-flipcal #card .rh{color:#e53935}#stage.th-flipcal #card .cb{color:#141414}
 </style>
 </head>
 <body>
@@ -595,7 +632,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
    <div id="top">
    <div id="name"><div id="nameImg"></div><div id="nameTxt"></div></div>
    <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span></div>
-   <div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
+   <div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
    <div id="nextLine"></div>
@@ -674,6 +711,7 @@ const THEMES = {
  flip:{n:'ساعة الكروت',c:'nopat',v:{bg:'#15161b',bg2:'#08080b',pattern:'rgba(0,0,0,0)',ink:'#f5f5f7',muted:'#8b8d98',line:'#ffb547',bar:'transparent',barInk:'#ffb547',azan:'#f5f5f7',iqama:'#ffb547',sec:'#ffb547',hl:'transparent',hlInk:'#f5f5f7',hlAzan:'#f5f5f7',hlIqama:'#ffb547',panel:'rgba(255,255,255,.03)',tick:'#0b0b0e',tickInk:'#ffd48a'}},
  flip2:{n:'ساعة الكروت الفضية',c:'nopat',v:{bg:'#eef0f3',bg2:'#cfd3d9',pattern:'rgba(0,0,0,0)',ink:'#1d1f24',muted:'#5b6069',line:'#8f949b',bar:'#26282c',barInk:'#f2f3f5',azan:'#fafafa',iqama:'#1d1f24',sec:'#e0483e',hl:'transparent',hlInk:'#1d1f24',hlAzan:'#fafafa',hlIqama:'#1d1f24',panel:'rgba(255,255,255,.5)',tick:'#26282c',tickInk:'#f2f3f5'}},
  wood:{n:'الخشبي',c:'bgi',bgImg:'wood',v:{bg:'#dcbf94',bg2:'#c9a677',pattern:'rgba(0,0,0,0)',ink:'#2e1d0f',muted:'#6b4a2b',line:'#6b4a2b',bar:'#3b2616',barInk:'#f3e2c4',azan:'#ececec',iqama:'#ffc46b',sec:'#8a3d0c',hl:'transparent',hlInk:'#2e1d0f',hlAzan:'#ececec',hlIqama:'#ffc46b',panel:'rgba(255,248,236,.6)',tick:'#3b2616',tickInk:'#f3e2c4'}},
+ flipcal:{n:'ساعة التقويم',c:'nopat',v:{bg:'#ededed',bg2:'#d6d6d6',pattern:'rgba(0,0,0,0)',ink:'#141414',muted:'#666',line:'#bbb',bar:'#141414',barInk:'#fff',azan:'#f6f6f6',iqama:'#ffd7d2',sec:'#e53935',hl:'transparent',hlInk:'#141414',hlAzan:'#f6f6f6',hlIqama:'#ffd7d2',panel:'#fff',tick:'#141414',tickInk:'#fff'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}}
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
@@ -958,6 +996,22 @@ function rollSet(c,d,anim){ d=+d; if(c._v===d) return; const st=c.firstElementCh
   else go(d+1,true); }
 function rollTick(now){ if(!_rc) rollBuild(); const f=String(fmtT(now)).replace(/[^0-9]/g,'').padStart(4,'0').slice(-4);
   const s=String(now.getSeconds()).padStart(2,'0'); const anim=!document.hidden; (f+s).split('').forEach((c,i)=>rollSet(_rc[i],c,anim)); }
+
+/* flip calendar theme */
+let _cal=0;
+function calBuild(){ const mk=c=>`<div class="${c}"><div class="fl"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div></div>`;
+  let t='<circle cx="100" cy="100" r="97" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="3"/>';
+  for(let i=0;i<60;i++){ if(i%5) continue; const a=i*6*Math.PI/180, r1=i%15===0?66:72, r2=86; t+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}" stroke="#f4f4f4" stroke-width="${i%15===0?6:4.5}" stroke-linecap="round"/>`; }
+  t+='<text id="cDT" x="100" y="138" text-anchor="middle" font-size="17" fill="#bbb" font-weight="700" font-family="Tajawal" direction="ltr"></text>';
+  t+='<line id="cH" x1="100" y1="108" x2="100" y2="54" stroke="#f4f4f4" stroke-width="8" stroke-linecap="round"/><line id="cM" x1="100" y1="110" x2="100" y2="28" stroke="#f4f4f4" stroke-width="5.5" stroke-linecap="round"/><line id="cS" x1="100" y1="118" x2="100" y2="24" stroke="#e53935" stroke-width="2.2" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#e53935"/>';
+  $('cal').innerHTML=mk('kcy')+mk('kcm')+mk('kcd')+`<div class="kck"><svg viewBox="0 0 200 200">${t}</svg></div>`+mk('kcw');
+  _cal=[...$('cal').querySelectorAll('.fl')]; }
+function calTick(now){ if(!_cal) calBuild(); const hj=hijri(now), anim=!document.hidden;
+  const v=[ hj?`${HM[hj.m-1]} ${hj.y} هـ`:GM[now.getMonth()]+' '+now.getFullYear(), `${now.getDate()} ${GM[now.getMonth()]} ${now.getFullYear()}`, hj?String(hj.d):String(now.getDate()), DAYS[now.getDay()] ];
+  v.forEach((x,i)=>flSet(_cal[i],x,anim));
+  const h=now.getHours()%12, m=now.getMinutes(), s=now.getSeconds();
+  $('cH').setAttribute('transform',`rotate(${h*30+m*.5} 100 100)`); $('cM').setAttribute('transform',`rotate(${m*6+s*.1} 100 100)`); $('cS').setAttribute('transform',`rotate(${s*6} 100 100)`);
+  const dt=String(fmtT(now)); const e=$('cDT'); if(e.textContent!==dt) e.textContent=dt; }
 /* write to the screen only when something changed, so the moving ticker is never disturbed */
 const _w={};
 function _set(id,k,v,f){ const key=id+k; if(_w[key]===v) return; _w[key]=v; f($(id),v); }
@@ -1015,6 +1069,7 @@ function tick(){
   if(S.theme==='widget'){ try{wgtTick(now)}catch(e){} }
   if(S.theme==='flip'||S.theme==='flip2'){ try{flipTick(now)}catch(e){} }
   if(S.theme==='wood'){ try{rollTick(now)}catch(e){} }
+  if(S.theme==='flipcal'){ try{calTick(now)}catch(e){} }
   H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); D('ss',S.showSec?'':'none');
   if(lastMin){ H('cd',digits(state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
   nightTick(t,today,now); const qHold=qQuiet(state,t,next,today); qSchedule(t,today,now,qHold);
