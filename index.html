@@ -622,12 +622,12 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 
 /* landscape fit for tiled countdowns */
 #stage #bottom #cd{white-space:nowrap}
-#stage.land.th-flip #bottom #cd,#stage.land.th-flip2 #bottom #cd,#stage.land.th-wood #bottom #cd{font-size:104px!important}
-#stage.land.th-flip #bottom #cd .d,#stage.land.th-flip2 #bottom #cd .d,#stage.land.th-wood #bottom #cd .d{width:calc(var(--dw,.6em) + 14px);margin:0 3px}
+#stage.land.th-flip2 #bottom #cd{font-size:108px!important}
+#stage.land.th-flip2 #bottom #cd .d{width:calc(var(--dw,.6em) + 14px);margin:0 3px}
 #stage.land.th-flip2 #flip{margin:6px 20px 0;padding:0 22px;gap:14px}
 #stage.land.th-flip2 .fl.pr{--w:200px;--h:156px;--fz:140px}
 #stage.land.th-flip2 .fl.ps{--w:58px;--h:70px;--fz:50px}
-#stage.land.th-flip2 #dates .day,#stage.land.th-flip #dates .day,#stage.land.th-wood #dates .day{font-size:54px;white-space:nowrap}
+#stage.land.th-flip2 #dates .day{font-size:54px;white-space:nowrap}
 
 #stage.th-flip2{--cardHl:#c0392b}#stage.th-wood{--cardHl:#8a3d0c}#stage.fcal{--cardHl:#e53935}
 </style>
@@ -1616,7 +1616,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1795990176';
+(function(){ if(window.ANDROID_TV) return; var V='1795990636';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
