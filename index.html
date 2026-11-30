@@ -714,6 +714,43 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 .th .tp img{width:100%;height:100%;object-fit:cover;display:block}
 #set{transition:background .35s}#setBox{transition:opacity .35s}
 #set.peek{background:transparent!important}#set.peek #setBox{opacity:0;pointer-events:none}
+/* ===== 15 grand analog clock ===== */
+#anlg{display:none}
+#stage.th-anlg #clock{display:none}
+#stage.th-anlg{background:radial-gradient(120% 60% at 50% 22%,#16294d 0%,#0a1428 55%,#050a16 100%)}
+#stage.th-anlg::before{opacity:.5}
+#stage.th-anlg #anlg{display:flex;align-items:center;justify-content:center;height:600px;margin-top:-6px;position:relative}
+#stage.th-anlg #anlg svg{height:100%;width:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
+#stage.th-anlg:not(.land) #name{height:178px;padding-top:14px}
+#stage.th-anlg #nameImg{background:linear-gradient(180deg,#f6e3b0,#c9a35a)}
+#stage.th-anlg #dates{height:96px;margin:0 50px;border-top:1.5px solid rgba(212,175,106,.35);border-bottom:1.5px solid rgba(212,175,106,.35)}
+#stage.th-anlg #dates .day{color:#e6c77c;font-size:66px}
+#stage.th-anlg #thead{margin:16px 30px 0;height:60px;background:transparent;border:0;border-bottom:2px solid rgba(212,175,106,.45);border-radius:0;color:#e6c77c}
+#stage.th-anlg #rows{margin:8px 30px 0}
+#stage.th-anlg #rows .row{height:94px;margin-bottom:6px;background:linear-gradient(90deg,rgba(255,255,255,.035),rgba(255,255,255,.07),rgba(255,255,255,.035));border:1.5px solid rgba(212,175,106,.16);border-radius:22px}
+#stage.th-anlg #rows .row.six{height:88px}
+#stage.th-anlg #rows .row.sun{height:58px;background:transparent;border-color:transparent}
+#stage.th-anlg .row .az,#stage.th-anlg .row .iq{font-size:80px}
+#stage.th-anlg .row.sun .az,#stage.th-anlg .row.sun .iq{font-size:48px}
+#stage.th-anlg .row .nm{font-size:70px}
+#stage.th-anlg .row .nm::before,#stage.th-anlg .row .nm::after{opacity:.18}
+#stage.th-anlg #rows .row.next{background:linear-gradient(90deg,#b8923f,#f0d58e 50%,#b8923f);border-color:transparent;box-shadow:0 10px 28px rgba(212,175,106,.35)}
+#stage.th-anlg #bottom{margin:10px 30px 8px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:2px solid rgba(212,175,106,.45)}
+#stage.th-anlg #bottom .lbl{color:#e6c77c;font-size:40px}#stage.th-anlg #bottom .lbl small{color:#9aa6c0;font-size:.6em}
+#stage.th-anlg #bottom #cd{color:#f6efdc}
+#stage.th-anlg:not(.land) #bottom #cd{font-size:146px!important;line-height:1}
+#stage.th-anlg #ticker{background:#050a16;border-top:2px solid rgba(212,175,106,.45)}
+#stage.th-anlg.card #card{background:rgba(255,255,255,.04);border:2px solid rgba(212,175,106,.4)}
+#stage.th-anlg #card .ck{background:linear-gradient(180deg,#f0d58e,#c9a35a);color:#0a1428}
+#stage.th-anlg.card #nextLine{border:2px solid rgba(212,175,106,.4)}
+#stage.th-anlg.card #anlg{height:560px}
+#stage.land.th-anlg #anlg{height:390px;margin-top:0}
+#stage.land.th-anlg #bottom #cd{font-size:120px!important;line-height:1}
+#stage.land.th-anlg #name{height:150px}
+#stage.land.th-anlg #dates{margin:0 30px;height:96px}
+#stage.land.th-anlg #dates .day{font-size:52px}
+#stage.land.th-anlg #rows .row{height:118px}
+#stage.land.th-anlg #bottom{margin:12px 30px 10px}
 </style>
 </head>
 <body>
@@ -723,7 +760,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
    <div id="top">
    <div id="name"><div id="nameImg"></div><div id="nameTxt"></div></div>
    <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span></div>
-   <div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
+   <div id="anlg"></div><div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
    <div id="nextLine"></div>
@@ -801,6 +838,7 @@ const THEMES = {
  flipcal:{n:'ساعة التقويم',c:'nopat fcal',v:{bg:'#ededed',bg2:'#d6d6d6',pattern:'rgba(0,0,0,0)',ink:'#141414',muted:'#666',line:'#bbb',bar:'#141414',barInk:'#fff',azan:'#f6f6f6',iqama:'#ffd7d2',sec:'#e53935',hl:'transparent',hlInk:'#141414',hlAzan:'#f6f6f6',hlIqama:'#ffd7d2',panel:'#fff',tick:'#141414',tickInk:'#fff'}},
  flipcal2:{n:'ساعة التقويم البيضاء',c:'nopat fcal',v:{bg:'#f4f4f4',bg2:'#e2e2e2',pattern:'rgba(0,0,0,0)',ink:'#141414',muted:'#666',line:'#bbb',bar:'#141414',barInk:'#fff',azan:'#f6f6f6',iqama:'#ffd7d2',sec:'#e53935',hl:'transparent',hlInk:'#141414',hlAzan:'#f6f6f6',hlIqama:'#ffd7d2',panel:'#fff',tick:'#141414',tickInk:'#fff'}},
  marble:{n:'الرخامي',c:'bgi',bgImg:'marble',v:{bg:'#f6f6f4',bg2:'#e8e7e3',pattern:'rgba(0,0,0,0)',ink:'#0f1830',muted:'#6b6f7a',line:'#b8923f',bar:'#14213d',barInk:'#f3d58a',azan:'#ececec',iqama:'#f3c96a',sec:'#b8923f',hl:'transparent',hlInk:'#0f1830',hlAzan:'#ececec',hlIqama:'#f3c96a',panel:'rgba(255,255,255,.7)',tick:'#14213d',tickInk:'#f3d58a'}},
+ anlg:{n:'الساعة الكبرى',c:'',v:{bg:'#0a1428',bg2:'#050a16',pattern:'rgba(212,175,106,.05)',ink:'#f6efdc',muted:'#9aa6c0',line:'#d4af6a',bar:'transparent',barInk:'#e6c77c',azan:'#f6efdc',iqama:'#e6c77c',sec:'#e6c77c',hl:'transparent',hlInk:'#0a1428',hlAzan:'#0a1428',hlIqama:'#3a2a08',panel:'rgba(255,255,255,.05)',tick:'#050a16',tickInk:'#e6c77c'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}}
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
@@ -1111,6 +1149,38 @@ function CD(x){ x=String(x); if(S.theme==='flip'||S.theme==='flip2') cdTiles(x);
 function cdTiles(x){ const e=$('cd'), pat=x.replace(/\d/g,'0')+S.theme; delete _w['cdh'];
   if(e._tk!==pat){ e._tk=pat; e.innerHTML=x.split('').map(c=>/\d/.test(c)?'<div class="fl cdf"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>':`<i class="cc">${c}</i>`).join(''); e._fl=[...e.querySelectorAll('.fl')]; }
   const ds=x.replace(/\D/g,''); const anim=!document.hidden; e._fl.forEach((t,i)=>flSet(t,ds[i],anim)); }
+
+/* grand analog clock theme */
+let _an=0;
+function anBuild(){ const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
+  let t=`<defs><linearGradient id="anG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9b7"/><stop offset=".45" stop-color="#c9a35a"/><stop offset=".7" stop-color="#8c6a2c"/><stop offset="1" stop-color="#f0d58e"/></linearGradient>
+  <radialGradient id="anD" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#1f3a6e"/><stop offset=".6" stop-color="#10224a"/><stop offset="1" stop-color="#081430"/></radialGradient>
+  <linearGradient id="anH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c6a2c"/><stop offset=".5" stop-color="#fbe9b7"/><stop offset="1" stop-color="#b8923f"/></linearGradient></defs>
+  <circle cx="200" cy="200" r="196" fill="url(#anG)"/><circle cx="200" cy="200" r="186" fill="#0a1428"/><circle cx="200" cy="200" r="182" fill="url(#anD)"/>`;
+  for(let r=20;r<150;r+=7) t+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#fff" stroke-opacity="${r%14?'.025':'.045'}" stroke-width="1"/>`;
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4; t+=`<path d="M200 200 L${P(150,a-.07).join(' ')} A150 150 0 0 1 ${P(150,a+.07).join(' ')} Z" fill="#fff" opacity=".018"/>`; }
+  t+=`<path id="anArc" fill="none" stroke="#e6c77c" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  for(let i=0;i<60;i++){ if(i%5===0) continue; const a=i*6*Math.PI/180,[x1,y1]=P(172,a),[x2,y2]=P(178,a); t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d4af6a" stroke-opacity=".7" stroke-width="1.4"/>`; }
+  for(let i=0;i<12;i++){ const a=i*30*Math.PI/180;
+    if(i%3===0){ const [x,y]=P(140,a); t+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-size="36" font-weight="700" fill="url(#anG)" font-family="Tajawal">${i||12}</text>`; }
+    else { t+=`<g transform="rotate(${i*30} 200 200)"><rect x="196" y="22" width="8" height="30" rx="2" fill="url(#anG)"/><rect x="198.5" y="25" width="3" height="24" rx="1" fill="#fff" opacity=".35"/></g>`; } }
+  t+=`<g id="anPr"></g>`;
+  t+=`<rect x="148" y="246" width="104" height="34" rx="8" fill="#060d20" stroke="url(#anG)" stroke-width="1.5"/><text id="anDT" x="200" y="271" text-anchor="middle" font-size="19" font-weight="700" fill="#f6efdc" font-family="Tajawal" direction="ltr"></text>`;
+  t+=`<text id="anNx" x="200" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#e6c77c" font-family="Tajawal"></text>`;
+  t+=`<g id="anHh"><path d="M200 218 L192 200 L200 92 L208 200 Z" fill="url(#anH)"/><path d="M200 200 L200 100" stroke="#0a1428" stroke-width="1" opacity=".4"/></g>`;
+  t+=`<g id="anMh"><path d="M200 222 L194 200 L200 40 L206 200 Z" fill="url(#anH)"/><path d="M200 200 L200 48" stroke="#0a1428" stroke-width="1" opacity=".4"/></g>`;
+  t+=`<g id="anSh"><line x1="200" y1="236" x2="200" y2="30" stroke="#e8c26a" stroke-width="2"/><circle cx="200" cy="58" r="5" fill="none" stroke="#e8c26a" stroke-width="2"/><circle cx="200" cy="226" r="6" fill="#e8c26a"/></g>`;
+  t+=`<circle cx="200" cy="200" r="10" fill="url(#anG)"/><circle cx="200" cy="200" r="4" fill="#0a1428"/>`;
+  $('anlg').innerHTML=`<svg viewBox="0 0 400 400">${t}</svg>`; _an={d:''}; }
+function anTick(now){ if(!_an) anBuild(); const h=now.getHours()%12, m=now.getMinutes(), s=now.getSeconds()+ (now.getMilliseconds()>=500?.5:0);
+  $('anHh').setAttribute('transform',`rotate(${h*30+m*.5+s/120} 200 200)`); $('anMh').setAttribute('transform',`rotate(${m*6+s*.1} 200 200)`); $('anSh').setAttribute('transform',`rotate(${s*6} 200 200)`);
+  const dt=String(fmtT(now)); if($('anDT').textContent!==dt) $('anDT').textContent=dt;
+  const key=now.getDate()+':'+m; if(_an.d===key) return; _an.d=key;
+  try{ const pl=dayPlan(now).list.filter(p=>p.k!=='sunrise'); const ang=d=>((d.getHours()%12)*30+d.getMinutes()*.5)*Math.PI/180; const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
+    $('anPr').innerHTML=pl.map(p=>{ const [x,y]=P(162,ang(p.az)); return `<circle cx="${x}" cy="${y}" r="4.5" fill="#e6c77c" stroke="#0a1428" stroke-width="1.5"/>`; }).join('');
+    const nx=pl.find(p=>p.az>now); if(nx && nx.az-now<12*3600000){ const a0=ang(now), a1=a0+(nx.az-now)/43200000*2*Math.PI, [x0,y0]=P(162,a0),[x1,y1]=P(162,a1);
+      $('anArc').setAttribute('d',`M${x0} ${y0} A162 162 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`); $('anNx').textContent=nx.n; }
+    else { $('anArc').setAttribute('d',''); $('anNx').textContent=''; } }catch(e){} }
 /* write to the screen only when something changed, so the moving ticker is never disturbed */
 const _w={};
 function _set(id,k,v,f){ const key=id+k; if(_w[key]===v) return; _w[key]=v; f($(id),v); }
@@ -1164,6 +1234,7 @@ function tick(){
   if(S.theme==='widget'){ try{wgtTick(now)}catch(e){} }
   if(S.theme==='flip'||S.theme==='flip2'){ try{flipTick(now)}catch(e){} }
   if(S.theme==='wood'||S.theme==='marble'){ try{rollTick(now)}catch(e){} }
+  if(S.theme==='anlg'){ try{anTick(now)}catch(e){} }
   if(S.theme==='flipcal'||S.theme==='flipcal2'){ try{calTick(now)}catch(e){} }
   H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); D('ss',S.showSec?'':'none');
   if(lastMin){ CD((state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
@@ -1713,7 +1784,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796073677';
+(function(){ if(window.ANDROID_TV) return; var V='1796074046';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
