@@ -767,6 +767,34 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.land.th-anlg #dates .day{font-size:52px}
 #stage.land.th-anlg #rows .row{height:118px}
 #stage.land.th-anlg #bottom{margin:12px 30px 10px}
+/* ===== 16 silver & gold ===== */
+#stage.th-gold{background:linear-gradient(160deg,#c9ccd2 0%,#eef0f3 22%,#b9bdc4 45%,#f4f5f7 64%,#c3c7ce 84%,#e6e8ec 100%)}
+#stage.th-gold{--g:linear-gradient(100deg,#9a6b16 0%,#e8c25e 22%,#fff1b8 38%,#d9a93c 52%,#a6741e 66%,#f3d47c 82%,#9a6b16 100%)}
+#stage.th-gold #nameImg{background:#2b2f36}
+#stage.th-gold #clock .hm{background:var(--g);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gsh 6s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(60,40,0,.35))}
+#stage.th-gold #clock .s{color:#2b2f36}
+@keyframes gsh{0%,40%{background-position:100% 0}100%{background-position:-20% 0}}
+#stage.th-gold #dates{color:#2b2f36}#stage.th-gold #dates .day{color:#2b2f36}
+#stage.th-gold #thead{background:linear-gradient(180deg,#3a3f47,#24272d);border:0;border-radius:18px;color:#f1d27c;box-shadow:0 8px 18px rgba(30,35,45,.25),inset 0 -2px 0 #d9a93c}
+#stage.th-gold #rows .row{height:134px;margin-bottom:9px;border:1.5px solid #d9b45a;border-radius:22px;
+  background:linear-gradient(180deg,#ffffff 0%,#f2f3f5 55%,#e4e6ea 100%);box-shadow:0 6px 14px rgba(30,35,45,.14),inset 0 1px 0 #fff}
+#stage.th-gold #rows .row.six{height:116px}
+#stage.th-gold #rows .row.sun{height:78px;background:transparent;border-color:transparent;box-shadow:none}
+#stage.th-gold .row .nm::before,#stage.th-gold .row .nm::after{background:#d9b45a;opacity:.6}
+#stage.th-gold #rows .row.next{background:var(--g);background-size:220% 100%;animation:gsh 6s ease-in-out infinite;border:0;box-shadow:0 12px 26px rgba(120,80,10,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+#stage.th-gold #bottom{background:linear-gradient(180deg,#3a3f47,#1f2227);border:0;border-radius:30px;box-shadow:0 0 0 3px #d9b45a,0 16px 30px rgba(30,35,45,.3)}
+#stage.th-gold #bottom .lbl{color:#f1d27c}#stage.th-gold #bottom .lbl small{color:#aeb3bb}
+#stage.th-gold #bottom #cd{background:var(--g);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gsh 6s ease-in-out infinite}
+#stage.th-gold:not(.land) #bottom #cd{font-size:150px!important;line-height:1.05}
+#stage.th-gold #bottom svg *{stroke:#f1d27c}
+#stage.th-gold #ticker{background:linear-gradient(180deg,#2b2f36,#1b1e22);border-top:3px solid #d9b45a}
+#stage.th-gold.card #card{background:linear-gradient(180deg,#fff,#eef0f3);border:2px solid #d9b45a;box-shadow:0 14px 30px rgba(30,35,45,.18)}
+#stage.th-gold #card .ck{background:var(--g);color:#2b1a02}
+#stage.th-gold{--cardHl:#9a6b16}
+#stage.th-gold #card .cb{color:#24272d}
+#stage.th-gold.card #nextLine{background:linear-gradient(180deg,#3a3f47,#24272d);color:#f1d27c;box-shadow:inset 0 -2px 0 #d9b45a}
+#stage.land.th-gold #rows .row{height:116px}
+
 </style>
 </head>
 <body>
@@ -859,6 +887,7 @@ const THEMES = {
  flipcal2:{n:'ساعة التقويم البيضاء',c:'nopat fcal',v:{bg:'#f4f4f4',bg2:'#e2e2e2',pattern:'rgba(0,0,0,0)',ink:'#141414',muted:'#666',line:'#bbb',bar:'#141414',barInk:'#fff',azan:'#f6f6f6',iqama:'#ffd7d2',sec:'#e53935',hl:'transparent',hlInk:'#141414',hlAzan:'#f6f6f6',hlIqama:'#ffd7d2',panel:'#fff',tick:'#141414',tickInk:'#fff'}},
  marble:{n:'الرخامي',c:'bgi',bgImg:'marble',v:{bg:'#f6f6f4',bg2:'#e8e7e3',pattern:'rgba(0,0,0,0)',ink:'#0f1830',muted:'#6b6f7a',line:'#b8923f',bar:'#14213d',barInk:'#f3d58a',azan:'#ececec',iqama:'#f3c96a',sec:'#b8923f',hl:'transparent',hlInk:'#0f1830',hlAzan:'#ececec',hlIqama:'#f3c96a',panel:'rgba(255,255,255,.7)',tick:'#14213d',tickInk:'#f3d58a'}},
  anlg:{n:'الساعة الكبرى',c:'',v:{bg:'#0a1428',bg2:'#050a16',pattern:'rgba(212,175,106,.05)',ink:'#f6efdc',muted:'#9aa6c0',line:'#d4af6a',bar:'transparent',barInk:'#e6c77c',azan:'#f6efdc',iqama:'#e6c77c',sec:'#e6c77c',hl:'transparent',hlInk:'#0a1428',hlAzan:'#0a1428',hlIqama:'#3a2a08',panel:'rgba(255,255,255,.05)',tick:'#050a16',tickInk:'#e6c77c'}},
+ gold:{n:'الفضي والذهبي',c:'',v:{bg:'#e6e8ec',bg2:'#c3c7ce',pattern:'rgba(150,110,30,.10)',ink:'#24272d',muted:'#5d636d',line:'#d9b45a',bar:'#2b2f36',barInk:'#f1d27c',azan:'#24272d',iqama:'#9a6b16',sec:'#2b2f36',hl:'#d9a93c',hlInk:'#2b1a02',hlAzan:'#2b1a02',hlIqama:'#2b1a02',panel:'#ffffff',tick:'#2b2f36',tickInk:'#f1d27c'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}}
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
