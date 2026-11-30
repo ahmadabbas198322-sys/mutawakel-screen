@@ -779,6 +779,9 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-gold.card #nextLine{background:linear-gradient(180deg,#3a3f47,#24272d);color:#f1d27c;box-shadow:inset 0 -2px 0 #d9b45a}
 #stage.land.th-gold #rows .row{height:116px}
 
+
+#anSh{transform-box:view-box;transform-origin:200px 200px}
+@keyframes anSw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1201,8 +1204,14 @@ function anBuild(){ const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
   t+=`<g id="anSh"><line x1="200" y1="236" x2="200" y2="30" stroke="#e8c26a" stroke-width="2"/><circle cx="200" cy="58" r="5" fill="none" stroke="#e8c26a" stroke-width="2"/><circle cx="200" cy="226" r="6" fill="#e8c26a"/></g>`;
   t+=`<circle cx="200" cy="200" r="10" fill="url(#anG)"/><circle cx="200" cy="200" r="4" fill="#0a1428"/>`;
   $('anlg').innerHTML=`<svg viewBox="0 0 400 400">${t}</svg>`; _an={d:''}; }
+
+/* smooth sweeping second hand (compositor animation, resynced every minute) */
+function anSweep(now){ const e=$('anSh'); if(!e) return; const m=now.getMinutes();
+  if(e._m===m && e._ok) return; e._m=m; e._ok=1;
+  const off=now.getSeconds()+now.getMilliseconds()/1000;
+  e.style.animation='none'; void e.getBoundingClientRect(); e.style.animation=`anSw 60s linear ${-off}s infinite`; }
 function anTick(now){ if(!_an) anBuild(); const h=now.getHours()%12, m=now.getMinutes(), s=now.getSeconds()+ (now.getMilliseconds()>=500?.5:0);
-  $('anHh').setAttribute('transform',`rotate(${h*30+m*.5+s/120} 200 200)`); $('anMh').setAttribute('transform',`rotate(${m*6+s*.1} 200 200)`); $('anSh').setAttribute('transform',`rotate(${s*6} 200 200)`);
+  $('anHh').setAttribute('transform',`rotate(${h*30+m*.5+s/120} 200 200)`); $('anMh').setAttribute('transform',`rotate(${m*6+s*.1} 200 200)`); anSweep(now);
   const dt=String(fmtT(now)); if($('anDT').textContent!==dt) $('anDT').textContent=dt;
   const key=now.getDate()+':'+m; if(_an.d===key) return; _an.d=key;
   try{ const pl=dayPlan(now).list.filter(p=>p.k!=='sunrise'); const ang=d=>((d.getHours()%12)*30+d.getMinutes()*.5)*Math.PI/180; const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
@@ -1813,7 +1822,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796074532';
+(function(){ if(window.ANDROID_TV) return; var V='1796074649';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
