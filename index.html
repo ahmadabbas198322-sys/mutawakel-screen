@@ -1165,7 +1165,7 @@ function anBuild(){ const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
     if(i%3===0){ const [x,y]=P(140,a); t+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-size="36" font-weight="700" fill="url(#anG)" font-family="Tajawal">${i||12}</text>`; }
     else { t+=`<g transform="rotate(${i*30} 200 200)"><rect x="196" y="22" width="8" height="30" rx="2" fill="url(#anG)"/><rect x="198.5" y="25" width="3" height="24" rx="1" fill="#fff" opacity=".35"/></g>`; } }
   t+=`<g id="anPr"></g>`;
-  t+=`<rect x="148" y="246" width="104" height="34" rx="8" fill="#060d20" stroke="url(#anG)" stroke-width="1.5"/><text id="anDT" x="200" y="271" text-anchor="middle" font-size="19" font-weight="700" fill="#f6efdc" font-family="Tajawal" direction="ltr"></text>`;
+  t+=`<rect x="128" y="240" width="144" height="52" rx="12" fill="#060d20" stroke="url(#anG)" stroke-width="2"/><text id="anDT" x="200" y="279" text-anchor="middle" font-size="36" font-weight="700" fill="#f6efdc" font-family="Tajawal" direction="ltr"></text>`;
   t+=`<text id="anNx" x="200" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#e6c77c" font-family="Tajawal"></text>`;
   t+=`<g id="anHh"><path d="M200 218 L192 200 L200 92 L208 200 Z" fill="url(#anH)"/><path d="M200 200 L200 100" stroke="#0a1428" stroke-width="1" opacity=".4"/></g>`;
   t+=`<g id="anMh"><path d="M200 222 L194 200 L200 40 L206 200 Z" fill="url(#anH)"/><path d="M200 200 L200 48" stroke="#0a1428" stroke-width="1" opacity=".4"/></g>`;
@@ -1784,7 +1784,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796074046';
+(function(){ if(window.ANDROID_TV) return; var V='1796074267';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
