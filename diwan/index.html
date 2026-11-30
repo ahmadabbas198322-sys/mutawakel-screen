@@ -722,6 +722,14 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-flip:not(.land) #bottom .lbl small,#stage.th-flip2:not(.land) #bottom .lbl small,#stage.th-marble:not(.land) #bottom .lbl small{font-size:.6em}
 
 #stage.th-wood:not(.land) #bottom #cd:not(.iqm),#stage.th-marble:not(.land) #bottom #cd:not(.iqm){font-size:160px!important}
+
+.themes{display:flex!important;grid-template-columns:none!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 12px;-webkit-overflow-scrolling:touch}
+.themes .th{flex:0 0 150px;scroll-snap-align:center;padding:6px;transition:transform .25s ease,border-color .25s}
+.themes .th:focus,.themes .th:hover{transform:scale(1.06)}
+.th .tp{height:256px;border-radius:10px;margin-bottom:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.th .tp img{width:100%;height:100%;object-fit:cover;display:block}
+#set{transition:background .35s}#setBox{transition:opacity .35s}
+#set.peek{background:transparent!important}#set.peek #setBox{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1168,7 +1176,7 @@ function tick(){
          : ram && next.k==='maghrib' ? 'المتبقي على الإفطار<small>Time to Iftar</small>'
          : ram && next.k==='fajr' ? 'المتبقي على الإمساك<small>Time to Imsak</small>'
                                  : `المتبقي على أذان ${next.n}<small>Time to next Azan</small>`);
-    CD((fmtDur(target-t,true))); C('cd','num');
+    CD((target-t>=3600000? (()=>{const m=Math.floor((target-t)/60000);return Math.floor(m/60)+':'+p2(m%60)})() : fmtDur(target-t,false))); C('cd','num');
     F('cd','172px');
   }
   // clock area: countdown for the last minute, then hold at 0
@@ -1665,7 +1673,7 @@ function get(p){return p.split('.').reduce((o,k)=>o[k],S)}
 function setv(p,v){const ks=p.split('.');let o=S;while(ks.length>1)o=o[ks.shift()];o[ks[0]]=v}
 function sgn(n){return (n>0?'+':'')+n}
 function buildSettings(){
-  const th=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="th${S.theme===k?' sel':''}" data-theme="${k}"><div class="sw" style="background:linear-gradient(180deg,${t.v.bg},${t.v.bg2})"><i style="background:${t.v.azan}"></i><i style="background:${t.v.bar}"></i><i style="background:${t.v.iqama}"></i></div>${t.n}</button>`).join('');
+  const th=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="th${S.theme===k?' sel':''}" data-theme="${k}"><div class="tp" style="background:linear-gradient(180deg,${t.v.bg},${t.v.bg2})"><img src="thumbs/${k}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>${t.n}</button>`).join('');
   const cells=(obj,min,max,signed)=>PR.map(p=>`<div class="cell">${p.n}${stepperCell(obj+'.'+p.k,min,max,signed)}</div>`).join('');
   const sec=(t,body)=>`<div class="sec" data-title="${t}"><h4>${t}</h4>${body}</div>`;
   $('setBody').innerHTML=`<div id="menu"></div>`+
@@ -1684,7 +1692,7 @@ function buildSettings(){
   sec('القنوات المباشرة',`
    <div class="f"><label>اختر القناة</label><div style="display:flex;flex-direction:column;gap:12px;flex:1">${Object.entries(TVCH).map(([k,c])=>`<button type="button" class="btn" data-act="tv:${k}">▶ ${c.n}</button>`).join('')}<button type="button" class="btn" data-act="tvstop">■ إيقاف البث</button></div></div>
    <p class="note" style="opacity:.75;font-size:.8em;margin:.4em 0 0">بث مرئي مباشر يحتاج إنترنت (تقريباً 1 جيجا كل ساعتين إلى ثلاث). يظهر مكان البطاقات، ويتوقف وقت الأذان ثم يرجع.</p>`)+
-  sec('الثيم والألوان',`<div class="themes">${th}</div>`)+
+  sec('الثيم والألوان',`<div class="themes" id="thRow">${th}</div><p class="note" style="opacity:.7;font-size:.8em;margin:.5em 0 0">اختر الثيم وتختفي الإعدادات ثواني عشان تشوفه على الشاشة.</p>`)+
   sec('اتجاه الشاشة',`
    <div class="f"><label>تصميم الشاشة</label>${cyc("iOrient",[['p','طولي'],['l','عرضي']],S.orient==='l'?'l':'p')}</div>
    <div class="f"><label>تدوير الشاشة</label>${cyc("iRot",[['0','بدون'],['90','90°'],['270','270°'],['180','180°']],String(S.rotate))}</div>`)+
@@ -1834,6 +1842,12 @@ let adhanPlayed='';
 function adhanAudio(){ return $('adhanAudio'); }
 function playAdhan(){ const a=adhanAudio(); if(!a) return; try{ a.currentTime=0; const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
 function stopAdhan(){ const a=adhanAudio(); if(a){ try{ a.pause(); a.currentTime=0; }catch(e){} } }
+
+/* theme picker: thumbnails slide smoothly; picking a theme fades the settings so the screen shows through */
+let _pk=0;
+function thPeek(){ const st=$('set'); clearTimeout(_pk); st.classList.add('peek'); _pk=setTimeout(()=>st.classList.remove('peek'),3200); }
+document.addEventListener('keydown',()=>{ const st=$('set'); if(st&&st.classList.contains('peek')){ clearTimeout(_pk); st.classList.remove('peek'); } },true);
+document.addEventListener('focusin',e=>{ const b=e.target&&e.target.closest&&e.target.closest('.th'); if(b) try{ b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}) }catch(_){} });
 function openSet(){ curPage=-1; buildSettings(); $('set').classList.add('on'); }
 /* back: from a page to the menu, from the menu out (TV back key calls this too) */
 function closeSet(){ if(!$('set').classList.contains('on')){ endSim(); return; } if(curPage>=0){ showMenu(curPage); return; } closeAll(); }
@@ -1849,7 +1863,7 @@ $('set').addEventListener('click',e=>{
   if(b.classList.contains('back')){showMenu(curPage);return}
   if(b.dataset.d){bump(b.closest('.stp'),+b.dataset.d);return}
   if(b.dataset.c){cycle(b.closest('.stp'),+b.dataset.c);return}
-  if(b.dataset.theme){S.theme=b.dataset.theme;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('sel',x===b));live();return}
+  if(b.dataset.theme){S.theme=b.dataset.theme;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('sel',x===b));live();thPeek();return}
   if(b.dataset.act&&b.dataset.act.startsWith('play:')){ qPlay(b.dataset.act.slice(5)); closeAll(); return }
   if(b.dataset.act==='qstop'){ qStop(); closeAll(); return }
   if(b.dataset.act&&b.dataset.act.startsWith('tv:')){ tvStart(b.dataset.act.slice(3)); closeAll(); toast('جاري تشغيل '+TVCH[TV.on].n); return }
