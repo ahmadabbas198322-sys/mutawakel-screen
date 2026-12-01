@@ -1376,7 +1376,8 @@ function favMarks(){ const r=$('thRow'); if(!r) return; r.classList.toggle('fav'
 /* favourite themes: rotate every N days in the chosen order */
 function favApply(force){ const f=(S.favs||[]).filter(k=>THEMES[k]); if(!S.favOn||f.length<2) return;
   const d=new Date(kNow()), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000), n=Math.max(1,S.favDays||7);
-  const k=f[Math.floor(day/n)%f.length]; if(S.theme!==k){ S.theme=k; save(); live(); } }
+  if(S.favStart==null||S.favStart>day){ S.favStart=day; save(); }
+  const k=f[Math.floor((day-S.favStart)/n)%f.length]; if(S.theme!==k){ S.theme=k; save(); live(); } }
 setInterval(()=>{ try{favApply()}catch(e){} },60000); setTimeout(()=>{ try{favApply()}catch(e){} },2500);
 /* write to the screen only when something changed, so the moving ticker is never disturbed */
 const _w={};
@@ -1881,7 +1882,7 @@ $('set').addEventListener('click',e=>{
   if(b.classList.contains('back')){showMenu(curPage);return}
   if(b.dataset.d){bump(b.closest('.stp'),+b.dataset.d);return}
   if(b.dataset.c){cycle(b.closest('.stp'),+b.dataset.c);return}
-  if(b.dataset.theme&&S.favOn){ const k=b.dataset.theme; let f=(S.favs||[]).filter(x=>THEMES[x]); if(f.includes(k)) f=f.filter(x=>x!==k); else { if(f.length>=5){ toast('الحد الأقصى ٥ ثيمات'); return } f.push(k); } S.favs=f; save(); favMarks(); if(f.length<2) toast('اختر ثيمين على الأقل'); else favApply(); return }
+  if(b.dataset.theme&&S.favOn){ const k=b.dataset.theme; let f=(S.favs||[]).filter(x=>THEMES[x]); if(f.includes(k)) f=f.filter(x=>x!==k); else { if(f.length>=5){ toast('الحد الأقصى ٥ ثيمات'); return } f.push(k); } S.favs=f; S.favStart=null; save(); favMarks(); if(f.length<2) toast('اختر ثيمين على الأقل'); else favApply(); return }
   if(b.dataset.theme){S.theme=b.dataset.theme;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('sel',x===b));live();thPeek();return}
   if(b.dataset.act==='prepNow'){prepForce=Date.now()+S.cardDur*1000;cardShownIdx=-1;closeAll();tick();return}
   if(b.dataset.act==='clkSync'){ const ok=CLK.sync(true); const o=$('clkSt'); if(o) o.textContent=CLK.status(); (typeof toast==='function')&&toast(ok?'تم ضبط الوقت من الإنترنت':'ما قدرت أوصل للإنترنت'); return }
@@ -1932,7 +1933,7 @@ function setField(id,v){
   if(t.id==='iName')S.name=t.value; else if(t.id==='iFont')S.nameFont=t.value;
   else if(t.id==='iH12')S.h12=t.value==='1'; else if(t.id==='iSec')S.showSec=t.value==='1';
   else if(t.id==='iSun')S.showSun=t.value==='1'; else if(t.id==='iRot')S.rotate=+t.value;
-  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iDkC')S.dkCards=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iFavOn'){S.favOn=t.value==='1'; setTimeout(favMarks,0);} else if(t.id==='iFavD')S.favDays=+t.value;
+  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iDkC')S.dkCards=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
   else if(t.id==='iAN')S.adhanNotify=t.value==='1'; else if(t.id==='iAS')S.adhanSound=t.value==='1'; else if(t.id==='iAI')S.adhanInApp=t.value==='1';
   else if(t.id.startsWith('iAP_'))S.adhanPr[t.id.slice(4)]=t.value==='1';
   else if(t.id==='iTick')S.ticker=t.value; else if(t.id==='iMode')S.nameMode=t.value;
@@ -1990,7 +1991,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796136182';
+(function(){ if(window.ANDROID_TV) return; var V='1796147910';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
