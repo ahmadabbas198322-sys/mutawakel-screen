@@ -1360,9 +1360,10 @@ function tick(){
   $('ovIqama').classList.toggle('on', !!showIq);
   if(showIq){ H('oiC',digits(fmtDur(state.left))); }
   $('ovPrayer').classList.toggle('on', state.mode==='prayer');
-  $('ovAdhImg').classList.toggle('on', state.mode==='adhkar' && S.adhkarStyle==='img');
-  $('ovAdhW').classList.toggle('on', state.mode==='adhkar' && S.adhkarStyle==='wheel'); if(state.mode==='adhkar' && S.adhkarStyle==='wheel') try{awTick(state,t)}catch(e){}
-  $('ovAdhkar').classList.toggle('on', state.mode==='adhkar' && S.adhkarStyle==='txt');
+  const adS=simAdh||S.adhkarStyle;
+  $('ovAdhImg').classList.toggle('on', state.mode==='adhkar' && adS==='img');
+  $('ovAdhW').classList.toggle('on', state.mode==='adhkar' && adS==='wheel'); if(state.mode==='adhkar' && adS==='wheel') try{awTick(state, simAdh==='wheel'? state.s+(t-state.s)*5 : t)}catch(e){}
+  $('ovAdhkar').classList.toggle('on', state.mode==='adhkar' && adS==='txt');
 }
 
 /* ---------- reminder card ---------- */
@@ -1717,7 +1718,8 @@ function buildSettings(){
     <button class="btn" data-sim="last">آخر دقيقة</button>
     <button class="btn" data-sim="zero">الصفر</button>
     <button class="btn" data-sim="prayer">الشاشة السوداء</button>
-    <button class="btn" data-sim="adhkar">الأذكار</button>
+    <button class="btn" data-sim="adhkar">الأذكار (اللوحة)</button>
+    <button class="btn" data-sim="adhkarW">الأذكار التفاعلية</button>
     <button class="btn" data-sim="off">الوقت الحقيقي</button>
    </div>`)+
   `<div class="btns" id="menuBtns" style="margin-top:22px"><button class="btn pri" id="saveBtn">حفظ وإغلاق</button><button class="btn" id="resetBtn">استرجاع الافتراضي</button></div>`;
@@ -1852,11 +1854,13 @@ function setField(id,v){
   else return;
   live(); if(id==='iRot') layout();
 }
+let simAdh='';
 function simulate(m){
+  simAdh=''; if(m==='adhkarW'){ simAdh='wheel'; m='adhkar'; if(_aw) _aw.cur=-1; } else if(m==='adhkar') simAdh='img';
   if(m==='off'){simOffset=0;tick();return}
   simOffset=0; const now=kNow(), x=dayPlan(now).list[2]; // العصر
   const z=x.iq.getTime()+S.zeroMin*60000;
-  const target={iqama:x.az.getTime()+60000*3, last:x.iq.getTime()-58000, zero:x.iq.getTime()+3000, prayer:z+3000, adhkar:z+x.pray*60000+3000}[m];
+  const target={iqama:x.az.getTime()+60000*3, last:x.iq.getTime()-58000, zero:x.iq.getTime()+3000, prayer:z+3000, adhkar:z+(S.blackOn?x.pray*60000:0)+3000}[m];
   simOffset=target-now.getTime(); tick();
 }
 
@@ -1901,7 +1905,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796104101';
+(function(){ if(window.ANDROID_TV) return; var V='1796104429';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
