@@ -885,6 +885,12 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-flip2:not(.land) #bottom #cd.iqm{font-size:148px!important}
 #stage.th-flip2:not(.land) #bottom #cd .fl.cdf{--h:1.06em}#stage.th-flip2:not(.land) #bottom #cd{margin-bottom:10px}
 #stage.th-flip2:not(.land) #bottom .lbl{font-size:36px}#stage.th-flip2:not(.land) #bottom .lbl small{font-size:.55em}
+
+#ovAdhW .tc{display:inline-block;margin-inline-start:.4em;padding:.02em .5em;border-radius:30px;border:2px solid #b79a6b;color:#8b6a3e;font-size:.75em;background:#fff;vertical-align:middle}
+#ovAdhW .it:not(.on) .tc{display:none}
+#ovAdhW.fin .it{color:#2e2b27!important}
+
+.favs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.favs .btn[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
 </style>
 </head>
 <body>
@@ -1334,18 +1340,18 @@ const AW=[
  {x:'لا حول ولا قوة إلا بالله',w:2},
  {x:'لا إلَه إلا الله ولا نعبدَ إلا إياه، له النِّعمة وله الفضل وله الثناء الحسن',w:3.5},
  {x:'لا إله إلا الله مخلصين لَه الدين ولو كره الكافرون',w:2.5},
- {x:'لا إله إلا الله وحده لا شريك له، لَه الملك وله الحمد، يحيي ويميت، وهو على كل شيء قدير',n:'عشر مرات بعد صلاتي الفجر والمغرب',w:5},
+ {x:'لا إله إلا الله وحده لا شريك له، لَه الملك وله الحمد، يحيي ويميت، وهو على كل شيء قدير',n:'عشر مرات بعد صلاتي الفجر والمغرب',w:5,ten:1},
  {tas:1,w:15},
  {x:'ثم تمام المائة: لا إله إلا الله وحده لا شريك له، لَه الملك، وله الحمد، وهو على كل شيء قدير',w:3.5},
- {x:'قراءة آية الكرسي (الله لا إله إلا هو الحي القيوم …)',w:5},
- {x:'قراءة سورة الإخلاص (قل هو الله أحد …) والمعوذتين (قل أعوذ بربّ الفلق …) (قل أعوذ بربّ الناس …)',w:6}];
+ {x:'قراءة آية الكرسي (الله لا إله إلا هو الحي القيوم …)',w:5,sec:20},
+ {x:'قراءة سورة الإخلاص (قل هو الله أحد …) والمعوذتين (قل أعوذ بربّ الفلق …) (قل أعوذ بربّ الناس …)',w:6,sec:30}];
 let _aw=null;
 function awBuild(){ const o=$('ovAdhW'); try{ o.style.setProperty('--paperBg',THEME_BG.paper); o.style.setProperty('--paperBgL',THEME_BG.paperL); }catch(e){} const words=s=>s.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
   let beads=''; for(let i=0;i<33;i++){ const a=(i/33)*2*Math.PI-Math.PI/2; beads+=`<circle cx="${(320+290*Math.cos(a)).toFixed(1)}" cy="${(320+290*Math.sin(a)).toFixed(1)}" r="13"/>`; }
   let motes=''; for(let i=0;i<16;i++) motes+=`<i class="mote" style="left:${60+Math.random()*960|0}px;top:${900+Math.random()*900|0}px;animation-duration:${9+Math.random()*9|0}s;animation-delay:-${Math.random()*16|0}s"></i>`;
   o.innerHTML=`<div class="rays"></div><svg class="arch" viewBox="0 0 1080 1920" preserveAspectRatio="none"><path d="M60 1900 V560 C60 330 300 250 540 120 C780 250 1020 330 1020 560 V1900" fill="none" stroke="var(--aw)" stroke-width="3" opacity=".45"/><path d="M84 1900 V570 C84 350 316 272 540 148 C764 272 996 350 996 570 V1900" fill="none" stroke="var(--aw)" stroke-width="1.2" opacity=".28"/></svg>${motes}
    <div class="hd"><b>الأذكارُ بعدَ الصلاة</b><small id="awL"></small></div>
-   <div class="wh">${AW.map(d=>d.tas?`<div class="it tas"><div class="tl"><span class="tp">سبحان الله <em>٣٣</em></span><span class="tp">الحمد لله <em>٣٣</em></span><span class="tp">الله أكبر <em>٣٣</em></span></div><div class="tr" hidden><svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="290" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="2"/><g class="bd">${beads}</g></svg><div class="c"><b>0</b><span>سبحان الله</span><i></i></div></div></div>`:`<div class="it">${words(d.x)}${d.n?`<span class="n">${d.n}</span>`:''}</div>`).join('')}</div>
+   <div class="wh">${AW.map(d=>d.tas?`<div class="it tas"><div class="tl"><span class="tp">سبحان الله <em>٣٣</em></span><span class="tp">الحمد لله <em>٣٣</em></span><span class="tp">الله أكبر <em>٣٣</em></span></div><div class="tr" hidden><svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="290" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="2"/><g class="bd">${beads}</g></svg><div class="c"><b>0</b><span>سبحان الله</span><i></i></div></div></div>`:`<div class="it">${words(d.x)}${d.n?`<span class="n">${d.n}</span>`:''}${d.ten?'<span class="tc" hidden>١ / ١٠</span>':''}</div>`).join('')}</div>
    <div class="dots">${AW.map(()=>'<i></i>').join('')}</div>`;
   _aw={cur:-1,its:[...o.querySelectorAll('.it')],dots:[...o.querySelectorAll('.dots i')],tot:AW.reduce((a,d)=>a+d.w,0)}; }
 function awFit(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) return; let fs=46; w.style.fontSize=fs+'px'; while((w.scrollHeight>w.clientHeight+2 || w.scrollWidth>w.clientWidth+2) && fs>18){ fs-=1; w.style.fontSize=fs+'px'; } }
@@ -1353,15 +1359,28 @@ function awLayout(){ awFit(); return; const A=_aw, its=A.its, cur=A.cur, hOn=its
   its.forEach((e,j)=>{ const d=j-cur, ad=Math.abs(d); let y;
     if(d===0) y=-hOn/2; else if(d<0){ y=-hOn/2-40; for(let k=cur-1;k>j;k--) y-=its[k].offsetHeight*.7+16; y-=e.offsetHeight*.8; } else { y=hOn/2+40; for(let k=cur+1;k<j;k++) y+=its[k].offsetHeight*.7+16; }
     e.style.transform=`translateY(${y}px) rotateX(${Math.max(-60,Math.min(60,-d*15))}deg) scale(${d===0?1:.82})`; e.style.opacity=d===0?1:Math.max(0,.6-ad*.14); e.style.filter=d===0?'none':`blur(${Math.min(3,ad*.7)}px)`; }); }
+function awPlan(dur,pk){ const ten=(pk==='fajr'||pk==='maghrib'); const fx=AW.map(d=>d.ten?(ten?40:4):d.sec||0);
+  const fixed=fx.reduce((a,b)=>a+b,0), wsum=AW.reduce((a,d,j)=>a+(fx[j]?0:d.w),0);
+  let unit=Math.min(5,Math.max(1,(dur/1000*.97-fixed)/wsum)); let L=AW.map((d,j)=>fx[j]||d.w*unit);
+  const tot=L.reduce((a,b)=>a+b,0), cap=dur/1000*.97; if(tot>cap) L=L.map(x=>x*cap/tot); return {L,ten}; }
 function awTick(state,t){ if(!_aw) awBuild(); const A=_aw; const dur=Math.max(60000,(state.e||t+1)-(state.s||t));
-  let u=Math.max(0,Math.min(.9999,(t-state.s)/dur))*A.tot, i=0; while(i<AW.length-1 && u>=AW[i].w){ u-=AW[i].w; i++; } const p=Math.min(1,u/AW[i].w);
+  const pk=state.x&&state.x.k; if(!A.plan||A.pk!==pk||A.dur!==dur){ A.plan=awPlan(dur,pk); A.pk=pk; A.dur=dur; A.cur=-1; A.its.forEach(e=>{ const c=e.querySelector('.tc'); if(c) c.hidden=!A.plan.ten; }); }
+  const L=A.plan.L; let u=Math.max(0,(t-state.s)/1000), i=0; while(i<AW.length && u>=L[i]){ u-=L[i]; i++; }
+  const ov=$('ovAdhW'); if(i>=AW.length){ if(!ov.classList.contains('fin')){ ov.classList.add('fin'); A.cur=AW.length; A.its.forEach(e=>e.classList.remove('on','dn')); A.dots.forEach(d=>d.className='done'); $('awL').textContent='تقبّل الله منا ومنكم'; } return; }
+  ov.classList.remove('fin'); const p=Math.min(1,u/L[i]);
   if(i!==A.cur){ A.cur=i; A.its.forEach((e,j)=>{ e.classList.toggle('on',j===i); e.querySelectorAll('.w').forEach(w=>w.classList.remove('lit')); const r=e.querySelector('.tr'); if(r) r.hidden=true; });
     A.dots.forEach((d,j)=>d.className=j===i?'on':j<i?'done':''); A.its.forEach((x,j)=>x.classList.toggle('dn',j<i)); $('awL').textContent=`الذكر ${i+1} من ${AW.length}`; requestAnimationFrame(awLayout); }
   const e=A.its[i];
   if(AW[i].tas){ const c=Math.min(99,Math.floor(p*101)), ph=Math.min(2,Math.floor(c/33)), k=c>=99?33:c-ph*33; e.querySelectorAll('.tp').forEach((t,j)=>{ t.classList.toggle('go',j===ph); t.classList.toggle('dn',j<ph); }); if(e._k!==k){ e._k=k; const em=e.querySelectorAll('.tp em')[ph]; if(em) em.textContent=k; e.querySelectorAll('.tp em').forEach((m,j)=>{ if(j!==ph) m.textContent='٣٣'; }); }
     e.querySelectorAll('.bd circle').forEach((b,j)=>{ b.setAttribute('fill',j<k?'var(--aw)':'var(--ink)'); b.setAttribute('fill-opacity',j<k?1:.18); b.setAttribute('r',j===k-1?19:13); });
     e.querySelector('.c b').textContent=k; e.querySelector('.c span').textContent=['سبحان الله','الحمد لله','الله أكبر'][ph]; e.querySelector('.c i').textContent=`${['١','٢','٣'][ph]} من ٣`; }
-  e.style.setProperty('--pr',p.toFixed(3)); }
+  e.style.setProperty('--pr',p.toFixed(3)); if(AW[i].ten&&A.plan.ten){ const n=Math.min(10,1+Math.floor(p*10)); const c=e.querySelector('.tc'); const tx=n.toLocaleString('ar-EG')+' / ١٠'; if(c&&c.textContent!==tx) c.textContent=tx; } }
+
+/* favourite themes: rotate every N days in the chosen order */
+function favApply(force){ const f=(S.favs||[]).filter(k=>THEMES[k]); if(!S.favOn||f.length<2) return;
+  const d=new Date(kNow()), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000), n=Math.max(1,S.favDays||7);
+  const k=f[Math.floor(day/n)%f.length]; if(S.theme!==k){ S.theme=k; save(); live(); } }
+setInterval(()=>{ try{favApply()}catch(e){} },60000); setTimeout(()=>{ try{favApply()}catch(e){} },2500);
 /* write to the screen only when something changed, so the moving ticker is never disturbed */
 const _w={};
 function _set(id,k,v,f){ const key=id+k; if(_w[key]===v) return; _w[key]=v; f($(id),v); }
@@ -1930,7 +1949,11 @@ function buildSettings(){
   sec('القنوات المباشرة',`
    <div class="f"><label>اختر القناة</label><div style="display:flex;flex-direction:column;gap:12px;flex:1">${Object.entries(TVCH).map(([k,c])=>`<button type="button" class="btn" data-act="tv:${k}">▶ ${c.n}</button>`).join('')}<button type="button" class="btn" data-act="tvstop">■ إيقاف البث</button></div></div>
    <p class="note" style="opacity:.75;font-size:.8em;margin:.4em 0 0">بث مرئي مباشر يحتاج إنترنت (تقريباً 1 جيجا كل ساعتين إلى ثلاث). يظهر مكان البطاقات، ويتوقف وقت الأذان ثم يرجع.</p>`)+
-  sec('الثيم والألوان',`<div class="themes" id="thRow">${th}</div><p class="note" style="opacity:.7;font-size:.8em;margin:.5em 0 0">اختر الثيم وتختفي الإعدادات ثواني عشان تشوفه على الشاشة.</p>`)+
+  sec('الثيم والألوان',`<div class="themes" id="thRow">${th}</div><p class="note" style="opacity:.7;font-size:.8em;margin:.5em 0 0">اختر الثيم وتختفي الإعدادات ثواني عشان تشوفه على الشاشة.</p>
+   <div class="f"><label>تشغيل الثيمات المفضلة</label>${cyc("iFavOn",[['0','لا'],['1','نعم']],S.favOn?'1':'0')}</div>
+   <div class="f"><label>التغيير كل</label>${cyc("iFavD",[1,2,3,4,5,6,7,10,14,21,30].map(d=>[String(d),d===1?'يوم':d===2?'يومين':d<=10?d+' أيام':d+' يوماً']),String(S.favDays||7))}</div>
+   <div class="favs" id="favRow">${Object.entries(THEMES).map(([k,t])=>`<button type="button" class="btn favb" data-fav="${k}" aria-pressed="${(S.favs||[]).includes(k)}">${t.n}</button>`).join('')}</div>
+   <p class="note" id="favNote" style="opacity:.7;font-size:.8em;margin:.4em 0 0">اختر من ٢ إلى ٥ ثيمات، وتتبدّل بالترتيب على الشاشة.</p>`)+
   sec('اتجاه الشاشة',`
    <div class="f"><label>تصميم الشاشة</label>${cyc("iOrient",[['p','طولي'],['l','عرضي']],S.orient==='l'?'l':'p')}</div>
    <div class="f"><label>تدوير الشاشة</label>${cyc("iRot",[['0','بدون'],['90','90°'],['270','270°'],['180','180°']],String(S.rotate))}</div>`)+
@@ -2102,6 +2125,7 @@ $('set').addEventListener('click',e=>{
   if(b.classList.contains('back')){showMenu(curPage);return}
   if(b.dataset.d){bump(b.closest('.stp'),+b.dataset.d);return}
   if(b.dataset.c){cycle(b.closest('.stp'),+b.dataset.c);return}
+  if(b.dataset.fav){ const k=b.dataset.fav; let f=(S.favs||[]).slice(); if(f.includes(k)) f=f.filter(x=>x!==k); else { if(f.length>=5){ toast('الحد الأقصى ٥ ثيمات'); return } f.push(k); } S.favs=f; b.setAttribute('aria-pressed',f.includes(k)); if(f.length<2) toast('اختر ثيمين على الأقل'); save(); favApply(true); return }
   if(b.dataset.theme){S.theme=b.dataset.theme;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('sel',x===b));live();thPeek();return}
   if(b.dataset.act&&b.dataset.act.startsWith('play:')){ qPlay(b.dataset.act.slice(5)); closeAll(); return }
   if(b.dataset.act==='qstop'){ qStop(); closeAll(); return }
@@ -2165,7 +2189,7 @@ function setField(id,v){
   if(t.id==='iName')S.name=t.value; else if(t.id==='iFont')S.nameFont=t.value;
   else if(t.id==='iH12')S.h12=t.value==='1'; else if(t.id==='iSec')S.showSec=t.value==='1';
   else if(t.id==='iSun')S.showSun=t.value==='1'; else if(t.id==='iRot')S.rotate=+t.value;
-  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value;
+  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iFavOn')S.favOn=t.value==='1'; else if(t.id==='iFavD')S.favDays=+t.value;
   else if(t.id==='iAN')S.adhanNotify=t.value==='1'; else if(t.id==='iAS')S.adhanSound=t.value==='1'; else if(t.id==='iAI')S.adhanInApp=t.value==='1';
   else if(t.id.startsWith('iAP_'))S.adhanPr[t.id.slice(4)]=t.value==='1';
   else if(t.id==='iTick')S.ticker=t.value; else if(t.id==='iAnn')S.ann=t.value; else if(t.id==='iWelT')S.welText=t.value; else if(t.id==='iMode')S.nameMode=t.value;
