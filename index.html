@@ -875,6 +875,14 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #ovAdhW.fin .it{color:#2e2b27!important}
 
 .favs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.favs .btn[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
+
+.th .tp{position:relative}
+#favDRow[hidden]{display:none!important}
+.th .fn{display:none}
+.themes.fav .th .fn:not(:empty){display:flex;position:absolute;top:8px;right:8px;width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;font:800 30px Tajawal,sans-serif;font-style:normal;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2;border:3px solid #fff}
+.themes.fav .th.sel{border-color:transparent}
+.themes.fav .th.fsel{border-color:#2563eb}
+.themes.fav .th:not(.fsel) .tp img{opacity:.75}
 </style>
 </head>
 <body>
@@ -1360,6 +1368,11 @@ function awTick(state,t){ if(!_aw) awBuild(); const A=_aw; const dur=Math.max(60
     e.querySelector('.c b').textContent=k; e.querySelector('.c span').textContent=['سبحان الله','الحمد لله','الله أكبر'][ph]; e.querySelector('.c i').textContent=`${['١','٢','٣'][ph]} من ٣`; }
   e.style.setProperty('--pr',p.toFixed(3)); if(AW[i].ten&&A.plan.ten){ const n=Math.min(10,1+Math.floor(p*10)); const c=e.querySelector('.tc'); const tx=n.toLocaleString('ar-EG')+' / ١٠'; if(c&&c.textContent!==tx) c.textContent=tx; } }
 
+
+function toast(m){ let t=document.getElementById('miniToast'); if(!t){ t=document.createElement('div'); t.id='miniToast'; t.style.cssText='position:fixed;left:50%;bottom:8%;transform:translateX(-50%);background:rgba(20,20,25,.92);color:#fff;padding:12px 26px;border-radius:30px;font:700 18px Tajawal,sans-serif;z-index:99999;transition:opacity .3s'; document.body.appendChild(t); } t.textContent=m; t.style.opacity=1; clearTimeout(t._h); t._h=setTimeout(()=>t.style.opacity=0,2200); }
+function favMarks(){ const r=$('thRow'); if(!r) return; r.classList.toggle('fav',!!S.favOn); const f=S.favs||[];
+  r.querySelectorAll('.th').forEach(b=>{ const i=f.indexOf(b.dataset.theme), n=b.querySelector('.fn'); if(n) n.textContent=i>=0?i+1:''; b.classList.toggle('fsel',i>=0); });
+  const d=$('favDRow'); if(d) d.hidden=!S.favOn; const nt=$('thNote'); if(nt) nt.textContent=S.favOn?'اضغط على الثيمات بالترتيب اللي تبيه (من ٢ إلى ٥)، والرقم فوق الصورة يبين ترتيبه. اضغط مرة ثانية لإلغائه.':'اختر الثيم وتختفي الإعدادات ثواني عشان تشوفه على الشاشة.'; }
 /* favourite themes: rotate every N days in the chosen order */
 function favApply(force){ const f=(S.favs||[]).filter(k=>THEMES[k]); if(!S.favOn||f.length<2) return;
   const d=new Date(kNow()), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000), n=Math.max(1,S.favDays||7);
@@ -1689,15 +1702,14 @@ function get(p){return p.split('.').reduce((o,k)=>o[k],S)}
 function setv(p,v){const ks=p.split('.');let o=S;while(ks.length>1)o=o[ks.shift()];o[ks[0]]=v}
 function sgn(n){return (n>0?'+':'')+n}
 function buildSettings(){
-  const th=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="th${S.theme===k?' sel':''}" data-theme="${k}"><div class="tp" style="background:linear-gradient(180deg,${t.v.bg},${t.v.bg2})"><img src="thumbs/${k}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>${t.n}</button>`).join('');
+  const th=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="th${S.theme===k?' sel':''}" data-theme="${k}"><div class="tp" style="background:linear-gradient(180deg,${t.v.bg},${t.v.bg2})"><i class="fn">${(S.favs||[]).indexOf(k)>=0?(S.favs.indexOf(k)+1):''}</i><img src="thumbs/${k}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>${t.n}</button>`).join('');
   const cells=(obj,min,max,signed)=>PR.map(p=>`<div class="cell">${p.n}${stepperCell(obj+'.'+p.k,min,max,signed)}</div>`).join('');
   const sec=(t,body)=>`<div class="sec" data-title="${t}"><h4>${t}</h4>${body}</div>`;
   $('setBody').innerHTML=`<div id="menu"></div>`+
-  sec('الثيم والألوان',`<div class="themes" id="thRow">${th}</div><p class="note" style="opacity:.7;font-size:.8em;margin:.5em 0 0">اختر الثيم وتختفي الإعدادات ثواني عشان تشوفه على الشاشة.</p>
-   <div class="f"><label>تشغيل الثيمات المفضلة</label>${cyc("iFavOn",[['0','لا'],['1','نعم']],S.favOn?'1':'0')}</div>
-   <div class="f"><label>التغيير كل</label>${cyc("iFavD",[1,2,3,4,5,6,7,10,14,21,30].map(d=>[String(d),d===1?'يوم':d===2?'يومين':d<=10?d+' أيام':d+' يوماً']),String(S.favDays||7))}</div>
-   <div class="favs" id="favRow">${Object.entries(THEMES).map(([k,t])=>`<button type="button" class="btn favb" data-fav="${k}" aria-pressed="${(S.favs||[]).includes(k)}">${t.n}</button>`).join('')}</div>
-   <p class="note" id="favNote" style="opacity:.7;font-size:.8em;margin:.4em 0 0">اختر من ٢ إلى ٥ ثيمات، وتتبدّل بالترتيب على الشاشة.</p>`)+
+  sec('الثيم والألوان',`<div class="f"><label>تشغيل الثيمات المفضلة</label>${cyc("iFavOn",[['0','لا · ثيم واحد'],['1','نعم · حتى ٥ ثيمات']],S.favOn?'1':'0')}</div>
+   <div class="f" id="favDRow"${S.favOn?'':' hidden'}><label>التغيير كل</label>${cyc("iFavD",[1,2,3,4,5,6,7,10,14,21,30].map(d=>[String(d),d===1?'يوم':d===2?'يومين':d<=10?d+' أيام':d+' يوماً']),String(S.favDays||7))}</div>
+   <div class="themes${S.favOn?' fav':''}" id="thRow">${th}</div><p class="note" id="thNote" style="opacity:.7;font-size:.8em;margin:.5em 0 0">${S.favOn?'اضغط على الثيمات بالترتيب اللي تبيه (من ٢ إلى ٥)، والرقم فوق الصورة يبين ترتيبه. اضغط مرة ثانية لإلغائه.':'اختر الثيم وتختفي الإعدادات ثواني عشان تشوفه على الشاشة.'}</p>
+`)+
   sec('اتجاه الشاشة',`
    <div class="f"><label>تصميم الشاشة</label>${cyc("iOrient",[['p','طولي'],['l','عرضي']],S.orient==='l'?'l':'p')}</div>
    <div class="f"><label>تدوير الشاشة</label>${cyc("iRot",[['0','بدون'],['90','90°'],['270','270°'],['180','180°']],String(S.rotate))}</div>`)+
@@ -1869,7 +1881,7 @@ $('set').addEventListener('click',e=>{
   if(b.classList.contains('back')){showMenu(curPage);return}
   if(b.dataset.d){bump(b.closest('.stp'),+b.dataset.d);return}
   if(b.dataset.c){cycle(b.closest('.stp'),+b.dataset.c);return}
-  if(b.dataset.fav){ const k=b.dataset.fav; let f=(S.favs||[]).slice(); if(f.includes(k)) f=f.filter(x=>x!==k); else { if(f.length>=5){ toast('الحد الأقصى ٥ ثيمات'); return } f.push(k); } S.favs=f; b.setAttribute('aria-pressed',f.includes(k)); if(f.length<2) toast('اختر ثيمين على الأقل'); save(); favApply(true); return }
+  if(b.dataset.theme&&S.favOn){ const k=b.dataset.theme; let f=(S.favs||[]).filter(x=>THEMES[x]); if(f.includes(k)) f=f.filter(x=>x!==k); else { if(f.length>=5){ toast('الحد الأقصى ٥ ثيمات'); return } f.push(k); } S.favs=f; save(); favMarks(); if(f.length<2) toast('اختر ثيمين على الأقل'); else favApply(); return }
   if(b.dataset.theme){S.theme=b.dataset.theme;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('sel',x===b));live();thPeek();return}
   if(b.dataset.act==='prepNow'){prepForce=Date.now()+S.cardDur*1000;cardShownIdx=-1;closeAll();tick();return}
   if(b.dataset.act==='clkSync'){ const ok=CLK.sync(true); const o=$('clkSt'); if(o) o.textContent=CLK.status(); (typeof toast==='function')&&toast(ok?'تم ضبط الوقت من الإنترنت':'ما قدرت أوصل للإنترنت'); return }
@@ -1920,7 +1932,7 @@ function setField(id,v){
   if(t.id==='iName')S.name=t.value; else if(t.id==='iFont')S.nameFont=t.value;
   else if(t.id==='iH12')S.h12=t.value==='1'; else if(t.id==='iSec')S.showSec=t.value==='1';
   else if(t.id==='iSun')S.showSun=t.value==='1'; else if(t.id==='iRot')S.rotate=+t.value;
-  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iDkC')S.dkCards=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iFavOn')S.favOn=t.value==='1'; else if(t.id==='iFavD')S.favDays=+t.value;
+  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iDkC')S.dkCards=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iFavOn'){S.favOn=t.value==='1'; setTimeout(favMarks,0);} else if(t.id==='iFavD')S.favDays=+t.value;
   else if(t.id==='iAN')S.adhanNotify=t.value==='1'; else if(t.id==='iAS')S.adhanSound=t.value==='1'; else if(t.id==='iAI')S.adhanInApp=t.value==='1';
   else if(t.id.startsWith('iAP_'))S.adhanPr[t.id.slice(4)]=t.value==='1';
   else if(t.id==='iTick')S.ticker=t.value; else if(t.id==='iMode')S.nameMode=t.value;
@@ -1978,7 +1990,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796134768';
+(function(){ if(window.ANDROID_TV) return; var V='1796136182';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
