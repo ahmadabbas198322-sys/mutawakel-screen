@@ -782,6 +782,9 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 
 #anSh{transform-box:view-box;transform-origin:200px 200px}
 @keyframes anSw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+#stage.th-gold #clock .hm{line-height:1.2;padding-top:.08em;margin-top:-.08em}
+#stage.th-gold #bottom #cd{padding-top:.06em}
 </style>
 </head>
 <body>
@@ -1822,7 +1825,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796074803';
+(function(){ if(window.ANDROID_TV) return; var V='1796101203';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&m[1]!==V){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
