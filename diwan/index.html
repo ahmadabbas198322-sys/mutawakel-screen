@@ -803,7 +803,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-gold #bottom #cd{padding-top:.06em}
 
 /* ===== interactive post-prayer adhkar: wheel of light ===== */
-#ovAdhW{background:linear-gradient(180deg,var(--bg),var(--bg2));z-index:21;color:var(--ink);overflow:hidden;--aw:var(--iqama);display:block}
+#ovAdhW{background:linear-gradient(180deg,var(--bg),var(--bg2));z-index:21;color:var(--ink);overflow:hidden;--aw:var(--iqama)}
+#ovAdhW:not(.on){display:none!important}
 #ovAdhW .rays{position:absolute;left:50%;top:-200px;width:1400px;height:1300px;transform:translateX(-50%);background:conic-gradient(from 160deg at 50% 0%,transparent 0deg,var(--aw) 8deg,transparent 16deg,transparent 24deg,var(--aw) 30deg,transparent 38deg,transparent 46deg,var(--aw) 52deg,transparent 60deg);opacity:.12;filter:blur(8px);animation:awBr 9s ease-in-out infinite}
 @keyframes awBr{50%{opacity:.18}}
 #ovAdhW .arch{position:absolute;inset:0;width:100%;height:100%}

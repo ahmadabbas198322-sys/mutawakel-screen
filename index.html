@@ -787,7 +787,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-gold #bottom #cd{padding-top:.06em}
 
 /* ===== interactive post-prayer adhkar: wheel of light ===== */
-#ovAdhW{background:linear-gradient(180deg,var(--bg),var(--bg2));z-index:21;color:var(--ink);overflow:hidden;--aw:var(--iqama);display:block}
+#ovAdhW{background:linear-gradient(180deg,var(--bg),var(--bg2));z-index:21;color:var(--ink);overflow:hidden;--aw:var(--iqama)}
+#ovAdhW:not(.on){display:none!important}
 #ovAdhW .rays{position:absolute;left:50%;top:-200px;width:1400px;height:1300px;transform:translateX(-50%);background:conic-gradient(from 160deg at 50% 0%,transparent 0deg,var(--aw) 8deg,transparent 16deg,transparent 24deg,var(--aw) 30deg,transparent 38deg,transparent 46deg,var(--aw) 52deg,transparent 60deg);opacity:.12;filter:blur(8px);animation:awBr 9s ease-in-out infinite}
 @keyframes awBr{50%{opacity:.18}}
 #ovAdhW .arch{position:absolute;inset:0;width:100%;height:100%}
@@ -1900,7 +1901,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796103954';
+(function(){ if(window.ANDROID_TV) return; var V='1796104101';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
