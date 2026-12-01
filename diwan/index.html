@@ -1921,8 +1921,20 @@ let tickItems=[],tickIdx=0,tickA='',tickB='';
 function tickChunk(){ let h='',n=0,len=0; const N=tickItems.length;
   while(n<N && (n<2 || len<260)){ const it=tickItems[tickIdx%N]; tickIdx=(tickIdx+1)%N; h+=itemHtml(it)+'<span class="sep">۞</span>'; len+=String(it.x||'').length; n++; }
   return '<span class="tc">'+h+'</span>'; }
+/* light ticker: each chunk is painted once into a canvas, so only an image moves */
+function tickLite(tc){ try{ const W=tc.offsetWidth, Hh=tc.offsetHeight; if(!W||!Hh) return;
+  const box=tc.getBoundingClientRect(), k=box.width/W || 1, r=Math.min(2,Math.max(1,(window.devicePixelRatio||1)*k));
+  const cv=document.createElement('canvas'); cv.width=Math.ceil(W*r); cv.height=Math.ceil(Hh*r); cv.style.width=W+'px'; cv.style.height=Hh+'px'; cv.style.flex='none'; cv.style.display='block';
+  const g=cv.getContext('2d'); g.scale(r,r); g.direction='rtl'; g.textAlign='right'; g.textBaseline='middle';
+  const tw=document.createTreeWalker(tc,NodeFilter.SHOW_TEXT); let n;
+  while((n=tw.nextNode())){ const t=n.textContent; if(!t.trim()) continue; const el=n.parentElement, cs=getComputedStyle(el);
+    const rg=document.createRange(); rg.selectNodeContents(n); const b=rg.getBoundingClientRect(); if(!b.width) continue;
+    g.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.fillStyle=cs.color; g.globalAlpha=+(cs.opacity||1)*(+getComputedStyle(el.parentElement||el).opacity||1);
+    g.fillText(t.trim(), (b.right-box.left)/k, (b.top+b.height/2-box.top)/k); }
+  tc.replaceWith(cv); }catch(e){} }
 function tickRun(tr){
   tr.innerHTML=tickA+tickB; tr.style.direction='rtl'; tr.style.right='0';
+  if(S.tickLite) [...tr.querySelectorAll('.tc')].forEach(tickLite);
   requestAnimationFrame(()=>{
     const a=tr.firstElementChild, w=a?a.getBoundingClientRect().width/(window._stageScale||1):0;
     const w2=a?a.offsetWidth:0; const dist=w2||w;
@@ -2051,6 +2063,7 @@ function buildSettings(){
    <div class="f"><label>إظهار المصدر</label>${cyc("iTS",[['1','نعم'],['0','لا']],S.tickSrc?'1':'0')}</div>
    <div class="f col"><label for="iTick">نصوص الديوانية (كل سطر عبارة، تظهر مع المحتوى)</label><textarea id="iTick">${esc(S.ticker)}</textarea></div>
    <div class="f"><label>سرعة الشريط</label>${stepper('tickSpeed',30,240,10)}</div>
+   <div class="f"><label>نوع الشريط</label>${cyc("iTickL",[['0','عادي'],['1','خفيف (للشاشات اللي يتقطع فيها)']],S.tickLite?'1':'0')}</div>
    <div class="f col"><label>محتوى الشريط اليوم</label><div id="tickPrev">${tickerItems().map(it=>`<p class="${it.t==='q'?'q':''}">${it.t==='q'?'﴿'+esc(it.x)+'﴾':esc(it.x)} ${it.s?`<small>(${esc(it.s)})</small>`:''}</p>`).join('')}</div></div>`)+
   sec('تجربة الشاشات',`
    <div class="btns">
@@ -2201,7 +2214,7 @@ function setField(id,v){
   if(t.id==='iName')S.name=t.value; else if(t.id==='iFont')S.nameFont=t.value;
   else if(t.id==='iH12')S.h12=t.value==='1'; else if(t.id==='iSec')S.showSec=t.value==='1';
   else if(t.id==='iSun')S.showSun=t.value==='1'; else if(t.id==='iRot')S.rotate=+t.value;
-  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
+  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iTickL'){S.tickLite=t.value==='1'; setTimeout(()=>{try{buildTicker()}catch(e){}},50);} else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
   else if(t.id==='iAN')S.adhanNotify=t.value==='1'; else if(t.id==='iAS')S.adhanSound=t.value==='1'; else if(t.id==='iAI')S.adhanInApp=t.value==='1';
   else if(t.id.startsWith('iAP_'))S.adhanPr[t.id.slice(4)]=t.value==='1';
   else if(t.id==='iTick')S.ticker=t.value; else if(t.id==='iAnn')S.ann=t.value; else if(t.id==='iWelT')S.welText=t.value; else if(t.id==='iMode')S.nameMode=t.value;
