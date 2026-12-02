@@ -1928,11 +1928,11 @@ function buildTicker(){
 }
 let tickItems=[],tickIdx=0,tickA='',tickB='';
 function tickChunk(){ let h='',n=0,len=0; const N=tickItems.length;
-  while(n<N && (n<2 || len<260)){ const it=tickItems[tickIdx%N]; tickIdx=(tickIdx+1)%N; h+=itemHtml(it)+'<span class="sep">۞</span>'; len+=String(it.x||'').length; n++; }
+  const LIM=S.tickLite?60:260; while(n<N && (n<(S.tickLite?1:2) || len<LIM)){ const it=tickItems[tickIdx%N]; tickIdx=(tickIdx+1)%N; h+=itemHtml(it)+'<span class="sep">۞</span>'; len+=String(it.x||'').length; n++; }
   return '<span class="tc">'+h+'</span>'; }
 /* light ticker: each chunk is painted once into a canvas, so only an image moves */
 function tickLite(tc){ try{ const W=tc.offsetWidth, Hh=tc.offsetHeight; if(!W||!Hh) return;
-  const box=tc.getBoundingClientRect(), k=box.width/W || 1, r=Math.min(2,Math.max(1,(window.devicePixelRatio||1)*k));
+  const box=tc.getBoundingClientRect(), k=box.width/W || 1; let r=Math.min(2,Math.max(1,(window.devicePixelRatio||1)*k)); r=Math.min(r,4000/W,1000/Hh); if(!(r>0.3)) return;
   const cv=document.createElement('canvas'); cv.width=Math.ceil(W*r); cv.height=Math.ceil(Hh*r); cv.style.width=W+'px'; cv.style.height=Hh+'px'; cv.style.flex='none'; cv.style.display='block';
   const g=cv.getContext('2d'); g.scale(r,r); g.direction='rtl'; g.textAlign='right'; g.textBaseline='middle';
   const tw=document.createTreeWalker(tc,NodeFilter.SHOW_TEXT); let n;
@@ -1940,7 +1940,8 @@ function tickLite(tc){ try{ const W=tc.offsetWidth, Hh=tc.offsetHeight; if(!W||!
     const rg=document.createRange(); rg.selectNodeContents(n); const b=rg.getBoundingClientRect(); if(!b.width) continue;
     g.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.fillStyle=cs.color; g.globalAlpha=+(cs.opacity||1)*(+getComputedStyle(el.parentElement||el).opacity||1);
     g.fillText(t.trim(), (b.right-box.left)/k, (b.top+b.height/2-box.top)/k); }
-  tc.replaceWith(cv); }catch(e){} }
+  let ok=false; try{ const d=g.getImageData(0,0,cv.width,cv.height).data; for(let i=3;i<d.length;i+=4*97){ if(d[i]){ ok=true; break; } } }catch(e){ ok=true; }
+  if(ok) tc.replaceWith(cv); }catch(e){} }
 function tickRun(tr){
   tr.innerHTML=tickA+tickB; tr.style.direction='rtl'; tr.style.right='0';
   if(S.tickLite) [...tr.querySelectorAll('.tc')].forEach(tickLite);
