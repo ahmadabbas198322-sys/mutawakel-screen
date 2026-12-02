@@ -899,6 +899,15 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 .themes.fav .th.sel{border-color:transparent}
 .themes.fav .th.fsel{border-color:#2563eb}
 .themes.fav .th:not(.fsel) .tp img{opacity:.75}
+
+/* bigger adhkar text: tighter frame, same look */
+#ovAdhW .hd{top:105px}
+#ovAdhW .hd b{font-size:64px;padding:10px 100px 16px}
+#ovAdhW .hd small{margin-top:14px}
+#ovAdhW .wh{top:300px!important;bottom:165px!important;left:48px!important;right:48px!important;gap:.1em!important}
+#ovAdhW .it,#ovAdhW .it.on{line-height:1.36!important;padding:.08em .45em .2em!important}
+#stage.land #ovAdhW .hd{top:22px}#stage.land #ovAdhW .hd b{font-size:48px;padding:6px 80px 10px}
+#stage.land #ovAdhW .wh{top:160px!important;bottom:50px!important;left:150px!important;right:210px!important;row-gap:.1em!important}
 </style>
 </head>
 <body>
@@ -1362,7 +1371,7 @@ function awBuild(){ const o=$('ovAdhW'); try{ o.style.setProperty('--paperBg',TH
    <div class="wh">${AW.map(d=>d.tas?`<div class="it tas"><div class="tl"><span class="tp">سبحان الله <em>٣٣</em></span><span class="tp">الحمد لله <em>٣٣</em></span><span class="tp">الله أكبر <em>٣٣</em></span></div><div class="tr" hidden><svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="290" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="2"/><g class="bd">${beads}</g></svg><div class="c"><b>0</b><span>سبحان الله</span><i></i></div></div></div>`:`<div class="it">${words(d.x)}${d.n?`<span class="n">${d.n}</span>`:''}${d.ten?'<span class="tc" hidden>١ / ١٠</span>':''}</div>`).join('')}</div>
    <div class="dots">${AW.map(()=>'<i></i>').join('')}</div>`;
   _aw={cur:-1,its:[...o.querySelectorAll('.it')],dots:[...o.querySelectorAll('.dots i')],tot:AW.reduce((a,d)=>a+d.w,0)}; }
-function awFit(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) return; let fs=46; w.style.fontSize=fs+'px'; while((w.scrollHeight>w.clientHeight+2 || w.scrollWidth>w.clientWidth+2) && fs>18){ fs-=1; w.style.fontSize=fs+'px'; } }
+function awFit(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) return; let fs=60; w.style.fontSize=fs+'px'; while((w.scrollHeight>w.clientHeight+2 || w.scrollWidth>w.clientWidth+2) && fs>18){ fs-=1; w.style.fontSize=fs+'px'; } }
 function awLayout(){ awFit(); return; const A=_aw, its=A.its, cur=A.cur, hOn=its[cur].offsetHeight;
   its.forEach((e,j)=>{ const d=j-cur, ad=Math.abs(d); let y;
     if(d===0) y=-hOn/2; else if(d<0){ y=-hOn/2-40; for(let k=cur-1;k>j;k--) y-=its[k].offsetHeight*.7+16; y-=e.offsetHeight*.8; } else { y=hOn/2+40; for(let k=cur+1;k<j;k++) y+=its[k].offsetHeight*.7+16; }
