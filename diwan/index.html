@@ -2274,13 +2274,13 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='Backspace'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.keyCode===4){e.preventDefault(); closeSet(); return}
   let k=e.key;
   const V={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-  if(V[k]&&S.rotate){const r=S.rotate*Math.PI/180,[x,y]=V[k],ux=Math.round(x*Math.cos(r)+y*Math.sin(r)),uy=Math.round(-x*Math.sin(r)+y*Math.cos(r));
-    k=uy>0?'ArrowDown':uy<0?'ArrowUp':ux>0?'ArrowRight':'ArrowLeft';}
+  /* the remote's arrows already mean the directions the viewer sees on the (rotated) screen, so they are used as they are */
   const a=document.activeElement, stp=a&&a.closest&&a.closest('.stp');
   if(stp&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();const d=k==='ArrowLeft'?-1:1;stp.classList.contains('cyc')?cycle(stp,d):bump(stp,d);return}
-  /* theme carousel: right arrow moves right, left moves left (was reversed) */
-  if(a&&a.classList&&a.classList.contains('th')&&(k==='ArrowLeft'||k==='ArrowRight')){ const L=[...a.parentElement.querySelectorAll('.th')], i=L.indexOf(a), n=L[i+(k==='ArrowRight'?1:-1)];
-    e.preventDefault(); if(n){ n.focus(); n.scrollIntoView({block:'nearest',inline:'center'}); } return; }
+  /* theme carousel: go to the neighbour that is really on that side (layout position, so RTL and rotation can't flip it) */
+  if(a&&a.classList&&a.classList.contains('th')&&(k==='ArrowLeft'||k==='ArrowRight')){ e.preventDefault(); const dir=k==='ArrowRight'?1:-1; let n=null,bd=1e9;
+    a.parentElement.querySelectorAll('.th').forEach(t=>{ const d=(t.offsetLeft-a.offsetLeft)*dir; if(d>0&&d<bd){bd=d;n=t;} });
+    if(n){ n.focus(); n.scrollIntoView({block:'nearest',inline:'center'}); } return; }
   if(V[k]){
     if(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&(k==='ArrowLeft'||k==='ArrowRight'))) return;
     const f=[...$('setBox').querySelectorAll('button,input,textarea,.scr')].filter(el=>el.offsetParent&&!(el.closest('.stp')&&el!==el.closest('.stp').querySelector('button')));
