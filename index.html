@@ -765,7 +765,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-gold #rows .row.six{height:116px}
 #stage.th-gold #rows .row.sun{height:78px;background:transparent;border-color:transparent;box-shadow:none}
 #stage.th-gold .row .nm::before,#stage.th-gold .row .nm::after{background:#d9b45a;opacity:.6}
-#stage.th-gold #rows .row.next{background:var(--g);background-size:200% 100%;background-position:30% 0;overflow:hidden;border:0;box-shadow:0 12px 26px rgba(120,80,10,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+#stage.th-gold #rows .row.next{background:var(--g);background-size:200% 100%;background-position:30% 0;border:0;box-shadow:0 12px 26px rgba(120,80,10,.35),inset 0 1px 0 rgba(255,255,255,.7)}
 #stage.th-gold #bottom{background:linear-gradient(180deg,#3a3f47,#1f2227);border:0;border-radius:30px;box-shadow:0 0 0 3px #d9b45a,0 16px 30px rgba(30,35,45,.3)}
 #stage.th-gold #bottom .lbl{color:#f1d27c}#stage.th-gold #bottom .lbl small{color:#aeb3bb}
 #stage.th-gold #bottom #cd{background:var(--g);background-size:200% 100%;background-position:30% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -898,10 +898,14 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #ticker{will-change:transform}
 #ovAdhW{will-change:transform}
 /* gold shine: a light band slides over the next-prayer bar by transform only (no repaint each frame) */
-#stage.th-gold #rows .row.next::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,248,214,.55) 50%,rgba(255,255,255,0) 100%);transform:translateX(-120%);will-change:transform;animation:gsh2 7s ease-in-out infinite}
-@keyframes gsh2{0%,30%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+#stage.th-gold #rows .row.next::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,248,214,.55) 50%,rgba(255,255,255,0) 100%);opacity:0;will-change:transform,opacity;animation:gsh2 7s ease-in-out infinite}
+@keyframes gsh2{0%,30%{transform:translateX(0);opacity:0}40%{opacity:1}88%{opacity:1}100%{transform:translateX(122%);opacity:0}}
 /* each flip card on its own layer: a changing digit repaints only its card, never the soft shadows around it */
-.fl{will-change:transform}.fl .fu,.fl .fd{will-change:transform}
+.fl .fu,.fl .fd{will-change:transform}
+.fl.fs b{align-items:flex-start}
+.fl.fs .sx{display:flex;flex-direction:column;text-decoration:none;will-change:transform;flex:none}
+.fl.fs .sx i{font-style:normal;height:var(--h);display:flex;align-items:center;justify-content:center}
+#stage.th-flip2 .fl.pr.fs .sx+.sx{margin-left:-4px}
 #stage.th-gold #clock .hm{will-change:transform}
 </style>
 </head>
@@ -1257,14 +1261,21 @@ function wgtTick(now){ if(!_wd) wgtBuild(); const h=now.getHours()%12, m=now.get
 /* flip clock theme */
 let _fl=0;
 let _flM='';
-function flipBuild(){ _flM=S.theme; const mk=c=>`<div class="fl ${c}"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>`;
+function flipBuild(){ _flM=S.theme; const mk=c=>`<div class="fl fs ${c}"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>`;
   $('flip').innerHTML= S.theme==='flip2' ? `<div class="fg">${mk('pr')}</div><div class="fg">${mk('pr')}</div>${mk('ps')}` : `<div class="fg">${mk('')}${mk('')}</div><i class="fc">:</i><div class="fg">${mk('')}${mk('')}</div><div class="fg">${mk('sm')}${mk('sm')}</div>`;
   _fl=[...$('flip').querySelectorAll('.fl')]; }
+/* digits on flip cards are pre-drawn columns (0-9) that only slide, like the wood/marble drums:
+   changing a digit moves a layer instead of redrawing text, so the ticker never waits for a repaint */
+function flPut(b,v,strip){ if(b._v===v) return; b._v=v;
+  if(!strip){ b._sx=null; b.textContent=v; return; }
+  if(!b._sx||b._sx.length!==v.length){ b.innerHTML=v.split('').map(()=>'<s class="sx">'+'0123456789'.split('').map(d=>'<i>'+d+'</i>').join('')+'</s>').join(''); b._sx=[...b.children]; }
+  for(let j=0;j<v.length;j++) b._sx[j].style.transform='translateY(calc(var(--h) * '+(-v[j])+'))'; }
 function flSet(el,v,anim){ if(el.dataset.v===v) return; const o=el.dataset.v; el.dataset.v=v; const B=el.querySelectorAll('b');
+  const st=el.classList.contains('fs')&&/^\d+$/.test(v)&&(o===undefined||/^\d+$/.test(o)&&o.length===v.length);
   clearTimeout(el._t); el.classList.remove('go');
-  if(!anim||o===undefined){ B.forEach(b=>b.textContent=v); return; }
-  B[0].textContent=v; B[1].textContent=o; B[2].textContent=o; B[3].textContent=v; requestAnimationFrame(()=>{ if(el.dataset.v===v) el.classList.add('go'); });
-  el._t=setTimeout(()=>{ if(el.dataset.v===v){ B.forEach(b=>b.textContent=v); el.classList.remove('go'); } },640); }
+  if(!anim||o===undefined){ B.forEach(b=>flPut(b,v,st)); return; }
+  flPut(B[0],v,st); flPut(B[1],o,st); flPut(B[2],o,st); flPut(B[3],v,st); requestAnimationFrame(()=>{ if(el.dataset.v===v) el.classList.add('go'); });
+  el._t=setTimeout(()=>{ if(el.dataset.v===v){ B.forEach(b=>flPut(b,v,st)); el.classList.remove('go'); } },640); }
 function flipTick(now){ if(!_fl||_flM!==S.theme) flipBuild(); const f=String(fmtT(now)).replace(/[^0-9]/g,'').padStart(4,'0').slice(-4);
   const s=String(now.getSeconds()).padStart(2,'0'); const anim=!document.hidden; const v=S.theme==='flip2'?[f.slice(0,2),f.slice(2,4),s]:(f+s).split(''); v.forEach((c,i)=>flSet(_fl[i],c,anim)); }
 
@@ -1301,7 +1312,7 @@ function calTick(now){ if(!_cal) calBuild(); const hj=hijri(now), anim=!document
 /* flip themes: countdown digits flip like the clock */
 function CD(x){ x=String(x); if(S.theme==='flip'||S.theme==='flip2') cdTiles(x); else { const e=$('cd'); if(e._tk){ e._tk=''; delete _w['cdh']; } H('cd',digits(x)); } }
 function cdTiles(x){ const e=$('cd'), pat=x.replace(/\d/g,'0')+S.theme; delete _w['cdh'];
-  if(e._tk!==pat){ e._tk=pat; e.innerHTML=x.split('').map(c=>/\d/.test(c)?'<div class="fl cdf"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>':`<i class="cc">${c}</i>`).join(''); e._fl=[...e.querySelectorAll('.fl')]; }
+  if(e._tk!==pat){ e._tk=pat; e.innerHTML=x.split('').map(c=>/\d/.test(c)?'<div class="fl fs cdf"><div class="fa"><b></b></div><div class="fb"><b></b></div><div class="fu"><b></b></div><div class="fd"><b></b></div></div>':`<i class="cc">${c}</i>`).join(''); e._fl=[...e.querySelectorAll('.fl')]; }
   const ds=x.replace(/\D/g,''); const anim=!document.hidden; e._fl.forEach((t,i)=>flSet(t,ds[i],anim)); }
 
 /* grand analog clock theme */
@@ -1996,6 +2007,9 @@ document.addEventListener('keydown',e=>{
     k=uy>0?'ArrowDown':uy<0?'ArrowUp':ux>0?'ArrowRight':'ArrowLeft';}
   const a=document.activeElement, stp=a&&a.closest&&a.closest('.stp');
   if(stp&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();const d=k==='ArrowLeft'?-1:1;stp.classList.contains('cyc')?cycle(stp,d):bump(stp,d);return}
+  /* theme carousel: right arrow moves right, left moves left (was reversed) */
+  if(a&&a.classList&&a.classList.contains('th')&&(k==='ArrowLeft'||k==='ArrowRight')){ const L=[...a.parentElement.querySelectorAll('.th')], i=L.indexOf(a), n=L[i+(k==='ArrowRight'?1:-1)];
+    e.preventDefault(); if(n){ n.focus(); n.scrollIntoView({block:'nearest',inline:'center'}); } return; }
   if(V[k]){
     if(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&(k==='ArrowLeft'||k==='ArrowRight'))) return;
     const f=[...$('setBox').querySelectorAll('button,input,textarea')].filter(el=>el.offsetParent&&!(el.closest('.stp')&&el!==el.closest('.stp').querySelector('button')));
@@ -2025,7 +2039,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796323828';
+(function(){ if(window.ANDROID_TV) return; var V='1796324511';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
