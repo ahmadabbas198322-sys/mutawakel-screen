@@ -1554,8 +1554,8 @@ const AZ_GOLD=['#fffaf0','#f0d9a6','#c9a25a'];
 /* box = where the words sit on the portrait picture (x,y,w,h on 1080x1920) */
 const AZ_BG={
  cres:{n:'الهلال الفضي',box:[40,490,1000,900],g:AZ_GOLD,sh:'rgba(0,0,0,.55)',smoke:'rgba(255,236,200,1)',back:'rgba(255,255,255,1)',bo:.06,hd:'#e5c98d',hc:'#f4ecd9'},
- yemen:{n:'المسجد اليمني',box:[20,380,640,760],g:['#9a6236','#6e3f1e','#4a2610'],sh:'rgba(255,255,255,.7)',smoke:'rgba(120,75,40,1)',back:'rgba(110,60,25,1)',bo:.07,hd:'#7a4a26',hc:'#3e2412',light:1},
- white:{n:'المسجد الأبيض',box:[10,420,640,860],g:['#33557f','#1f3a60','#10223d'],sh:'rgba(255,255,255,.7)',smoke:'rgba(50,80,120,1)',back:'rgba(30,60,100,1)',bo:.06,hd:'#2c4a72',hc:'#14284a',light:1},
+ yemen:{n:'المسجد اليمني',box:[20,380,640,760],dua:[24,560,520,820],g:['#9a6236','#6e3f1e','#4a2610'],sh:'rgba(255,255,255,.7)',smoke:'rgba(120,75,40,1)',back:'rgba(110,60,25,1)',bo:.07,hd:'#7a4a26',hc:'#3e2412',light:1},
+ white:{n:'المسجد الأبيض',box:[10,420,640,860],dua:[20,520,560,860],g:['#33557f','#1f3a60','#10223d'],sh:'rgba(255,255,255,.7)',smoke:'rgba(50,80,120,1)',back:'rgba(30,60,100,1)',bo:.06,hd:'#2c4a72',hc:'#14284a',light:1},
  minaret:{n:'المئذنة المضيئة',box:[20,560,760,820],g:AZ_GOLD,sh:'rgba(0,0,0,.6)',smoke:'rgba(255,226,170,1)',back:'rgba(255,220,160,1)',bo:.05,hd:'#e8c27a',hc:'#f6e7c6'},
  goldarch:{n:'القوس الذهبي',box:[150,700,780,700],g:AZ_GOLD,sh:'rgba(0,0,0,.6)',smoke:'rgba(255,226,170,1)',back:'rgba(255,220,160,1)',bo:.05,hd:'#e8c27a',hc:'#f6e7c6'},
  velvet:{n:'المخمل الأخضر',box:[120,620,840,760],g:['#fff6dc','#ecd193','#c39a48'],sh:'rgba(0,0,0,.6)',smoke:'rgba(255,236,190,1)',back:'rgba(255,230,170,1)',bo:.05,hd:'#e3c47e',hc:'#f6ead0'}};
@@ -1578,7 +1578,7 @@ function azStart(x){ const land=S.orient==='l', fajr=x.k==='fajr'; AZ.key=x.k+x.
  const st=$('ovAz').style, G=AZ.bg.g; st.setProperty('--azg',`linear-gradient(180deg,${G[0]} 15%,${G[1]} 65%,${G[2]} 100%)`);st.setProperty('--azsh',AZ.bg.sh);st.setProperty('--azhd',AZ.bg.hd);st.setProperty('--azhc',AZ.bg.hc);
  AZ.steps=[];let a=0;AZ_P.forEach(p=>{if(p[4]&&!fajr)return;AZ.steps.push({t:p[0],d:p[1],r:p[2],n:p[3],a});a+=p[1]});AZ.T=a;
  $('azDots').innerHTML=AZ.steps.map(()=>'<i></i>').join(''); $('azK').textContent='أذان '+x.n;
- const du=document.querySelector('#azDua .azd'); du.textContent=AZ_DUA; du.style.fontFamily=azFam(); {const B=AZ.box,ds=$('azDua').style,w=Math.round(B[2]*(land?1:.86)); ds.left=(B[0]+(B[2]-w)/2)+'px';ds.top=(B[1]+(land?50:(AZ.bg===AZ_BG.cres?170:70)))+'px';ds.width=w+'px';ds.height=B[3]+'px'; du.style.fontSize=Math.max(44,Math.round(74*Math.min(1,w/1000)))+'px';} $('azDua').classList.remove('on'); $('ovAz').classList.remove('dua');
+ const du=document.querySelector('#azDua .azd'); du.textContent=AZ_DUA; du.style.fontFamily=azFam(); {const DB=(!land&&AZ.bg.dua)?AZ.bg.dua:null,B=DB||AZ.box,ds=$('azDua').style,w=DB?B[2]:Math.round(B[2]*(land?1:.86)); ds.left=(B[0]+(B[2]-w)/2)+'px';ds.top=(DB?B[1]:B[1]+(land?50:(AZ.bg===AZ_BG.cres?170:70)))+'px';ds.width=w+'px';ds.height=B[3]+'px'; du.style.fontSize=(DB?54:Math.max(44,Math.round(74*Math.min(1,w/1000))))+'px';} $('azDua').classList.remove('on'); $('ovAz').classList.remove('dua');
  $('azSm').innerHTML='';$('azSmb').innerHTML=''; }
 function azStep(i,e){ const s=AZ.steps[i], B=AZ.box, off=(e-s.a)*1000, D=s.d*1000, sm=$('azSm'), land=S.orient==='l';
  [...sm.children].forEach(c=>c.remove());
@@ -2183,7 +2183,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796396438';
+(function(){ if(window.ANDROID_TV) return; var V='1796396611';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
