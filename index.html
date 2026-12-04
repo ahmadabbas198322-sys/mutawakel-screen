@@ -1010,12 +1010,12 @@ const PR = [{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'ا�
 
 /* ---------- settings ---------- */
 const DEF = {
- name:'جامع سعد الشلاحي', uiFont:'Tajawal', nameImgScale:100, orient:'p', nameMode:'image', nameImg:'', nameFont:'Amiri', nameSize:150, theme:'classic',
+ name:'جامع سعد الشلاحي', uiFont:'Tajawal', nameImgScale:100, orient:'p', nameMode:'image', nameImg:'', nameFont:'Amiri', nameSize:150, theme:'flip2', favOn:true, favs:['flip2','wood','flip'], favDays:3,
  h12:true, showSec:true, showSun:true, duha:15, rotate:0,
- tz:3, lat:29.3375, lng:47.9744, fajrAng:18, ishaAng:17.5, country:'KW', city:0, cardOn:true, occIq:true, cardEvery:5, cardDur:30, cardQuiet:5, prepOn:true, prepAfter:2, prepBefore:2, prepMid:true, prepJum:false, tzFix:0, zone:'Asia/Kuwait', method:'kuwait', asrH:false,
- adj:{fajr:0,sunrise:1,dhuhr:1,asr:1,maghrib:1,isha:1},
+ tz:3, lat:29.3375, lng:47.9744, fajrAng:18, ishaAng:17.5, country:'KW', city:0, cardOn:true, occIq:true, cardEvery:5, cardDur:60, cardQuiet:3, prepOn:true, prepAfter:2, prepBefore:2, prepMid:true, prepJum:false, tzFix:0, zone:'Asia/Kuwait', method:'kuwait', asrH:false,
+ adj:{fajr:0,sunrise:1,dhuhr:0,asr:0,maghrib:0,isha:0},
  iq:{fajr:25,dhuhr:20,asr:25,maghrib:10,isha:10}, jumuah:40,
- pray:{fajr:10,dhuhr:10,asr:10,maghrib:8,isha:10}, jumuahPray:15,
+ pray:{fajr:7,dhuhr:6,asr:6,maghrib:6,isha:7}, jumuahPray:15,
  fullIqama:false, zeroMin:1, blackOn:true, adhkar:true, adhkarMin:5, dkCards:true, dkDelay:5, adhkarStyle:'img',
  adhanNotify:null, adhanSound:true, adhanPr:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true}, adhanInApp:false, hijriAdj:0,
  tickSpeed:90,
@@ -2039,7 +2039,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796324972';
+(function(){ if(window.ANDROID_TV) return; var V='1796388948';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
