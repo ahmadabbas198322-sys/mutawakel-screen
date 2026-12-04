@@ -960,14 +960,14 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #azRep i{width:18px;height:18px;transform:rotate(45deg);border:2px solid var(--azhd)}#azRep i.f{background:var(--azhd)}
 #azDots{position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center;gap:14px}
 #azDots i{width:12px;height:12px;transform:rotate(45deg);background:var(--azhd);opacity:.22}#azDots i.d{opacity:.6}#azDots i.c{opacity:1;box-shadow:0 0 12px var(--azhd)}
-#azDua{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 150px 200px;text-align:center;opacity:0;transition:opacity 1.2s}
-#azDua.on{opacity:1}#azDua .h{font:800 46px Tajawal;color:var(--azhd);margin-bottom:46px;text-shadow:0 2px 10px var(--azsh)}
-#azDua .d{font-size:74px;line-height:1.75;background:var(--azg);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.3em 0;filter:drop-shadow(0 4px 10px var(--azsh))}
-#azDua .s{font:500 30px Tajawal;color:var(--azhc);opacity:.8;margin-top:30px}
+#azDua{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity 1.2s}
+#azDua.on{opacity:1}#azDua .azh{font:800 46px Tajawal;color:var(--azhd);margin-bottom:46px;text-shadow:0 2px 10px var(--azsh)}
+#azDua .azd{width:100%;font-size:74px;line-height:1.75;background:var(--azg);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.3em 0;filter:drop-shadow(0 4px 10px var(--azsh))}
+#azDua .azs{font:500 30px Tajawal;color:var(--azhc);opacity:.8;margin-top:30px}
 #ovAz.dua #azSm,#ovAz.dua #azSmb,#ovAz.dua #azRep{opacity:0;transition:opacity 1s}
 #stage.land #azHd{top:60px;left:0;right:900px}
 #stage.land #azDots{left:0;right:900px;bottom:60px}
-#stage.land #azDua{right:860px;padding:0 70px 60px}#stage.land #azDua .d{font-size:62px}
+
 </style>
 </head>
 <body>
@@ -1011,7 +1011,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
   <div class="ov" id="ovIqama"><div class="t" id="oiT">الإقامة بعد</div><div class="c num" id="oiC">00:00</div><div class="p">أغلق الجوال · سوّوا الصفوف</div></div>
   <div class="ov" id="ovPrayer"></div>
   <div class="ov" id="ovAdhW"></div>
-  <div class="ov" id="ovAz"><img id="azImg" alt=""><div id="azSmb"></div><div id="azSm"></div><div id="azHd"><div class="k" id="azK"></div><div class="c num" id="azC"></div></div><div id="azRep"></div><div id="azDots"></div><div id="azDua"><div class="h">الدعاء بعد الأذان</div><div class="d"></div><div class="s">رواه البخاري</div></div></div>
+  <div class="ov" id="ovAz"><img id="azImg" alt=""><div id="azSmb"></div><div id="azSm"></div><div id="azHd"><div class="k" id="azK"></div><div class="c num" id="azC"></div></div><div id="azRep"></div><div id="azDots"></div><div id="azDua"><div class="azh">الدعاء بعد الأذان</div><div class="azd"></div><div class="azs">رواه البخاري</div></div></div>
   <div class="ov" id="ovAdhImg"><img class="bgb" src="adhkar.jpg" alt=""><img class="fg" src="adhkar.jpg" alt="الأذكار بعد الصلاة"></div>
   <div class="ov" id="ovAdhkar">
    <h2>أذكار بعد الصلاة</h2>
@@ -1578,7 +1578,7 @@ function azStart(x){ const land=S.orient==='l', fajr=x.k==='fajr'; AZ.key=x.k+x.
  const st=$('ovAz').style, G=AZ.bg.g; st.setProperty('--azg',`linear-gradient(180deg,${G[0]} 15%,${G[1]} 65%,${G[2]} 100%)`);st.setProperty('--azsh',AZ.bg.sh);st.setProperty('--azhd',AZ.bg.hd);st.setProperty('--azhc',AZ.bg.hc);
  AZ.steps=[];let a=0;AZ_P.forEach(p=>{if(p[4]&&!fajr)return;AZ.steps.push({t:p[0],d:p[1],r:p[2],n:p[3],a});a+=p[1]});AZ.T=a;
  $('azDots').innerHTML=AZ.steps.map(()=>'<i></i>').join(''); $('azK').textContent='أذان '+x.n;
- const du=document.querySelector('#azDua .d'); du.textContent=AZ_DUA; du.style.fontFamily=azFam(); $('azDua').classList.remove('on'); $('ovAz').classList.remove('dua');
+ const du=document.querySelector('#azDua .azd'); du.textContent=AZ_DUA; du.style.fontFamily=azFam(); {const B=AZ.box,ds=$('azDua').style,w=Math.round(B[2]*(land?1:.86)); ds.left=(B[0]+(B[2]-w)/2)+'px';ds.top=(B[1]+(land?50:(AZ.bg===AZ_BG.cres?170:70)))+'px';ds.width=w+'px';ds.height=B[3]+'px'; du.style.fontSize=Math.max(44,Math.round(74*Math.min(1,w/1000)))+'px';} $('azDua').classList.remove('on'); $('ovAz').classList.remove('dua');
  $('azSm').innerHTML='';$('azSmb').innerHTML=''; }
 function azStep(i,e){ const s=AZ.steps[i], B=AZ.box, off=(e-s.a)*1000, D=s.d*1000, sm=$('azSm'), land=S.orient==='l';
  [...sm.children].forEach(c=>c.remove());
@@ -2183,7 +2183,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796393719';
+(function(){ if(window.ANDROID_TV) return; var V='1796396438';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
