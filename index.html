@@ -907,6 +907,67 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 .fl.fs .sx i{font-style:normal;height:var(--h);display:flex;align-items:center;justify-content:center}
 #stage.th-flip2 .fl.pr.fs .sx+.sx{margin-left:-4px}
 #stage.th-gold #clock .hm{will-change:transform}
+
+/* ===== الهلال الفضي: brushed silver in relief on charcoal (all static: nothing here redraws per frame) ===== */
+#stage.th-crescent{--sv:linear-gradient(180deg,#ffffff 0%,#e9ebee 28%,#a9acb3 52%,#d9dbe0 70%,#8d9097 100%);--rg:linear-gradient(180deg,#fff1e4 0%,#f0c39f 35%,#b77a52 60%,#e7b28c 80%,#9a5f3a 100%)}
+#stage.th-crescent #nameImg{filter:drop-shadow(0 2px 0 #9b9ea5) drop-shadow(0 4px 0 #55575c) drop-shadow(0 10px 12px rgba(0,0,0,.7))}
+#stage.th-crescent #name{color:#eef0f3;text-shadow:0 2px 0 #8d9097,0 4px 0 #4f5156,0 10px 14px rgba(0,0,0,.7)}
+#stage.th-crescent #clock .hm{background:var(--sv);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .04em 0;filter:drop-shadow(0 3px 0 #6e7178) drop-shadow(0 6px 0 #3e4044) drop-shadow(0 14px 16px rgba(0,0,0,.75));will-change:transform}
+#stage.th-crescent #clock .s{color:#e8b48e;text-shadow:0 2px 0 #7a4a2c,0 6px 10px rgba(0,0,0,.6)}
+#stage.th-crescent #dates,#stage.th-crescent #dates .day{color:#e9ebee;text-shadow:0 2px 0 #3a3b3f,0 5px 8px rgba(0,0,0,.6)}
+#stage.th-crescent #thead{background:linear-gradient(180deg,#fafbfc 0%,#dcdee2 45%,#b5b8be 55%,#e4e6e9 100%);color:#24262a;border:0;border-radius:16px;
+ box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #7f828a,0 3px 0 #55575c,0 12px 18px rgba(0,0,0,.6)}
+#stage.th-crescent #rows .row{height:132px;margin-bottom:10px;border-radius:20px;border:1px solid rgba(220,222,226,.22);
+ background:linear-gradient(180deg,#3d3d41 0%,#303033 55%,#28282b 100%);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.45),0 3px 0 #18181a,0 12px 18px rgba(0,0,0,.5)}
+#stage.th-crescent #rows .row.six{height:114px}
+#stage.th-crescent #rows .row.sun{height:80px;background:transparent;border-color:transparent;box-shadow:none}
+#stage.th-crescent .row .az{background:var(--sv);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #55575c) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+#stage.th-crescent .row .iq{background:var(--rg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #4a2a16) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+#stage.th-crescent .row .nm{color:#eceef1;text-shadow:0 2px 0 #1b1b1d,0 5px 8px rgba(0,0,0,.6)}
+#stage.th-crescent .row .nm::before,#stage.th-crescent .row .nm::after{background:linear-gradient(180deg,transparent,#c9cbd0,transparent);opacity:.5}
+#stage.th-crescent #rows .row.next{border:0;background:linear-gradient(180deg,#fbfcfd 0%,#dfe1e5 40%,#aeb1b8 58%,#e6e8eb 100%);
+ box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 #7c7f86,0 0 0 3px #c9926b,0 4px 0 3px #5e3a24,0 18px 26px rgba(0,0,0,.7)}
+#stage.th-crescent #rows .row.next .az,#stage.th-crescent #rows .row.next .nm{background:none;color:#1e1f22;-webkit-text-fill-color:#1e1f22;filter:none;text-shadow:0 1.5px 0 rgba(255,255,255,.8)}
+#stage.th-crescent #rows .row.next .iq{background:none;color:#7a3f1c;-webkit-text-fill-color:#7a3f1c;filter:none;text-shadow:0 1.5px 0 rgba(255,255,255,.7)}
+#stage.th-crescent #bottom{border-radius:28px;border:0;background:linear-gradient(180deg,#333336,#232325);
+ box-shadow:0 0 0 4px #cfd1d5,0 0 0 7px #6f7279,0 0 0 9px #2a2a2c,inset 0 2px 0 rgba(255,255,255,.12),0 22px 30px rgba(0,0,0,.7)}
+#stage.th-crescent #bottom::before{content:"";position:absolute;inset:14px;border-radius:20px;pointer-events:none;
+ background:radial-gradient(circle at 18px 18px,#f3f4f6 0 5px,#6f7279 6px 7px,transparent 8px),radial-gradient(circle at calc(100% - 18px) 18px,#f3f4f6 0 5px,#6f7279 6px 7px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),#f3f4f6 0 5px,#6f7279 6px 7px,transparent 8px),radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),#f3f4f6 0 5px,#6f7279 6px 7px,transparent 8px)}
+#stage.th-crescent #bottom .lbl{color:#e9ebee;text-shadow:0 2px 4px rgba(0,0,0,.6)}#stage.th-crescent #bottom .lbl small{color:#a4a7ae}
+#stage.th-crescent #bottom #cd{color:#eef0f3;text-shadow:0 2px 0 #9a9da4,0 4px 0 #5d6066,0 6px 0 #393b3f,0 14px 18px rgba(0,0,0,.7)}
+#stage.th-crescent #bottom svg *{stroke:#e9ebee}
+#stage.th-crescent #ticker{background:linear-gradient(180deg,#2a2a2d,#19191b);border-top:3px solid #c9cbd0;box-shadow:inset 0 3px 0 #6f7279}
+#stage.th-crescent.card #card{background:linear-gradient(180deg,#38383c,#28282b);border:1px solid rgba(220,222,226,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.15),0 16px 26px rgba(0,0,0,.6)}
+#stage.th-crescent #card .ck{background:linear-gradient(180deg,#fafbfc,#b5b8be);color:#24262a}
+#stage.th-crescent #card .cb{color:#eef0f3}
+#stage.th-crescent{--cardHl:#e8b48e}
+
+/* ===== adhan words on screen: each phrase comes from afar, holds for as long as the muezzin takes, then melts into light smoke.
+   Text is painted once per phrase; after that only opacity/transform change, so the TV never repaints during the motion. ===== */
+#ovAz{z-index:23;overflow:hidden;background:#111;display:none}#ovAz.on{display:block}
+#azImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#azSmb,#azSm{position:absolute;inset:0;pointer-events:none}
+#azSmb canvas,#azSm canvas,#azSm .frt{position:absolute;will-change:transform,opacity}
+#azSm .frt{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#azSm .frt span{display:block;white-space:nowrap;padding:.35em 20px;margin:-.35em 0;background:var(--azg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 12px var(--azsh))}
+#azHd{position:absolute;top:110px;left:0;right:0;text-align:center}
+#azHd .k{display:inline-flex;align-items:center;gap:24px;font:800 50px Tajawal;color:var(--azhd);text-shadow:0 2px 10px var(--azsh)}
+#azHd .k:before,#azHd .k:after{content:"";width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--azhd))}#azHd .k:after{transform:scaleX(-1)}
+#azHd .c{font:800 72px Tajawal;color:var(--azhc);margin-top:10px;direction:ltr;text-shadow:0 2px 10px var(--azsh)}
+#azRep{position:absolute;display:flex;justify-content:center;gap:20px}
+#azRep i{width:18px;height:18px;transform:rotate(45deg);border:2px solid var(--azhd)}#azRep i.f{background:var(--azhd)}
+#azDots{position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center;gap:14px}
+#azDots i{width:12px;height:12px;transform:rotate(45deg);background:var(--azhd);opacity:.22}#azDots i.d{opacity:.6}#azDots i.c{opacity:1;box-shadow:0 0 12px var(--azhd)}
+#azDua{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 150px 200px;text-align:center;opacity:0;transition:opacity 1.2s}
+#azDua.on{opacity:1}#azDua .h{font:800 46px Tajawal;color:var(--azhd);margin-bottom:46px;text-shadow:0 2px 10px var(--azsh)}
+#azDua .d{font-size:74px;line-height:1.75;background:var(--azg);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.3em 0;filter:drop-shadow(0 4px 10px var(--azsh))}
+#azDua .s{font:500 30px Tajawal;color:var(--azhc);opacity:.8;margin-top:30px}
+#ovAz.dua #azSm,#ovAz.dua #azSmb,#ovAz.dua #azRep{opacity:0;transition:opacity 1s}
+#stage.land #azHd{top:60px;left:0;right:900px}
+#stage.land #azDots{left:0;right:900px;bottom:60px}
+#stage.land #azDua{right:860px;padding:0 70px 60px}#stage.land #azDua .d{font-size:62px}
 </style>
 </head>
 <body>
@@ -950,6 +1011,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
   <div class="ov" id="ovIqama"><div class="t" id="oiT">الإقامة بعد</div><div class="c num" id="oiC">00:00</div><div class="p">أغلق الجوال · سوّوا الصفوف</div></div>
   <div class="ov" id="ovPrayer"></div>
   <div class="ov" id="ovAdhW"></div>
+  <div class="ov" id="ovAz"><img id="azImg" alt=""><div id="azSmb"></div><div id="azSm"></div><div id="azHd"><div class="k" id="azK"></div><div class="c num" id="azC"></div></div><div id="azRep"></div><div id="azDots"></div><div id="azDua"><div class="h">الدعاء بعد الأذان</div><div class="d"></div><div class="s">رواه البخاري</div></div></div>
   <div class="ov" id="ovAdhImg"><img class="bgb" src="adhkar.jpg" alt=""><img class="fg" src="adhkar.jpg" alt="الأذكار بعد الصلاة"></div>
   <div class="ov" id="ovAdhkar">
    <h2>أذكار بعد الصلاة</h2>
@@ -1017,7 +1079,7 @@ const DEF = {
  iq:{fajr:25,dhuhr:20,asr:25,maghrib:10,isha:10}, jumuah:40,
  pray:{fajr:7,dhuhr:6,asr:6,maghrib:6,isha:7}, jumuahPray:15,
  fullIqama:false, zeroMin:1, blackOn:true, adhkar:true, adhkarMin:5, dkCards:true, dkDelay:5, adhkarStyle:'img',
- adhanNotify:null, adhanSound:true, adhanPr:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true}, adhanInApp:false, hijriAdj:0,
+ azW:true, azBg:'cres', azFont:'Kufam', azDua:true, adhanNotify:null, adhanSound:true, adhanPr:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true}, adhanInApp:false, hijriAdj:0,
  tickSpeed:90,
  tickMode:'auto', tickDays:3, tickSrc:true,
  ticker:'نرجو إغلاق الجوال قبل الدخول في الصلاة'
@@ -1477,7 +1539,83 @@ function tick(){
   $('ovAdhImg').classList.toggle('on', state.mode==='adhkar' && adS==='img');
   $('ovAdhW').classList.toggle('on', state.mode==='adhkar' && adS==='wheel'); if(state.mode==='adhkar' && adS==='wheel') try{awTick(state, simAdh==='wheel'? state.s+(t-state.s)*5 : t)}catch(e){}
   $('ovAdhkar').classList.toggle('on', state.mode==='adhkar' && adS==='txt');
+  { const az=state.mode==='iqama'&&S.azW!==false&&state.x.k!=='sunrise'&&(t-state.x.az.getTime())<((state.x.k==='fajr'?133.1:115.1)+(S.azDua?20:0))*1000;
+    if(az){ $('ovAz').classList.add('on'); try{ azRun(state.x,t); }catch(e){} } else azEnd(); }
 }
+
+
+/* ===================== adhan words on the screen ===================== */
+const AZ_P=[['اللهُ أكبرُ اللهُ أكبر',10.5,0,2],['اللهُ أكبرُ اللهُ أكبر',11.7,1,2],
+ ['أشهدُ أنْ لا إلهَ إلّا الله',7.5,0,2],['أشهدُ أنْ لا إلهَ إلّا الله',9.8,1,2],['أشهدُ أنّ محمّدًا رسولُ الله',7.4,0,2],['أشهدُ أنّ محمّدًا رسولُ الله',11.4,1,2],
+ ['حيَّ على الصلاة',8.5,0,2],['حيَّ على الصلاة',10.1,1,2],['حيَّ على الفلاح',11.2,0,2],['حيَّ على الفلاح',9.5,1,2],
+ ['الصلاةُ خيرٌ من النوم',9,0,2,'f'],['الصلاةُ خيرٌ من النوم',9,1,2,'f'],['اللهُ أكبرُ اللهُ أكبر',7.5,0,1],['لا إلهَ إلّا الله',10,0,1]];
+const AZ_DUA='اللهمّ ربَّ هذه الدعوةِ التامّة، والصلاةِ القائمة، آتِ محمدًا الوسيلةَ والفضيلة، وابعثه مقامًا محمودًا الذي وعدتَه';
+const AZ_GOLD=['#fffaf0','#f0d9a6','#c9a25a'];
+/* box = where the words sit on the portrait picture (x,y,w,h on 1080x1920) */
+const AZ_BG={
+ cres:{n:'الهلال الفضي',box:[40,490,1000,900],g:AZ_GOLD,sh:'rgba(0,0,0,.55)',smoke:'rgba(255,236,200,1)',back:'rgba(255,255,255,1)',bo:.06,hd:'#e5c98d',hc:'#f4ecd9'},
+ yemen:{n:'المسجد اليمني',box:[20,380,640,760],g:['#9a6236','#6e3f1e','#4a2610'],sh:'rgba(255,255,255,.7)',smoke:'rgba(120,75,40,1)',back:'rgba(110,60,25,1)',bo:.07,hd:'#7a4a26',hc:'#3e2412',light:1},
+ white:{n:'المسجد الأبيض',box:[10,420,640,860],g:['#33557f','#1f3a60','#10223d'],sh:'rgba(255,255,255,.7)',smoke:'rgba(50,80,120,1)',back:'rgba(30,60,100,1)',bo:.06,hd:'#2c4a72',hc:'#14284a',light:1},
+ minaret:{n:'المئذنة المضيئة',box:[20,560,760,820],g:AZ_GOLD,sh:'rgba(0,0,0,.6)',smoke:'rgba(255,226,170,1)',back:'rgba(255,220,160,1)',bo:.05,hd:'#e8c27a',hc:'#f6e7c6'},
+ goldarch:{n:'القوس الذهبي',box:[150,700,780,700],g:AZ_GOLD,sh:'rgba(0,0,0,.6)',smoke:'rgba(255,226,170,1)',back:'rgba(255,220,160,1)',bo:.05,hd:'#e8c27a',hc:'#f6e7c6'},
+ velvet:{n:'المخمل الأخضر',box:[120,620,840,760],g:['#fff6dc','#ecd193','#c39a48'],sh:'rgba(0,0,0,.6)',smoke:'rgba(255,236,190,1)',back:'rgba(255,230,170,1)',bo:.05,hd:'#e3c47e',hc:'#f6ead0'}};
+const AZ_FONTS=[['Kufam','كوفام'],['Lalezar','لاله‌زار'],['Rakkas','رقّاص'],['Marhey','مرحي'],['Alexandria','الإسكندرية'],['Aref Ruqaa','رقعة']];
+let AZ={key:'',cur:-1,steps:[],T:0,bg:null,box:null,timer:0,font:'Kufam'};
+function azFam(){ return `'${AZ.font}'`; }
+function azWrap(ctx,t,max){const w=t.split(' ');if(ctx.measureText(t).width<=max||w.length<2)return[t];let best=null,bw=1e9;
+ for(let i=1;i<w.length;i++){const A=w.slice(0,i).join(' '),B=w.slice(i).join(' '),m=Math.max(ctx.measureText(A).width,ctx.measureText(B).width);if(m<bw){bw=m;best=[A,B]}}return best}
+function azDraw(c,t,size,blur,col,maxw,scale){const x=c.getContext('2d');x.setTransform(scale||1,0,0,scale||1,0,0);x.clearRect(0,0,c.width,c.height);
+ const W=c.width/(scale||1),H=c.height/(scale||1);x.font=`900 ${size}px ${azFam()}`;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+ const L=azWrap(x,t,maxw||W-60),lh=size*1.32,y0=H/2-(L.length-1)*lh/2; if(blur) x.filter=`blur(${blur}px)`;
+ if(col){x.fillStyle=col}else{const g=x.createLinearGradient(0,y0-size/2,0,y0+(L.length-1)*lh+size/2),G=AZ.bg.g;g.addColorStop(0,G[0]);g.addColorStop(.6,G[1]);g.addColorStop(1,G[2]);x.fillStyle=g;x.shadowColor=AZ.bg.sh;x.shadowBlur=24;x.shadowOffsetY=8}
+ L.forEach((l,i)=>x.fillText(l,W/2,y0+i*lh));x.filter='none';return L}
+function azMk(par,w,h,x,y,dw,dh){const c=document.createElement('canvas');c.width=w;c.height=h;c.style.left=x+'px';c.style.top=y+'px';c.style.width=(dw||w)+'px';c.style.height=(dh||h)+'px';c.style.opacity=0;par.appendChild(c);return c}
+function azAnim(el,kf,D,off){const a=el.animate(kf,{duration:D,fill:'forwards'});a.currentTime=Math.max(0,Math.min(D-1,off));return a}
+function azPick(){ const keys=Object.keys(AZ_BG); if(S.azBg==='auto'){ const d=kNow(); return keys[(d.getDate()*5+d.getHours())%keys.length]; } return AZ_BG[S.azBg]?S.azBg:'cres'; }
+function azStart(x){ const land=S.orient==='l', fajr=x.k==='fajr'; AZ.key=x.k+x.az.getTime(); AZ.cur=-1; AZ.font=(AZ_FONTS.find(f=>f[0]===S.azFont)||AZ_FONTS[0])[0];
+ const k=azPick(); AZ.bg=AZ_BG[k]; $('azImg').src=`bg/az_${k}${land?'_l':''}.jpg`;
+ AZ.box=land?[60,220,1140,700]:AZ.bg.box.slice();
+ const st=$('ovAz').style, G=AZ.bg.g; st.setProperty('--azg',`linear-gradient(180deg,${G[0]} 15%,${G[1]} 65%,${G[2]} 100%)`);st.setProperty('--azsh',AZ.bg.sh);st.setProperty('--azhd',AZ.bg.hd);st.setProperty('--azhc',AZ.bg.hc);
+ AZ.steps=[];let a=0;AZ_P.forEach(p=>{if(p[4]&&!fajr)return;AZ.steps.push({t:p[0],d:p[1],r:p[2],n:p[3],a});a+=p[1]});AZ.T=a;
+ $('azDots').innerHTML=AZ.steps.map(()=>'<i></i>').join(''); $('azK').textContent='أذان '+x.n;
+ const du=document.querySelector('#azDua .d'); du.textContent=AZ_DUA; du.style.fontFamily=azFam(); $('azDua').classList.remove('on'); $('ovAz').classList.remove('dua');
+ $('azSm').innerHTML='';$('azSmb').innerHTML=''; }
+function azStep(i,e){ const s=AZ.steps[i], B=AZ.box, off=(e-s.a)*1000, D=s.d*1000, sm=$('azSm'), land=S.orient==='l';
+ [...sm.children].forEach(c=>c.remove());
+ const size=Math.round((s.t.length>16?150:190)*Math.min(1,B[2]/900));
+ // back: one huge faint copy for the whole phrase (both repetitions), drawn at half size
+ if(s.r===0||!$('azSmb').children.length){ const g0=AZ.steps.findIndex(x=>x.t===s.t&&x.a<=s.a&&s.a-x.a<30&&x.r===0), grp=AZ.steps.slice(g0,g0+s.n), GD=grp.reduce((q,x)=>q+x.d,0)*1000, goff=(e-AZ.steps[g0].a)*1000;
+  $('azSmb').innerHTML=''; const W2=land?3000:2600, bx=land?-540:-760, by=land?(B[1]+B[3]/2-500):(B[1]+B[3]/2-500);
+  const bk=azMk($('azSmb'),W2/2,500,bx,by,W2,1000), bks=azMk($('azSmb'),W2/2,500,bx,by,W2,1000);
+  azDraw(bk,s.t,210,0,AZ.bg.back,W2/2-30);azDraw(bks,s.t,210,13,AZ.bg.back,W2/2-30);
+  azAnim(bk,[{transform:'scale(.7)',opacity:0},{transform:'scale(.95)',opacity:AZ.bg.bo,offset:.12},{transform:'scale(1.08)',opacity:AZ.bg.bo,offset:.85},{transform:'scale(1.2)',opacity:0,offset:.93},{opacity:0}],GD,goff);
+  azAnim(bks,[{transform:'scale(.7)',opacity:0},{transform:'scale(1.08)',opacity:0,offset:.85},{transform:'scale(1.45)',opacity:.07,offset:.92},{transform:'scale(2.1)',opacity:0}],GD,goff); }
+ // sharp words as real text (every hamza and haraka drawn by the system)
+ const mx=document.createElement('canvas').getContext('2d');mx.font=`900 ${size}px ${azFam()}`;const LL=azWrap(mx,s.t,Math.min(940,B[2]-40));
+ const fr=document.createElement('div');fr.className='frt';fr.style.cssText=`left:${B[0]}px;top:${B[1]}px;width:${B[2]}px;height:${B[3]}px;font:900 ${size}px/1.32 ${azFam()};opacity:0`;
+ fr.innerHTML=LL.map(l=>`<span>${l}</span>`).join('');sm.appendChild(fr);
+ {const r=$('azRep').style;r.top=(B[1]+B[3]/2+LL.length*size*1.32/2+26)+'px';r.left=B[0]+'px';r.width=B[2]+'px';}
+ azAnim(fr,[{transform:'scale(.35)',opacity:0,easing:'cubic-bezier(.2,.7,.3,1)'},{transform:'scale(1)',opacity:1,offset:.2},{transform:'scale(1.05)',opacity:1,offset:.72},{transform:'scale(1.06)',opacity:0,offset:.77},{opacity:0}],D,off);
+ // melt: light blur -> soft cloud -> wisps, overlapping so there is never a gap
+ const mw=Math.min(940,B[2]-40), s1=azMk(sm,B[2],B[3],B[0],B[1]);azDraw(s1,s.t,size,5,null,mw);
+ const soft=document.createElement('canvas');soft.width=B[2];soft.height=B[3];azDraw(soft,s.t,size,16,AZ.bg.smoke,mw);
+ const s2=azMk(sm,B[2],B[3],B[0],B[1]);s2.getContext('2d').drawImage(soft,0,0);
+ azAnim(s1,[{transform:'scale(1.05)',opacity:0},{transform:'scale(1.05)',opacity:0,offset:.71},{transform:'scale(1.06)',opacity:1,offset:.76},{transform:'translateY(-20px) scale(1.14)',opacity:0,offset:.86},{opacity:0}],D,off);
+ azAnim(s2,[{transform:'scale(1.06)',opacity:0},{transform:'scale(1.06)',opacity:0,offset:.75},{transform:'translateY(-14px) scale(1.12)',opacity:.75,offset:.82,easing:'cubic-bezier(.3,.4,.6,1)'},{transform:'translateY(-90px) scale(1.55)',opacity:0}],D,off);
+ const C=7,R=3,pw=B[2]/C,ph=B[3]/R,M=50;
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const W=Math.round(pw+2*M),H=Math.round(ph+2*M),p=azMk(sm,W,H,Math.round(B[0]+c*pw-M),Math.round(B[1]+r*ph-M)),q=p.getContext('2d');q.drawImage(soft,c*pw-M,r*ph-M,W,H,0,0,W,H);
+   q.globalCompositeOperation='destination-in';q.save();q.translate(W/2,H/2);q.scale(W/H,1);const g=q.createRadialGradient(0,0,0,0,0,H/2);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(-H,-H,2*H,2*H);q.restore();
+   const o=(C-1-c)/C*.06+((r*7+c*3)%5)*.004, cx=(c-(C-1)/2), cy=(r-(R-1)/2), dx=cx*70+((c*37+r*11)%9-4)*10, dy=-80-((c*13+r*29)%17)*10+cy*30, sc2=1.6+((c+r)%4)*.2, rot=((c*5+r*3)%7-3)*2;
+   azAnim(p,[{transform:'scale(1.1)',opacity:0},{transform:'scale(1.1)',opacity:0,offset:.79},{transform:'translateY(-14px) scale(1.12)',opacity:.6,offset:.83+o,easing:'cubic-bezier(.3,.5,.5,1)'},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${sc2})`,opacity:0}],D,off)}
+ $('azRep').innerHTML=s.n>1?Array.from({length:s.n},(_,j)=>`<i class="${j<=s.r?'f':''}"></i>`).join(''):'';
+ [...$('azDots').children].forEach((d,j)=>d.className=j<i?'d':j===i?'c':''); }
+function azRun(x,t){ const e=(t-x.az.getTime())/1000; if(AZ.key!==x.k+x.az.getTime()) azStart(x);
+ $('azC').textContent=fmtT(new Date(t));
+ if(e>=AZ.T){ if(AZ.cur!==-2){ AZ.cur=-2; [...$('azDots').children].forEach(d=>d.className='d'); if(S.azDua){ $('ovAz').classList.add('dua'); $('azDua').classList.add('on'); } } return; }
+ const i=AZ.steps.findIndex(s=>e>=s.a&&e<s.a+s.d); if(i>=0&&i!==AZ.cur){ AZ.cur=i; const go=()=>{ if(AZ.cur===i) azStep(i,(kNow().getTime()-x.az.getTime())/1000); };
+   document.fonts&&document.fonts.load?document.fonts.load(`900 100px ${azFam()}`).then(go,go):go(); }
+ clearTimeout(AZ.timer); const nx=AZ.steps[i+1]; AZ.timer=setTimeout(()=>{ try{ if($('ovAz').classList.contains('on')) azRun(x,kNow().getTime()); }catch(err){} }, Math.max(30,((nx?nx.a:AZ.T)-e)*1000+20)); }
+function azEnd(){ if(!$('ovAz').classList.contains('on')) return; clearTimeout(AZ.timer); $('ovAz').classList.remove('on','dua'); $('azSm').innerHTML='';$('azSmb').innerHTML=''; AZ.key=''; AZ.cur=-1; }
 
 /* ---------- reminder card ---------- */
 let cardForce=0, cardShownIdx=-1;
@@ -1812,6 +1950,10 @@ function buildSettings(){
    <div class="f"><label>الصلوات اللي يطلع لها أذان</label></div>
    <div class="grid5">${PR.map(p=>`<div class="cell">${p.n}${cyc('iAP_'+p.k,[['1','نعم'],['0','لا']],S.adhanPr[p.k]!==false?'1':'0')}</div>`).join('')}</div>
    <div class="f"><label>تشغيل الأذان من سماعة الشاشة</label>${cyc("iAI",[['1','تشغيل'],['0','إيقاف']],S.adhanInApp?'1':'0')}</div>
+   <div class="f"><label>ألفاظ الأذان على الشاشة</label>${cyc("iAzW",[['1','تشغيل'],['0','إيقاف']],S.azW!==false?'1':'0')}</div>
+   <div class="f"><label>خلفية ألفاظ الأذان</label>${cyc("iAzBg",[...Object.keys(AZ_BG).map(k=>[k,AZ_BG[k].n]),['auto','تتغير تلقائيًا']],S.azBg||'cres')}</div>
+   <div class="f"><label>خط ألفاظ الأذان</label>${cyc("iAzF",AZ_FONTS,S.azFont||'Kufam')}</div>
+   <div class="f"><label>الدعاء بعد الأذان (20 ثانية)</label>${cyc("iAzD",[['1','تشغيل'],['0','إيقاف']],S.azDua!==false?'1':'0')}</div>
    <div class="btns"><button class="btn" data-adh="notif">تجربة الإشعار</button><button class="btn" data-adh="play">تجربة صوت الأذان</button><button class="btn" data-adh="stop">إيقاف الصوت</button></div>`)+
   sec('الأذكار بعد الصلاة',`
    <div class="f"><label>أذكار بعد الصلاة</label>${cyc("iAdh",[['1','نعم'],['0','لا']],S.adhkar?'1':'0')}</div>
@@ -1844,6 +1986,8 @@ function buildSettings(){
    <div class="f col"><label>محتوى الشريط اليوم</label><div id="tickPrev">${tickerItems().map(it=>`<p class="${it.t==='q'?'q':''}">${it.t==='q'?'﴿'+esc(it.x)+'﴾':esc(it.x)} ${it.s?`<small>(${esc(it.s)})</small>`:''}</p>`).join('')}</div></div>`)+
   sec('تجربة الشاشات',`
    <div class="btns">
+    <button class="btn" data-sim="azan">ألفاظ الأذان</button>
+    <button class="btn" data-sim="azanF">ألفاظ أذان الفجر</button>
     <button class="btn" data-sim="iqama">عداد الإقامة</button>
     <button class="btn" data-sim="last">آخر دقيقة</button>
     <button class="btn" data-sim="zero">الصفر</button>
@@ -1978,7 +2122,7 @@ function setField(id,v){
   if(t.id==='iName')S.name=t.value; else if(t.id==='iFont')S.nameFont=t.value;
   else if(t.id==='iH12')S.h12=t.value==='1'; else if(t.id==='iSec')S.showSec=t.value==='1';
   else if(t.id==='iSun')S.showSun=t.value==='1'; else if(t.id==='iRot')S.rotate=+t.value;
-  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iDkC')S.dkCards=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iTickL'){S.tickLite=t.value==='1'; setTimeout(()=>{try{buildTicker()}catch(e){}},50);} else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
+  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iDkC')S.dkCards=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iAzW')S.azW=t.value==='1'; else if(t.id==='iAzBg')S.azBg=t.value; else if(t.id==='iAzF')S.azFont=t.value; else if(t.id==='iAzD')S.azDua=t.value==='1'; else if(t.id==='iTickL'){S.tickLite=t.value==='1'; setTimeout(()=>{try{buildTicker()}catch(e){}},50);} else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
   else if(t.id==='iAN')S.adhanNotify=t.value==='1'; else if(t.id==='iAS')S.adhanSound=t.value==='1'; else if(t.id==='iAI')S.adhanInApp=t.value==='1';
   else if(t.id.startsWith('iAP_'))S.adhanPr[t.id.slice(4)]=t.value==='1';
   else if(t.id==='iTick')S.ticker=t.value; else if(t.id==='iMode')S.nameMode=t.value;
@@ -1989,9 +2133,9 @@ let simAdh='';
 function simulate(m){
   simAdh=''; if(m==='adhkarW'){ simAdh='wheel'; m='adhkar'; if(_aw) _aw.cur=-1; } else if(m==='adhkar') simAdh='img';
   if(m==='off'){simOffset=0;tick();return}
-  simOffset=0; const now=kNow(), x=dayPlan(now).list[2]; // العصر
+  simOffset=0; const now=kNow(), x=dayPlan(now).list[m==='azanF'?0:2]; // العصر
   const z=x.iq.getTime()+S.zeroMin*60000;
-  const target={iqama:x.az.getTime()+60000*3, last:x.iq.getTime()-58000, zero:x.iq.getTime()+3000, prayer:z+3000, adhkar:z+(S.blackOn?x.pray*60000:0)+3000}[m];
+  const target={azan:x.az.getTime()+200,azanF:x.az.getTime()+200,iqama:x.az.getTime()+60000*3, last:x.iq.getTime()-58000, zero:x.iq.getTime()+3000, prayer:z+3000, adhkar:z+(S.blackOn?x.pray*60000:0)+3000}[m];
   simOffset=target-now.getTime(); tick();
 }
 
@@ -2039,7 +2183,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796388948';
+(function(){ if(window.ANDROID_TV) return; var V='1796393719';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
