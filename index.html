@@ -1159,7 +1159,7 @@ function tzOffH(ms){ const z=S.zone; if(!z) return S.tz; try{
 function meth(){ return GEO.m[S.method]||GEO.m.kuwait; }
 /* ---------- prayer time calculation (method chosen per country) ---------- */
 /* تقويم العجيري: حساب فلكي دقيق (NOAA) + تقريب للأعلى، مُعاير على تطبيق العجيري (24 يوم 2026-2027، تطابق كامل) */
-const OJ_C={fajr:18.27,sunrise:14.9,dhuhr:12.7,asr:16.87,maghrib:17.46,isha:15.55};
+const OJ_C={fajr:[-.015,18.05,33.35],sunrise:[.035,.85,23.69],dhuhr:[0,0,15.21],asr:[0,0,17.35],maghrib:[0,.75,42.56],isha:[-.005,17.5,18.02]};
 function calcOjairi(date){
   const R=Math.PI/180,lat=S.lat,lng=S.lng,tz=3,y0=date.getFullYear(),m0=date.getMonth()+1,d0=date.getDate();
   let Y=y0,M=m0;if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
@@ -1170,14 +1170,14 @@ function calcOjairi(date){
     dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,yy=Math.tan(eps/2*R)**2,
     E=4/R*(yy*Math.sin(2*L0*R)-2*e*Math.sin(Ma*R)+4*e*yy*Math.sin(Ma*R)*Math.cos(2*L0*R)-.5*yy*yy*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*Ma*R));
     return {dec,n:12+tz-lng/15-E/60}};
-  const HA=(alt,dec)=>Math.acos((Math.sin(alt*R)-Math.sin(lat*R)*Math.sin(dec*R))/(Math.cos(lat*R)*Math.cos(dec*R)))/R/15;
-  const f={fajr:h=>{const s=sp(h);return s.n-HA(-18,s.dec)},sunrise:h=>{const s=sp(h);return s.n-HA(-.833,s.dec)},dhuhr:h=>sp(h).n,
-    asr:h=>{const s=sp(h);return s.n+HA(Math.atan(1/((S.asrH?2:1)+Math.tan(Math.abs(lat-s.dec)*R)))/R,s.dec)},
-    maghrib:h=>{const s=sp(h);return s.n+HA(-.833,s.dec)},isha:h=>{const s=sp(h);return s.n+HA(-17.5,s.dec)}};
+  const HA=(alt,dec,la)=>Math.acos((Math.sin(alt*R)-Math.sin(la*R)*Math.sin(dec*R))/(Math.cos(la*R)*Math.cos(dec*R)))/R/15, L=k=>lat+OJ_C[k][0], G=k=>OJ_C[k][1];
+  const f={fajr:h=>{const s=sp(h);return s.n-HA(-G('fajr'),s.dec,L('fajr'))},sunrise:h=>{const s=sp(h);return s.n-HA(-G('sunrise'),s.dec,L('sunrise'))},dhuhr:h=>sp(h).n,
+    asr:h=>{const s=sp(h),la=L('asr');return s.n+HA(Math.atan(1/((S.asrH?2:1)+Math.tan(Math.abs(la-s.dec)*R)))/R,s.dec,la)},
+    maghrib:h=>{const s=sp(h);return s.n+HA(-G('maghrib'),s.dec,L('maghrib'))},isha:h=>{const s=sp(h);return s.n+HA(-G('isha'),s.dec,L('isha'))}};
   let t={fajr:5,sunrise:6.5,dhuhr:12,asr:14.5,maghrib:17,isha:18.2};
   for(let i=0;i<3;i++){const u={};for(const k in t)u[k]=f[k](t[k]);t=u}
   const out={},base=new Date(y0,date.getMonth(),d0).getTime(),zt=tzOffH(Date.UTC(y0,date.getMonth(),d0,12)-(S.tz||0)*3600000);
-  for(const k in t){ const m=Math.ceil((t[k]*3600+OJ_C[k])/60-1e-9)+Math.round((zt-tz)*60)+(S.adj[k]||0); out[k]=new Date(base+m*60000); }
+  for(const k in t){ const m=Math.ceil((t[k]*3600+OJ_C[k][2])/60-1e-9)+Math.round((zt-tz)*60)+(S.adj[k]||0); out[k]=new Date(base+m*60000); }
   return out;
 }
 function calcTimes(date){
@@ -2207,7 +2207,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796440881';
+(function(){ if(window.ANDROID_TV) return; var V='1796441281';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
