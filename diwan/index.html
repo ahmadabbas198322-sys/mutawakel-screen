@@ -1111,26 +1111,24 @@ function tzOffH(ms){ const z=S.zone; if(!z) return S.tz; try{
  }catch(e){ return S.tz; } }
 function meth(){ return GEO.m[S.method]||GEO.m.kuwait; }
 /* ---------- prayer time calculation (method chosen per country) ---------- */
-/* تقويم العجيري: حساب فلكي دقيق (NOAA) + تقريب للأعلى، مُعاير على تطبيق العجيري (24 يوم 2026-2027، تطابق كامل) */
-const OJ_C={fajr:[-.015,18.05,33.35],sunrise:[.035,.85,23.69],dhuhr:[0,0,15.21],asr:[0,0,17.35],maghrib:[0,.75,42.56],isha:[-.005,17.5,18.02]};
+/* تقويم العجيري: معادلة شمسية (USNO) + تقريب للأعلى، مُعايرة على 57 يوماً من تطبيق العجيري (342 وقتاً، تطابق كامل) */
+const OJ_P={fajr:[null,-.005,18.05,33.77,4.5],sunrise:[6,.025,.833,18.89,6],dhuhr:[12,0,0,18.22,12],asr:[null,-.015,0,18.88,15],maghrib:[null,-.005,.833,18.14,18],isha:[null,.005,17.5,16.44,19]};
 function calcOjairi(date){
-  const R=Math.PI/180,lat=S.lat,lng=S.lng,tz=3,y0=date.getFullYear(),m0=date.getMonth()+1,d0=date.getDate();
-  let Y=y0,M=m0;if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
+  const R=Math.PI/180,lng=S.lng,tz=3,y0=date.getFullYear(),mo=date.getMonth(),d0=date.getDate();
+  let Y=y0,M=mo+1;if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
   const J=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+d0+B-1524.5;
-  const sp=h=>{const T=(J+(h-tz)/24-2451545)/36525,L0=(280.46646+T*(36000.76983+.0003032*T))%360,Ma=357.52911+T*(35999.05029-.0001537*T),
-    e=.016708634-T*(.000042037+.0000001267*T),C=Math.sin(Ma*R)*(1.914602-T*(.004817+.000014*T))+Math.sin(2*Ma*R)*(.019993-.000101*T)+Math.sin(3*Ma*R)*.000289,
-    om=125.04-1934.136*T,lam=L0+C-.00569-.00478*Math.sin(om*R),eps=23+(26+(21.448-T*(46.815+T*(.00059-T*.001813)))/60)/60+.00256*Math.cos(om*R),
-    dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,yy=Math.tan(eps/2*R)**2,
-    E=4/R*(yy*Math.sin(2*L0*R)-2*e*Math.sin(Ma*R)+4*e*yy*Math.sin(Ma*R)*Math.cos(2*L0*R)-.5*yy*yy*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*Ma*R));
-    return {dec,n:12+tz-lng/15-E/60}};
-  const HA=(alt,dec,la)=>Math.acos((Math.sin(alt*R)-Math.sin(la*R)*Math.sin(dec*R))/(Math.cos(la*R)*Math.cos(dec*R)))/R/15, L=k=>lat+OJ_C[k][0], G=k=>OJ_C[k][1];
-  const f={fajr:h=>{const s=sp(h);return s.n-HA(-G('fajr'),s.dec,L('fajr'))},sunrise:h=>{const s=sp(h);return s.n-HA(-G('sunrise'),s.dec,L('sunrise'))},dhuhr:h=>sp(h).n,
-    asr:h=>{const s=sp(h),la=L('asr');return s.n+HA(Math.atan(1/((S.asrH?2:1)+Math.tan(Math.abs(la-s.dec)*R)))/R,s.dec,la)},
-    maghrib:h=>{const s=sp(h);return s.n+HA(-G('maghrib'),s.dec,L('maghrib'))},isha:h=>{const s=sp(h);return s.n+HA(-G('isha'),s.dec,L('isha'))}};
-  let t={fajr:5,sunrise:6.5,dhuhr:12,asr:14.5,maghrib:17,isha:18.2};
-  for(let i=0;i<3;i++){const u={};for(const k in t)u[k]=f[k](t[k]);t=u}
-  const out={},base=new Date(y0,date.getMonth(),d0).getTime(),zt=tzOffH(Date.UTC(y0,date.getMonth(),d0,12)-(S.tz||0)*3600000);
-  for(const k in t){ const m=Math.ceil((t[k]*3600+OJ_C[k][2])/60-1e-9)+Math.round((zt-tz)*60)+(S.adj[k]||0); out[k]=new Date(base+m*60000); }
+  const sun=jd=>{const d=jd-2451545,g=((357.529+.98560028*d)%360)*R,q=(280.459+.98564736*d)%360,
+    L=((q+1.915*Math.sin(g)+.02*Math.sin(2*g))%360)*R,e=(23.439-.00000036*d)*R;
+    let RA=(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15)%24;if(RA<0)RA+=24;
+    let eq=q/15-RA;eq-=24*Math.round(eq/24);return{dec:Math.asin(Math.sin(e)*Math.sin(L))/R,E:eq*60}};
+  const out={},base=new Date(y0,mo,d0).getTime(),zt=tzOffH(Date.UTC(y0,mo,d0,12)-(S.tz||0)*3600000);
+  for(const k in OJ_P){const [fx,dl,ang,c,h0]=OJ_P[k],lat=(S.lat+dl)*R;let h=h0;
+    for(let i=0;i<3;i++){const s=sun(J+((fx==null?h:fx)-tz)/24),n=12+tz-lng/15-s.E/60;
+      if(k==='dhuhr'){h=n;continue}
+      const de=s.dec*R,alt=k==='asr'?Math.atan(1/((S.asrH?2:1)+Math.tan(Math.abs(lat-de)))):-ang*R;
+      const H=Math.acos((Math.sin(alt)-Math.sin(lat)*Math.sin(de))/(Math.cos(lat)*Math.cos(de)))/R/15;
+      h=n+(k==='fajr'||k==='sunrise'?-H:H);}
+    const m=Math.ceil((h*3600+c)/60-1e-9)+Math.round((zt-tz)*60)+(S.adj[k]||0); out[k]=new Date(base+m*60000);}
   return out;
 }
 function calcTimes(date){
