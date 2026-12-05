@@ -1172,7 +1172,7 @@ function calcOjairi(date){
     let RA=(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15)%24;if(RA<0)RA+=24;
     let eq=q/15-RA;eq-=24*Math.round(eq/24);return{dec:Math.asin(Math.sin(e)*Math.sin(L))/R,E:eq*60}};
   const out={},base=new Date(y0,mo,d0).getTime(),zt=tzOffH(Date.UTC(y0,mo,d0,12)-(S.tz||0)*3600000);
-  const isCap=true, isWest=Math.abs(S.lat-29.245)<.01&&Math.abs(S.lng-47.9744)<.01, areaOff=isWest?1:0; /* الأساس: مساجد الكويت (العاصمة) + فرق ثابت للمنطقة */
+  const isCap=true, isWest=Math.abs(S.lat-29.245)<.01&&Math.abs(S.lng-47.9744)<.01, areaOff=isWest?0:-1; /* الأرقام المثبتة بتوقيت غرب عبدالله المبارك؛ العاصمة = غرب − ١ دقيقة دائماً */
   for(const k in OJ_P){let [fx,dl,ang,c,h0]=OJ_P[k],lat=(S.lat+dl)*R,lng=S.lng;if(isCap){lat=CAP_P[k][0]*R;lng=CAP_P[k][1];c=CAP_P[k][2];fx=CAP_P[k][3]}let h=h0;
     for(let i=0;i<3;i++){const s=sun(J+((fx==null?h:fx)-tz)/24),n=12+tz-lng/15-s.E/60;
       if(k==='dhuhr'){h=n;continue}
