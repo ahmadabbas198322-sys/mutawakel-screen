@@ -390,7 +390,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-yemen #rows .row{background:rgba(255,251,243,.66)}
 #stage.th-yemen #rows .row.next{background:linear-gradient(180deg,rgba(142,71,38,.9),rgba(85,37,15,.92))}
 /* الدقائق والثواني: الرقم القديم يصعد ويتلاشى، والجديد ينبثق من تحت بارتداد خفيف */
-#stage.th-yemen #clock{position:relative;contain:paint}
+#stage.th-yemen #clock{position:relative;contain:paint;box-sizing:content-box;padding:70px 20px 24px;margin-top:-70px;margin-bottom:-24px} /* room around the digits so the animation never cuts them (TV fonts sit higher) */
 #stage.th-yemen .yd{position:relative;overflow:visible;vertical-align:bottom}
 #stage.th-yemen .yd b{display:block;font-weight:inherit}
 #stage.th-yemen .yd b.out{position:absolute;left:0;right:0;bottom:0;animation:ydOut .5s cubic-bezier(.5,0,.8,.4) forwards}
@@ -2436,7 +2436,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796567550';
+(function(){ if(window.ANDROID_TV) return; var V='1796567827';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
