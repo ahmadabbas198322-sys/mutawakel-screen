@@ -370,12 +370,38 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-yemen #thead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Crect width='36' height='22' fill='%238a4425'/%3E%3Cpath d='M0 4 L9 18 L18 4 L27 18 L36 4' fill='none' stroke='%23f6ead6' stroke-width='3'/%3E%3Cpath d='M0 1.2H36M0 20.8H36' stroke='%23f6ead6' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;background-size:13px 8px;opacity:.9;pointer-events:none}
 #stage.th-yemen #rows .row{border:1.5px solid rgba(138,68,37,.22)}
 #stage.th-yemen #rows .row.next{box-shadow:0 14px 30px rgba(85,37,15,.32),inset 0 0 0 2px rgba(251,226,180,.35)}
-#stage.th-yemen #bottom{background:url("bg/yemen_btm.jpg") center/cover,#4c210f;box-shadow:0 16px 36px rgba(70,30,10,.3),inset 0 0 0 3px rgba(251,226,180,.28),inset 0 0 0 9px rgba(76,33,15,.6),inset 0 0 0 10.5px rgba(251,226,180,.25)}
+#stage.th-yemen #bottom{background:linear-gradient(160deg,rgba(106,49,24,.84),rgba(47,20,8,.9));box-shadow:0 16px 36px rgba(70,30,10,.3),inset 0 0 0 3px rgba(251,226,180,.28),inset 0 0 0 9px rgba(76,33,15,.6),inset 0 0 0 10.5px rgba(251,226,180,.25)}
 #stage.th-yemen #bottom::before{opacity:0}
 #stage.th-yemen #bottom .lbl{color:#fbe2b4}
 #stage.th-yemen.card #card{background:rgba(255,251,243,.7);border:2px solid rgba(138,68,37,.5);box-shadow:inset 0 0 0 9px rgba(255,250,240,.6),inset 0 0 0 10.5px rgba(138,68,37,.28),0 14px 34px rgba(90,45,20,.12)}
 #stage.th-yemen #card .cs{color:#8a4425}
 #stage.land.th-yemen{background-image:url("bg/yemenL.jpg")}
+/* حركة الثيم اليمني: طيور تعبر خلف المحتوى، وشعاع ضوء يمرّ ببطء على المسجد (كلها transform/opacity فقط) */
+#yemFx{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#stage.th-yemen #yemFx{display:block}
+#yemFx .ray{position:absolute;top:0;left:0;width:900px;height:100%;background:linear-gradient(104deg,rgba(255,238,200,0) 38%,rgba(255,238,200,.5) 50%,rgba(255,238,200,0) 62%);transform:translateX(-950px);animation:yRay 34s linear infinite;will-change:transform}
+@keyframes yRay{0%,55%{transform:translateX(-950px)}100%{transform:translateX(2000px)}}
+#yemFx .fl{position:absolute;left:0;top:0;width:44px;height:18px;animation:yFly 30s linear infinite}
+#yemFx .fl svg{width:100%;height:100%;display:block;fill:#3b2414;opacity:.65}
+#yemFx .f2{animation-delay:-1.6s;width:36px}#yemFx .f3{animation-delay:-2.6s;width:30px}
+#yemFx .f4{animation-delay:-15s;animation-duration:36s;width:40px}#yemFx .f5{animation-delay:-16.4s;animation-duration:36s;width:28px}
+#yemFx .f1{animation-delay:0s}
+@keyframes yFly{0%{transform:translate(1180px,700px) rotate(-4deg)}9%{transform:translate(920px,600px) rotate(5deg)}18%{transform:translate(650px,540px) rotate(-5deg)}27%{transform:translate(380px,430px) rotate(4deg)}36%{transform:translate(110px,390px) rotate(-4deg)}45%{transform:translate(-120px,320px) rotate(3deg)}45.01%,100%{transform:translate(-200px,320px)}}
+#stage.land #yemFx .fl{animation-name:yFlyL}
+@keyframes yFlyL{0%{transform:translate(2000px,420px) rotate(-4deg)}15%{transform:translate(1400px,300px) rotate(5deg)}30%{transform:translate(700px,190px) rotate(-5deg)}45%{transform:translate(-120px,90px) rotate(3deg)}45.01%,100%{transform:translate(-200px,90px)}}
+#stage.th-yemen #rows .row{background:rgba(255,251,243,.66)}
+#stage.th-yemen #rows .row.next{background:linear-gradient(180deg,rgba(142,71,38,.9),rgba(85,37,15,.92))}
+/* الدقائق والثواني: الرقم القديم يصعد ويتلاشى، والجديد ينبثق من تحت بارتداد خفيف */
+#stage.th-yemen #clock{position:relative}
+#stage.th-yemen .yd{position:relative;overflow:visible;vertical-align:bottom}
+#stage.th-yemen .yd b{display:block;font-weight:inherit;will-change:transform,opacity}
+#stage.th-yemen .yd b.out{position:absolute;left:0;right:0;bottom:0;animation:ydOut .5s cubic-bezier(.5,0,.8,.4) forwards}
+#stage.th-yemen .yd b.in{animation:ydIn .7s cubic-bezier(.2,.9,.25,1.25) both}
+#stage.th-yemen #hm .yd b.in{animation:ydIn .9s cubic-bezier(.2,.9,.25,1.25) both,ydGold 2.4s ease-out}
+@keyframes ydOut{to{transform:translateY(-45%) scale(.7) rotate(-8deg);opacity:0}}
+@keyframes ydIn{from{transform:translateY(55%) scaleY(.4);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes ydGold{0%,20%{color:#c27a2c}100%{color:inherit}}
+
 
 /* green: emerald + gold, same structure as white */
 #stage.th-green #top{border:2px solid rgba(184,146,63,.55);box-shadow:inset 0 0 0 7px rgba(255,255,255,.7),inset 0 0 0 8.5px rgba(184,146,63,.3),0 18px 40px rgba(11,61,46,.14)}
@@ -1001,6 +1027,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 <body>
 <div id="viewport">
  <div id="stage">
+  <div id="yemFx"><i class="ray"></i><div class="fl f1"><svg viewBox="0 0 60 24"><path d="M2 14 Q15 2 30 14 Q45 2 58 14 Q45 8 30 18 Q15 8 2 14Z"/></svg></div><div class="fl f2"><svg viewBox="0 0 60 24"><path d="M2 14 Q15 2 30 14 Q45 2 58 14 Q45 8 30 18 Q15 8 2 14Z"/></svg></div><div class="fl f3"><svg viewBox="0 0 60 24"><path d="M2 14 Q15 2 30 14 Q45 2 58 14 Q45 8 30 18 Q15 8 2 14Z"/></svg></div><div class="fl f4"><svg viewBox="0 0 60 24"><path d="M2 14 Q15 2 30 14 Q45 2 58 14 Q45 8 30 18 Q15 8 2 14Z"/></svg></div><div class="fl f5"><svg viewBox="0 0 60 24"><path d="M2 14 Q15 2 30 14 Q45 2 58 14 Q45 8 30 18 Q15 8 2 14Z"/></svg></div></div>
   <div class="layer" id="main">
    <div id="top">
    <div id="name"><div id="nameImg"></div><div id="nameTxt"></div></div>
@@ -1089,7 +1116,7 @@ const THEMES = {
  anlg:{n:'الساعة الكبرى',c:'',v:{bg:'#0a1428',bg2:'#050a16',pattern:'rgba(212,175,106,.05)',ink:'#f6efdc',muted:'#9aa6c0',line:'#d4af6a',bar:'transparent',barInk:'#e6c77c',azan:'#f6efdc',iqama:'#e6c77c',sec:'#e6c77c',hl:'transparent',hlInk:'#0a1428',hlAzan:'#0a1428',hlIqama:'#3a2a08',panel:'rgba(255,255,255,.05)',tick:'#050a16',tickInk:'#e6c77c'}},
  gold:{n:'الفضي والذهبي',c:'',v:{bg:'#e6e8ec',bg2:'#c3c7ce',pattern:'rgba(150,110,30,.10)',ink:'#24272d',muted:'#5d636d',line:'#d9b45a',bar:'#2b2f36',barInk:'#f1d27c',azan:'#24272d',iqama:'#9a6b16',sec:'#2b2f36',hl:'#d9a93c',hlInk:'#2b1a02',hlAzan:'#2b1a02',hlIqama:'#2b1a02',panel:'#ffffff',tick:'#2b2f36',tickInk:'#f1d27c'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}},
- yemen:{n:'المسجد اليمني',c:'pro th-yemen bgi',bgImg:'yemen',v:{bg:'#f8f1e4',bg2:'#ead9bd',pattern:'rgba(140,69,39,.08)',ink:'#3a1c0c',muted:'#86654a',line:'#a8683c',bar:'linear-gradient(180deg,#94502c,#5e2a14)',barInk:'#fbe7c4',azan:'#a3361a',iqama:'#1b5e66',sec:'#a3361a',hl:'linear-gradient(180deg,#8e4726,#55250f)',hlInk:'#ffffff',hlAzan:'#ffd29a',hlIqama:'#bfeae4',panel:'rgba(255,251,243,.74)',tick:'#4a210e',tickInk:'#fbe2b4',hdr:'linear-gradient(180deg,rgba(255,252,245,.82) 0%,rgba(250,240,222,.66) 100%)',hdrInk:'#4a210e',hdrAcc:'#a3361a',btm:'#4c210f',btmInk:'#ffffff'}},
+ yemen:{n:'المسجد اليمني',c:'pro th-yemen bgi',bgImg:'yemen',v:{bg:'#f8f1e4',bg2:'#ead9bd',pattern:'rgba(140,69,39,.08)',ink:'#3a1c0c',muted:'#86654a',line:'#a8683c',bar:'linear-gradient(180deg,#94502c,#5e2a14)',barInk:'#fbe7c4',azan:'#a3361a',iqama:'#1b5e66',sec:'#a3361a',hl:'linear-gradient(180deg,#8e4726,#55250f)',hlInk:'#ffffff',hlAzan:'#ffd29a',hlIqama:'#bfeae4',panel:'rgba(255,251,243,.74)',tick:'#4a210e',tickInk:'#fbe2b4',hdr:'linear-gradient(180deg,rgba(255,252,245,.66) 0%,rgba(250,240,222,.5) 100%)',hdrInk:'#4a210e',hdrAcc:'#a3361a',btm:'#4c210f',btmInk:'#ffffff'}},
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
   'Jawad':'جواد','SF Mada':'مدى','Forma DJR Arabic':'فورما','Lalezar':'لاله‌زار (إعلاني)','Rakkas':'ركّاس (إعلاني)','El Messiri':'المسيري','Cairo':'القاهرة','Changa':'تشانغا','Lemonada':'ليمونادة','Marhey':'مرحي'};
@@ -1362,6 +1389,16 @@ let sim=null; // preview simulation {mode, until}
 function kNow(){const m0=CLK.now(),d=new Date(m0),ms=m0+(simOffset||0);return new Date(ms+(tzOffH(ms)*60+d.getTimezoneOffset())*60000)}
 /* every digit sits in a fixed-width box, so a changing second never shifts the hours and minutes */
 function digits(x){ return String(x).replace(/\d/g,'<i class="d">$&</i>'); }
+
+/* Yemeni theme clock: each digit keeps its own slot, so a changed digit can leave and the new one arrive */
+function yemClock(id,str){ const el=$(id); if(!el) return;
+  if(el._yk!==str.length || !el.querySelector('.yd')){ el._yk=str.length; el._ys=str; for(const k in _w) if(k.indexOf(id)===0) delete _w[k];
+    el.innerHTML=[...str].map(c=>/\d/.test(c)?`<i class="d yd"><b>${c}</b></i>`:c).join(''); return; }
+  if(el._ys===str) return; const old=el._ys; el._ys=str; const slots=el.querySelectorAll('.yd'); let n=0, minute=false;
+  [...str].forEach((c,i)=>{ if(!/\d/.test(c)) return; const sl=slots[n++]; if(!sl||old[i]===c) return; if(id==='hm') minute=true;
+    sl.querySelectorAll('b.out').forEach(b=>b.remove()); const ob=sl.querySelector('b'); if(ob){ ob.className='out'; setTimeout(()=>ob.remove(),560); }
+    const nb=document.createElement('b'); nb.className='in'; nb.textContent=c; sl.appendChild(nb); });
+}
 const _dw={};
 function fixDigitWidth(){ for(const id of ['hm','ss','cd','oiC']){ const el=$(id); if(!el) continue;
   const cs=getComputedStyle(el), key=cs.fontFamily+cs.fontWeight; let w=_dw[key];
@@ -1597,7 +1634,7 @@ function tick(){
   if(S.theme==='wood'||S.theme==='marble'){ try{rollTick(now)}catch(e){} }
   if(S.theme==='anlg'){ try{anTick(now)}catch(e){} }
   if(S.theme==='flipcal'||S.theme==='flipcal2'){ try{calTick(now)}catch(e){} }
-  H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); D('ss',S.showSec?'':'none');
+  if(S.theme==='yemen'){ yemClock('hm',String(fmtT(now))); yemClock('ss',':'+p2(now.getSeconds())); } else { H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); } D('ss',S.showSec?'':'none');
   if(lastMin){ CD((state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
   cardTick(state,next,t,today,inSun);
   // overlays
@@ -2397,7 +2434,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796566276';
+(function(){ if(window.ANDROID_TV) return; var V='1796566792';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
