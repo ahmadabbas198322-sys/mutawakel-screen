@@ -341,6 +341,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.pro #clock{color:var(--hdrInk)}#stage.pro #clock .hm{color:var(--hdrInk)}#stage.pro #clock .s{color:var(--hdrAcc)}
 #stage.pro #dates{color:var(--hdrInk);height:122px;margin:12px 26px 22px;border-radius:28px;background:rgba(127,127,127,.10);border:2px solid rgba(127,127,127,.12)}
 #stage.pro #dates .day{font-size:70px}#stage.pro #dates .dl{font-size:46px}
+/* landscape: «الأربعاء» was spilling out of the date box */
+#stage.pro.land #dates{padding:0 24px}#stage.pro.land #dates .day{font-size:58px}#stage.pro.land #dates .dl{font-size:38px}#stage.pro.land #dates .dl>div{grid-template-columns:52px 250px 100px}
 #stage.pro #thead{background:var(--bar);margin:18px 30px 0;height:74px;border-radius:24px;box-shadow:0 10px 22px rgba(10,30,70,.22)}
 #stage.pro #rows{margin:12px 30px 0}
 #stage.pro #rows .row{height:134px;margin-bottom:10px;background:var(--panel);border:0;border-radius:26px;box-shadow:0 6px 18px rgba(10,30,70,.08)}
@@ -388,6 +390,20 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-yemen.card #card{background:rgba(255,251,243,.7);border:2px solid rgba(138,68,37,.5);box-shadow:inset 0 0 0 9px rgba(255,250,240,.6),inset 0 0 0 10.5px rgba(138,68,37,.28),0 14px 34px rgba(90,45,20,.12)}
 #stage.th-yemen #card .cs{color:#8a4425}
 #stage.land.th-yemen{background-image:url("bg/yemenL.jpg")}
+/* ===== السجادة السماوية: لون سجادة الصلاة، إطارات زجاجية، حواف بيضاء لامعة ولمسات عصرية ===== */
+#stage.th-rug #top,#stage.th-rug #rows .row,#stage.th-rug #bottom,#stage.th-rug.card #card{border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(36,54,106,.12),0 14px 34px rgba(26,42,86,.18)}
+#stage.th-rug #top::before{opacity:0}
+#stage.th-rug #top::after{content:"";position:absolute;left:6%;right:6%;top:0;height:46%;border-radius:0 0 50% 50%/0 0 22% 22%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+#stage.th-rug #dates{background:rgba(255,255,255,.35);border:1.5px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff}
+#stage.th-rug #thead{border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(20,32,70,.28);letter-spacing:.3px}
+#stage.th-rug #rows .row.next{border-color:rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 0 0 4px rgba(255,255,255,.28),0 18px 36px rgba(18,30,66,.38)}
+#stage.th-rug #bottom{background:linear-gradient(135deg,rgba(32,50,104,.9),rgba(18,30,66,.94));overflow:hidden}
+#stage.th-rug #bottom::before{opacity:0}
+#stage.th-rug #bottom::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.16) 0 3.2px,transparent 4px) 0 0/26px 26px;-webkit-mask:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000);mask:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000);pointer-events:none}
+#stage.th-rug #bottom .lbl{color:#cfe2ff}
+#stage.th-rug #card .cs{color:#2c4fa8}
+#stage.land.th-rug{background-image:url("bg/rugL.jpg")}
+
 /* حركة الثيم اليمني: الباقيات الصالحات والحوقلة والشهادتان بخط كوفام الذهبي تمشي بهدوء داخل لوحة العداد البنية، مثل لوحة الخط في صورة الجامع */
 #yemW{display:none}
 #stage.th-yemen #bottom{overflow:hidden}
@@ -1040,7 +1056,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 <script>
 /* ---------- patterns & themes ---------- */
 const PAT = 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><g fill="none" stroke="#000" stroke-width="2.2"><path d="M90 20l20 50 50 20-50 20-20 50-20-50-50-20 50-20z"/><path d="M40.5 40.5h99v99h-99z"/><path d="M90 0v20M90 160v20M0 90h20M160 90h20"/><circle cx="90" cy="90" r="22"/><path d="M0 0l40.5 40.5M180 0l-40.5 40.5M0 180l40.5-40.5M180 180l-40.5-40.5"/></g></svg>')+'")';
-const THEME_BG={"yemen": "url(\"bg/yemen.jpg\")", "night": "url(\"bg/night.jpg\")", "glass": "url(\"bg/glass.jpg\")", "arch": "url(\"bg/arch.jpg\")", "mihrab": "url(\"bg/mihrab.jpg\")", "white": "url(\"bg/white.jpg\")", "green": "url(\"bg/green.jpg\")", "dcyan": "url(\"bg/dcyan.jpg\")", "dgold": "url(\"bg/dgold.jpg\")", "wood": "url(\"bg/wood.jpg\")", "marble": "url(\"bg/marble.jpg\")", "paper": "url(\"bg/paper.jpg\")", "paperL": "url(\"bg/paperL.jpg\")"};
+const THEME_BG={"rug": "url(\"bg/rug.jpg\")", "yemen": "url(\"bg/yemen.jpg\")", "night": "url(\"bg/night.jpg\")", "glass": "url(\"bg/glass.jpg\")", "arch": "url(\"bg/arch.jpg\")", "mihrab": "url(\"bg/mihrab.jpg\")", "white": "url(\"bg/white.jpg\")", "green": "url(\"bg/green.jpg\")", "dcyan": "url(\"bg/dcyan.jpg\")", "dgold": "url(\"bg/dgold.jpg\")", "wood": "url(\"bg/wood.jpg\")", "marble": "url(\"bg/marble.jpg\")", "paper": "url(\"bg/paper.jpg\")", "paperL": "url(\"bg/paperL.jpg\")"};
 const THEMES = {
  classic:{n:'كلاسيكي',v:{bg:'#f6f8fc',bg2:'#e6ebf4',pattern:'rgba(27,42,92,.09)',ink:'#1b2a5c',muted:'#5b6687',line:'#1b2a5c',bar:'#1b3a8a',barInk:'#fff',azan:'#d1342f',iqama:'#2b9a3a',sec:'#d1342f',hl:'#1b3a8a',hlInk:'#fff',hlAzan:'#ffc9c5',hlIqama:'#b8f2c0',panel:'rgba(255,255,255,.6)',tick:'#1b2a5c',tickInk:'#fff'}},
  night:{n:'ليلي ذهبي',v:{bg:'#0d1630',bg2:'#070c1c',pattern:'rgba(212,175,95,.10)',ink:'#f3e7c8',muted:'#a9a184',line:'#d4af5f',bar:'#d4af5f',barInk:'#0d1630',azan:'#f0c66b',iqama:'#8fd6b0',sec:'#f0c66b',hl:'#d4af5f',hlInk:'#0d1630',hlAzan:'#5a1d0b',hlIqama:'#0f4a33',panel:'rgba(255,255,255,.04)',tick:'#d4af5f',tickInk:'#0d1630'}},
@@ -1065,6 +1081,7 @@ const THEMES = {
  gold:{n:'الفضي والذهبي',c:'',v:{bg:'#e6e8ec',bg2:'#c3c7ce',pattern:'rgba(150,110,30,.10)',ink:'#24272d',muted:'#5d636d',line:'#d9b45a',bar:'#2b2f36',barInk:'#f1d27c',azan:'#24272d',iqama:'#9a6b16',sec:'#2b2f36',hl:'#d9a93c',hlInk:'#2b1a02',hlAzan:'#2b1a02',hlIqama:'#2b1a02',panel:'#ffffff',tick:'#2b2f36',tickInk:'#f1d27c'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}},
  yemen:{n:'المسجد اليمني',c:'pro th-yemen bgi',bgImg:'yemen',v:{bg:'#f8f1e4',bg2:'#ead9bd',pattern:'rgba(140,69,39,.08)',ink:'#3a1c0c',muted:'#86654a',line:'#a8683c',bar:'linear-gradient(180deg,#94502c,#5e2a14)',barInk:'#fbe7c4',azan:'#a3361a',iqama:'#1b5e66',sec:'#a3361a',hl:'linear-gradient(180deg,#8e4726,#55250f)',hlInk:'#ffffff',hlAzan:'#ffd29a',hlIqama:'#bfeae4',panel:'rgba(255,251,243,.74)',tick:'#4a210e',tickInk:'#fbe2b4',hdr:'linear-gradient(180deg,rgba(255,252,245,.66) 0%,rgba(250,240,222,.5) 100%)',hdrInk:'#4a210e',hdrAcc:'#a3361a',btm:'#4c210f',btmInk:'#ffffff'}},
+ rug:{n:'السجادة السماوية',c:'pro th-rug bgi',bgImg:'rug',v:{bg:'#a9c8ea',bg2:'#86a9d8',pattern:'rgba(255,255,255,.08)',ink:'#1a2a56',muted:'#4f6492',line:'#ffffff',bar:'linear-gradient(180deg,rgba(36,54,106,.92),rgba(22,34,72,.95))',barInk:'#e8f0ff',azan:'#1f3f8f',iqama:'#0b6476',sec:'#2c4fa8',hl:'linear-gradient(135deg,rgba(32,50,104,.9),rgba(18,30,66,.94))',hlInk:'#ffffff',hlAzan:'#cfe2ff',hlIqama:'#ffe3a1',panel:'linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.34))',tick:'#1b2a5a',tickInk:'#eaf2ff',hdr:'linear-gradient(160deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.3) 100%)',hdrInk:'#1a2a56',hdrAcc:'#2c4fa8',btm:'#1b2a5a',btmInk:'#ffffff'}},
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
   'Jawad':'جواد','SF Mada':'مدى','Forma DJR Arabic':'فورما','Lalezar':'لاله‌زار (إعلاني)','Rakkas':'ركّاس (إعلاني)','El Messiri':'المسيري','Cairo':'القاهرة','Changa':'تشانغا','Lemonada':'ليمونادة','Marhey':'مرحي'};
