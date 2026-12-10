@@ -413,7 +413,13 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #rnClk{display:none}
 #stage.th-rain #clock .hm,#stage.th-rain #clock .s{display:none}
 #stage.th-rain #clock{height:344px;align-items:center;margin:-10px 0 12px}#stage.th-rain #dates{display:none!important}
-#stage.th-rain #rnClk{display:block;height:100%;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+#rnDial{display:none}
+#stage.th-rain #rnDial{display:block;position:relative;height:100%;width:344px;flex:none;border-radius:50%;box-shadow:0 14px 26px rgba(0,0,0,.5)}
+#stage.land.th-rain #rnDial{width:330px}
+#stage.th-rain #rnClk{display:block;width:100%;height:100%}
+#stage.th-rain .rnHand{position:absolute;inset:0;will-change:transform;transform:rotate(0deg)}
+#stage.th-rain .rnHand svg{display:block;width:100%;height:100%}#stage.th-rain .rnCap{will-change:auto}
+#stage.th-rain #clock{contain:layout paint}
 #stage.land.th-rain #clock{height:330px;margin:0 0 10px}
 #stage.th-rain #top,#stage.th-rain #rows .row,#stage.th-rain #bottom,#stage.th-rain.card #card{border:1px solid rgba(170,225,235,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 34px rgba(0,0,0,.4)}
 #stage.th-rain #top::before,#stage.th-rain #bottom::before{opacity:0}
@@ -1031,7 +1037,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
   <div class="layer" id="main">
    <div id="top">
    <div id="name"><div id="nameImg"></div><div id="nameTxt"></div></div>
-   <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span><svg id="rnClk" viewBox="0 0 400 400" aria-hidden="true"><defs>
+   <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span><div id="rnDial"><svg id="rnClk" viewBox="0 0 400 400" aria-hidden="true"><defs>
 <linearGradient id="rnRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5e7"/><stop offset=".45" stop-color="#5d686c"/><stop offset=".7" stop-color="#2a3134"/><stop offset="1" stop-color="#aab3b6"/></linearGradient>
 <radialGradient id="rnFace" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#3e484c"/><stop offset=".7" stop-color="#1b2124"/><stop offset="1" stop-color="#0f1315"/></radialGradient>
 <radialGradient id="rnIn" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#2b3337"/><stop offset="1" stop-color="#121618"/></radialGradient>
@@ -1045,9 +1051,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 
 
 
-<g opacity=".45" transform="translate(5 7)"><g id="rnxH"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#000" stroke="#000" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="none" stroke-width="3"/></g><g id="rnxM"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#000" stroke="#000" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="none" stroke-width="2.4"/></g><g id="rnxS"><path d="M200 236 L200 34" stroke="#000" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#000" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#000"/></g></g>
-<g id="rnH"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="#2fd6e8" stroke-width="3"/></g><g id="rnM"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="#2fd6e8" stroke-width="2.4"/></g><g id="rnS"><path d="M200 236 L200 34" stroke="#e9f1f3" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#2fd6e8" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#e9f1f3"/></g>
-<circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg><div id="rnSide"><div class="rnb rnbT"><div class="rnbD" id="rnSd"></div><div class="rnbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rnb" id="rnH2"></div><div class="rnb rnbG" id="rnG2"></div></div></div>
+</svg><div class="rnHand" id="rnHh"><svg viewBox="0 0 400 400"><g opacity=".45" transform="translate(4 6)" data-x="H"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#000" stroke="#000" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="none" stroke-width="3"/></g><g><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="#2fd6e8" stroke-width="3"/></g></svg></div><div class="rnHand" id="rnHm"><svg viewBox="0 0 400 400"><g opacity=".45" transform="translate(4 6)" data-x="M"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#000" stroke="#000" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="none" stroke-width="2.4"/></g><g><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="#2fd6e8" stroke-width="2.4"/></g></svg></div><div class="rnHand" id="rnHs"><svg viewBox="0 0 400 400"><g><path d="M200 236 L200 34" stroke="#e9f1f3" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#2fd6e8" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#e9f1f3"/></g></svg></div><div class="rnHand rnCap"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg></div></div><div id="rnSide"><div class="rnb rnbT"><div class="rnbD" id="rnSd"></div><div class="rnbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rnb" id="rnH2"></div><div class="rnb rnbG" id="rnG2"></div></div></div>
    <div id="anlg"></div><div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
@@ -1441,8 +1445,8 @@ function yemWords(on){ const box=$('yemW'); if(!box) return; const el=box.queryS
 /* analog dial (theme «قطرات المطر») */
 let _rnK='';
 function rainTick(now,today,next){ const h=now.getHours()%12, m=now.getMinutes(), sec=now.getSeconds();
-  const rot=(id,a)=>{ const e=document.getElementById(id); if(e) e.setAttribute('transform',`rotate(${a} 200 200)`); };
-  rot('rnH',h*30+m*.5); rot('rnM',m*6+sec*.1); rot('rnS',sec*6); rot('rnxH',h*30+m*.5); rot('rnxM',m*6+sec*.1); rot('rnxS',sec*6);
+  const rot=(id,a)=>{ const e=document.getElementById(id); if(!e) return; a=Math.round(a*10)/10; if(e._a!==a){ e._a=a; e.style.transform='rotate('+a+'deg)'; } };
+  rot('rnHh',h*30+m*.5); rot('rnHm',m*6+sec*.1); rot('rnHs',sec*6);
   const t1=fmtT(now), t2=':'+p2(sec); if($('rnT').textContent!==t1) $('rnT').textContent=t1; if($('rnTs').textContent!==t2) $('rnTs').textContent=t2;
   const k=now.getDate()+'|'+($('hij')||{}).textContent; if(k!==_rnK){ _rnK=k; const tx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.textContent.trim()).join(' ')||e.textContent:''; };
     $('rnDay').textContent=''; $('rnSd').textContent=tx('dayName'); $('rnH2').textContent=tx('hij')+' هـ'; $('rnG2').textContent=tx('greg')+' م'; } }
