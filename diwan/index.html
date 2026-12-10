@@ -409,6 +409,39 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rug #bottom .lbl{color:#cfe2ff}
 #stage.th-rug #card .cs{color:#2c4fa8}
 #stage.land.th-rug{background-image:url("bg/rugL.jpg")}
+/* ===== قطرات المطر: زجاج عليه مطر، ورقة مبللة، وساعة عقارب معدنية بلمسات تركوازية ===== */
+#rnClk{display:none}
+#stage.th-rain #clock .hm,#stage.th-rain #clock .s{display:none}
+#stage.th-rain #clock{height:344px;align-items:center;margin:-10px 0 12px}#stage.th-rain #dates{display:none!important}
+#stage.th-rain #rnClk{display:block;height:100%;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+#stage.land.th-rain #clock{height:330px;margin:0 0 10px}
+#stage.th-rain #top,#stage.th-rain #rows .row,#stage.th-rain #bottom,#stage.th-rain.card #card{border:1px solid rgba(170,225,235,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 34px rgba(0,0,0,.4)}
+#stage.th-rain #top::before,#stage.th-rain #bottom::before{opacity:0}
+#stage.th-rain #dates{background:rgba(255,255,255,.05);border-color:rgba(170,225,235,.18)}
+#stage.th-rain #rows .row.next{border:1.5px solid rgba(47,214,232,.75);box-shadow:0 0 0 1px rgba(47,214,232,.25),0 0 26px rgba(47,214,232,.28),0 16px 34px rgba(0,0,0,.45)}
+#stage.th-rain #thead{border:1px solid rgba(170,225,235,.18)}
+#stage.th-rain #bottom{border:1.5px solid rgba(47,214,232,.45);box-shadow:inset 0 0 0 6px rgba(47,214,232,.06),inset 0 1px 0 rgba(255,255,255,.12),0 16px 34px rgba(0,0,0,.45)}
+#stage.th-rain #bottom .lbl{color:#5beaf7}#stage.th-rain:not(.land) #bottom:not(.wide) #cd{font-size:138px!important;line-height:1.02}#stage.th-rain:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
+#stage.land.th-rain{background-image:url("bg/rainL.jpg")}
+#rnSide{display:none}
+#stage.th-rain #clock{flex-direction:row;justify-content:center;gap:34px;padding:0 40px}
+#stage.th-rain #rnSide{display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;max-width:540px;height:100%;direction:rtl}
+#stage.th-rain .rb{border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(8,14,16,.55);border:1px solid rgba(170,225,235,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px rgba(0,0,0,.35);text-align:center;color:#e8eef0;font-weight:700;font-size:40px;line-height:1.1;padding:12px 10px;white-space:nowrap}
+#stage.th-rain .rbT{border-color:rgba(47,214,232,.55);padding:8px 10px 6px}
+#stage.th-rain .rbD{font-size:30px;color:#9fd9e1;line-height:1.1}
+#stage.th-rain .rbTm{display:flex;justify-content:center;align-items:flex-end;gap:4px;font-family:inherit;direction:ltr}#stage.th-rain .rbTm b,#stage.th-rain .rbTm i{direction:ltr;unicode-bidi:isolate}
+#stage.th-rain .rbTm b{font-size:104px;line-height:.95;color:#fff;font-weight:800;letter-spacing:1px}
+#stage.th-rain .rbTm i{font-style:normal;font-size:46px;color:#2fd6e8;margin-bottom:10px}
+#stage.th-rain #rnH2{color:#5beaf7}
+#stage.th-rain .rbG{color:#c9d4d7;font-size:36px}
+#stage.land.th-rain #clock{gap:18px;padding:0 22px}
+#stage.land.th-rain .rbTm b{font-size:76px}#stage.land.th-rain .rbTm i{font-size:34px;margin-bottom:6px}
+#stage.land.th-rain .rb{font-size:30px;padding:8px 8px;border-radius:16px}#stage.land.th-rain .rbD{font-size:24px}#stage.land.th-rain .rbG{font-size:27px}
+
+
+
+
+
 
 /* حركة الثيم اليمني: الباقيات الصالحات والحوقلة والشهادتان بخط كوفام الذهبي تمشي بهدوء داخل لوحة العداد البنية، مثل لوحة الخط في صورة الجامع */
 #yemW{display:none}
@@ -998,7 +1031,23 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
   <div class="layer" id="main">
    <div id="top">
    <div id="name"><div id="nameImg"></div><div id="nameTxt"></div></div>
-   <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span></div>
+   <div id="clock"><span class="hm num" id="hm">--:--</span><span class="s num" id="ss">:--</span><svg id="rnClk" viewBox="0 0 400 400" aria-hidden="true"><defs>
+<linearGradient id="rnRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5e7"/><stop offset=".45" stop-color="#5d686c"/><stop offset=".7" stop-color="#2a3134"/><stop offset="1" stop-color="#aab3b6"/></linearGradient>
+<radialGradient id="rnFace" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#3e484c"/><stop offset=".7" stop-color="#1b2124"/><stop offset="1" stop-color="#0f1315"/></radialGradient>
+<radialGradient id="rnIn" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#2b3337"/><stop offset="1" stop-color="#121618"/></radialGradient>
+<linearGradient id="rnNum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6569"/><stop offset="1" stop-color="#262c2f"/></linearGradient></defs>
+<circle cx="200" cy="200" r="198" fill="url(#rnRing)"/><circle cx="200" cy="200" r="191" fill="url(#rnFace)"/>
+<g stroke="#8b979b" stroke-width="1.6"><line x1="218.2" y1="27.0" x2="219.2" y2="17.0"/><line x1="236.2" y1="29.8" x2="238.3" y2="20.0"/><line x1="253.8" y1="34.5" x2="256.9" y2="25.0"/><line x1="270.8" y1="41.0" x2="274.8" y2="31.9"/><line x1="302.3" y1="59.2" x2="308.2" y2="51.1"/><line x1="316.4" y1="70.7" x2="323.1" y2="63.3"/><line x1="329.3" y1="83.6" x2="336.7" y2="76.9"/><line x1="340.8" y1="97.7" x2="348.9" y2="91.8"/><line x1="359.0" y1="129.2" x2="368.1" y2="125.2"/><line x1="365.5" y1="146.2" x2="375.0" y2="143.1"/><line x1="370.2" y1="163.8" x2="380.0" y2="161.7"/><line x1="373.0" y1="181.8" x2="383.0" y2="180.8"/><line x1="373.0" y1="218.2" x2="383.0" y2="219.2"/><line x1="370.2" y1="236.2" x2="380.0" y2="238.3"/><line x1="365.5" y1="253.8" x2="375.0" y2="256.9"/><line x1="359.0" y1="270.8" x2="368.1" y2="274.8"/><line x1="340.8" y1="302.3" x2="348.9" y2="308.2"/><line x1="329.3" y1="316.4" x2="336.7" y2="323.1"/><line x1="316.4" y1="329.3" x2="323.1" y2="336.7"/><line x1="302.3" y1="340.8" x2="308.2" y2="348.9"/><line x1="270.8" y1="359.0" x2="274.8" y2="368.1"/><line x1="253.8" y1="365.5" x2="256.9" y2="375.0"/><line x1="236.2" y1="370.2" x2="238.3" y2="380.0"/><line x1="218.2" y1="373.0" x2="219.2" y2="383.0"/><line x1="181.8" y1="373.0" x2="180.8" y2="383.0"/><line x1="163.8" y1="370.2" x2="161.7" y2="380.0"/><line x1="146.2" y1="365.5" x2="143.1" y2="375.0"/><line x1="129.2" y1="359.0" x2="125.2" y2="368.1"/><line x1="97.7" y1="340.8" x2="91.8" y2="348.9"/><line x1="83.6" y1="329.3" x2="76.9" y2="336.7"/><line x1="70.7" y1="316.4" x2="63.3" y2="323.1"/><line x1="59.2" y1="302.3" x2="51.1" y2="308.2"/><line x1="41.0" y1="270.8" x2="31.9" y2="274.8"/><line x1="34.5" y1="253.8" x2="25.0" y2="256.9"/><line x1="29.8" y1="236.2" x2="20.0" y2="238.3"/><line x1="27.0" y1="218.2" x2="17.0" y2="219.2"/><line x1="27.0" y1="181.8" x2="17.0" y2="180.8"/><line x1="29.8" y1="163.8" x2="20.0" y2="161.7"/><line x1="34.5" y1="146.2" x2="25.0" y2="143.1"/><line x1="41.0" y1="129.2" x2="31.9" y2="125.2"/><line x1="59.2" y1="97.7" x2="51.1" y2="91.8"/><line x1="70.7" y1="83.6" x2="63.3" y2="76.9"/><line x1="83.6" y1="70.7" x2="76.9" y2="63.3"/><line x1="97.7" y1="59.2" x2="91.8" y2="51.1"/><line x1="129.2" y1="41.0" x2="125.2" y2="31.9"/><line x1="146.2" y1="34.5" x2="143.1" y2="25.0"/><line x1="163.8" y1="29.8" x2="161.7" y2="20.0"/><line x1="181.8" y1="27.0" x2="180.8" y2="17.0"/></g><g stroke="#2fd6e8" stroke-width="5" stroke-linecap="round"><line x1="275.0" y1="70.1" x2="291.0" y2="42.4"/><line x1="329.9" y1="125.0" x2="357.6" y2="109.0"/><line x1="329.9" y1="275.0" x2="357.6" y2="291.0"/><line x1="275.0" y1="329.9" x2="291.0" y2="357.6"/><line x1="125.0" y1="329.9" x2="109.0" y2="357.6"/><line x1="70.1" y1="275.0" x2="42.4" y2="291.0"/><line x1="70.1" y1="125.0" x2="42.4" y2="109.0"/><line x1="125.0" y1="70.1" x2="109.0" y2="42.4"/></g>
+<circle cx="200" cy="200" r="104" fill="url(#rnIn)" stroke="#0b0e10" stroke-width="5"/><circle cx="200" cy="200" r="100" fill="none" stroke="#4b555a" stroke-width="1" opacity=".7"/>
+<g font-family="Tajawal,sans-serif" font-weight="800" font-size="116" text-anchor="middle" dominant-baseline="central" letter-spacing="-4"><text x="203" y="84" fill="#07090a" opacity=".85">12</text><text x="198.5" y="78.5" fill="#b7c2c6">12</text><text x="200" y="80" fill="url(#rnNum)">12</text><text x="325" y="208" fill="#07090a" opacity=".85">3</text><text x="320.5" y="202.5" fill="#b7c2c6">3</text><text x="322" y="204" fill="url(#rnNum)">3</text><text x="203" y="328" fill="#07090a" opacity=".85">6</text><text x="198.5" y="322.5" fill="#b7c2c6">6</text><text x="200" y="324" fill="url(#rnNum)">6</text><text x="81" y="208" fill="#07090a" opacity=".85">9</text><text x="76.5" y="202.5" fill="#b7c2c6">9</text><text x="78" y="204" fill="url(#rnNum)">9</text></g>
+<g stroke="#2fd6e8" stroke-width="6" fill="none" stroke-linecap="round"><path d="M222.3 41.6 A160 160 0 0 1 270.1 56.2"/><path d="M356.5 166.7 A160 160 0 0 1 356.5 233.3"/><path d="M233.3 356.5 A160 160 0 0 1 166.7 356.5"/></g>
+<text id="rnDay" direction="rtl" x="200" y="262" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="700" font-size="22" fill="#a9b7bb"></text>
+
+
+
+<g opacity=".45" transform="translate(5 7)"><g id="rnxH"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#000" stroke="#000" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="none" stroke-width="3"/></g><g id="rnxM"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#000" stroke="#000" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="none" stroke-width="2.4"/></g><g id="rnxS"><path d="M200 236 L200 34" stroke="#000" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#000" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#000"/></g></g>
+<g id="rnH"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="#2fd6e8" stroke-width="3"/></g><g id="rnM"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="#2fd6e8" stroke-width="2.4"/></g><g id="rnS"><path d="M200 236 L200 34" stroke="#e9f1f3" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#2fd6e8" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#e9f1f3"/></g>
+<circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg><div id="rnSide"><div class="rb rbT"><div class="rbD" id="rnSd"></div><div class="rbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rb" id="rnH2"></div><div class="rb rbG" id="rnG2"></div></div></div>
    <div id="anlg"></div><div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
@@ -1062,7 +1111,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 <script>
 /* ---------- patterns & themes ---------- */
 const PAT = 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><g fill="none" stroke="#000" stroke-width="2.2"><path d="M90 20l20 50 50 20-50 20-20 50-20-50-50-20 50-20z"/><path d="M40.5 40.5h99v99h-99z"/><path d="M90 0v20M90 160v20M0 90h20M160 90h20"/><circle cx="90" cy="90" r="22"/><path d="M0 0l40.5 40.5M180 0l-40.5 40.5M0 180l40.5-40.5M180 180l-40.5-40.5"/></g></svg>')+'")';
-const THEME_BG={"rug": "url(\"bg/rug.jpg\")", "yemen": "url(\"bg/yemen.jpg\")", "night": "url(\"bg/night.jpg\")", "glass": "url(\"bg/glass.jpg\")", "arch": "url(\"bg/arch.jpg\")", "mihrab": "url(\"bg/mihrab.jpg\")", "white": "url(\"bg/white.jpg\")", "green": "url(\"bg/green.jpg\")", "dcyan": "url(\"bg/dcyan.jpg\")", "dgold": "url(\"bg/dgold.jpg\")", "wood": "url(\"bg/wood.jpg\")", "marble": "url(\"bg/marble.jpg\")", "paper": "url(\"bg/paper.jpg\")", "paperL": "url(\"bg/paperL.jpg\")"};
+const THEME_BG={"rain": "url(\"bg/rain.jpg\")", "rug": "url(\"bg/rug.jpg\")", "yemen": "url(\"bg/yemen.jpg\")", "night": "url(\"bg/night.jpg\")", "glass": "url(\"bg/glass.jpg\")", "arch": "url(\"bg/arch.jpg\")", "mihrab": "url(\"bg/mihrab.jpg\")", "white": "url(\"bg/white.jpg\")", "green": "url(\"bg/green.jpg\")", "dcyan": "url(\"bg/dcyan.jpg\")", "dgold": "url(\"bg/dgold.jpg\")", "wood": "url(\"bg/wood.jpg\")", "marble": "url(\"bg/marble.jpg\")", "paper": "url(\"bg/paper.jpg\")", "paperL": "url(\"bg/paperL.jpg\")"};
 const THEMES = {
  classic:{n:'كلاسيكي',v:{bg:'#f6f8fc',bg2:'#e6ebf4',pattern:'rgba(27,42,92,.09)',ink:'#1b2a5c',muted:'#5b6687',line:'#1b2a5c',bar:'#1b3a8a',barInk:'#fff',azan:'#d1342f',iqama:'#2b9a3a',sec:'#d1342f',hl:'#1b3a8a',hlInk:'#fff',hlAzan:'#ffc9c5',hlIqama:'#b8f2c0',panel:'rgba(255,255,255,.6)',tick:'#1b2a5c',tickInk:'#fff'}},
  night:{n:'ليلي ذهبي',v:{bg:'#0d1630',bg2:'#070c1c',pattern:'rgba(212,175,95,.10)',ink:'#f3e7c8',muted:'#a9a184',line:'#d4af5f',bar:'#d4af5f',barInk:'#0d1630',azan:'#f0c66b',iqama:'#8fd6b0',sec:'#f0c66b',hl:'#d4af5f',hlInk:'#0d1630',hlAzan:'#5a1d0b',hlIqama:'#0f4a33',panel:'rgba(255,255,255,.04)',tick:'#d4af5f',tickInk:'#0d1630'}},
@@ -1088,6 +1137,7 @@ const THEMES = {
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}},
  yemen:{n:'المسجد اليمني',c:'pro th-yemen bgi',bgImg:'yemen',v:{bg:'#f8f1e4',bg2:'#ead9bd',pattern:'rgba(140,69,39,.08)',ink:'#3a1c0c',muted:'#86654a',line:'#a8683c',bar:'linear-gradient(180deg,#94502c,#5e2a14)',barInk:'#fbe7c4',azan:'#a3361a',iqama:'#1b5e66',sec:'#a3361a',hl:'linear-gradient(180deg,#8e4726,#55250f)',hlInk:'#ffffff',hlAzan:'#ffd29a',hlIqama:'#bfeae4',panel:'rgba(255,251,243,.74)',tick:'#4a210e',tickInk:'#fbe2b4',hdr:'linear-gradient(180deg,rgba(255,252,245,.66) 0%,rgba(250,240,222,.5) 100%)',hdrInk:'#4a210e',hdrAcc:'#a3361a',btm:'#4c210f',btmInk:'#ffffff'}},
  rug:{n:'السجادة السماوية',c:'pro th-rug bgi',bgImg:'rug',v:{bg:'#a9c8ea',bg2:'#86a9d8',pattern:'rgba(255,255,255,.08)',ink:'#1a2a56',muted:'#4f6492',line:'#ffffff',bar:'linear-gradient(180deg,rgba(36,54,106,.92),rgba(22,34,72,.95))',barInk:'#e8f0ff',azan:'#1f3f8f',iqama:'#0b6476',sec:'#2c4fa8',hl:'linear-gradient(135deg,rgba(32,50,104,.9),rgba(18,30,66,.94))',hlInk:'#ffffff',hlAzan:'#cfe2ff',hlIqama:'#ffe3a1',panel:'linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.34))',tick:'#1b2a5a',tickInk:'#eaf2ff',hdr:'linear-gradient(160deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.3) 100%)',hdrInk:'#1a2a56',hdrAcc:'#2c4fa8',btm:'#1b2a5a',btmInk:'#ffffff'}},
+ rain:{n:'قطرات المطر',c:'pro th-rain bgi',bgImg:'rain',v:{bg:'#1f2c31',bg2:'#0e1518',pattern:'rgba(255,255,255,.03)',ink:'#e8eef0',muted:'#9fb0b4',line:'rgba(160,220,230,.3)',bar:'linear-gradient(180deg,rgba(44,56,60,.9),rgba(20,28,31,.94))',barInk:'#bfeef4',azan:'#f2f6f7',iqama:'#2fd6e8',sec:'#2fd6e8',hl:'linear-gradient(180deg,rgba(28,62,70,.94),rgba(12,30,35,.96))',hlInk:'#ffffff',hlAzan:'#ffffff',hlIqama:'#5beaf7',panel:'rgba(16,24,27,.62)',tick:'#0e1518',tickInk:'#d7f6fa',hdr:'linear-gradient(180deg,rgba(24,32,36,.6),rgba(12,18,20,.72))',hdrInk:'#e8eef0',hdrAcc:'#2fd6e8',btm:'rgba(12,20,23,.8)',btmInk:'#ffffff'}},
 };
 const FONTS = {'Aref Ruqaa':'رقعة','Amiri':'نسخ أميري','Reem Kufi':'كوفي','Noto Naskh Arabic':'نسخ حديث','Tajawal':'حديث بسيط',
   'Jawad':'جواد','SF Mada':'مدى','Forma DJR Arabic':'فورما','Lalezar':'لاله‌زار (إعلاني)','Rakkas':'ركّاس (إعلاني)','El Messiri':'المسيري','Cairo':'القاهرة','Changa':'تشانغا','Lemonada':'ليمونادة','Marhey':'مرحي'};
@@ -1387,6 +1437,15 @@ function yemWords(on){ const box=$('yemW'); if(!box) return; const el=box.queryS
     _yw=el.animate([{transform:`translate(${-w-30}px,-50%)`},{transform:`translate(${W+30}px,-50%)`}],{duration:(W+w+60)/75*1000,easing:'linear'});
     _yw.onfinish=()=>setTimeout(next,1500); };
   if(document.fonts&&document.fonts.load) document.fonts.load("900 96px Kufam").then(next,next); else next(); }
+
+/* analog dial (theme «قطرات المطر») */
+let _rnK='';
+function rainTick(now,today,next){ const h=now.getHours()%12, m=now.getMinutes(), sec=now.getSeconds();
+  const rot=(id,a)=>{ const e=document.getElementById(id); if(e) e.setAttribute('transform',`rotate(${a} 200 200)`); };
+  rot('rnH',h*30+m*.5); rot('rnM',m*6+sec*.1); rot('rnS',sec*6); rot('rnxH',h*30+m*.5); rot('rnxM',m*6+sec*.1); rot('rnxS',sec*6);
+  const t1=fmtT(now), t2=':'+p2(sec); if($('rnT').textContent!==t1) $('rnT').textContent=t1; if($('rnTs').textContent!==t2) $('rnTs').textContent=t2;
+  const k=now.getDate()+'|'+($('hij')||{}).textContent; if(k!==_rnK){ _rnK=k; const tx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.textContent.trim()).join(' ')||e.textContent:''; };
+    $('rnDay').textContent=''; $('rnSd').textContent=tx('dayName'); $('rnH2').textContent=tx('hij')+' هـ'; $('rnG2').textContent=tx('greg')+' م'; } }
 const _dw={};
 function fixDigitWidth(){ for(const id of ['hm','ss','cd','oiC']){ const el=$(id); if(!el) continue;
   const cs=getComputedStyle(el), key=cs.fontFamily+cs.fontWeight; let w=_dw[key];
@@ -1625,6 +1684,7 @@ function tick(){
   if(S.theme==='wood'||S.theme==='marble'){ try{rollTick(now)}catch(e){} }
   if(S.theme==='anlg'){ try{anTick(now)}catch(e){} }
   if(S.theme==='flipcal'||S.theme==='flipcal2'){ try{calTick(now)}catch(e){} }
+  if(S.theme==='rain'){ try{ rainTick(now,today,next); }catch(e){} }
   if(S.theme==='yemen'){ yemClock('hm',String(fmtT(now))); yemClock('ss',':'+p2(now.getSeconds())); } else { H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); } D('ss',S.showSec?'':'none');
   if(lastMin){ CD((state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
   nightTick(t,today,now); const qHold=qQuiet(state,t,next,today); qSchedule(t,today,now,qHold);
