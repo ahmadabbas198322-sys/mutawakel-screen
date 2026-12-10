@@ -432,17 +432,17 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #rnSide{display:none}
 #stage.th-rain #clock{flex-direction:row;justify-content:center;gap:34px;padding:0 40px}
 #stage.th-rain #rnSide{display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;max-width:540px;height:100%;direction:rtl}
-#stage.th-rain .rb{border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(8,14,16,.55);border:1px solid rgba(170,225,235,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px rgba(0,0,0,.35);text-align:center;color:#e8eef0;font-weight:700;font-size:40px;line-height:1.1;padding:12px 10px;white-space:nowrap}
-#stage.th-rain .rbT{border-color:rgba(47,214,232,.55);padding:8px 10px 6px}
-#stage.th-rain .rbD{font-size:30px;color:#9fd9e1;line-height:1.1}
-#stage.th-rain .rbTm{display:flex;justify-content:center;align-items:flex-end;gap:4px;font-family:inherit;direction:ltr}#stage.th-rain .rbTm b,#stage.th-rain .rbTm i{direction:ltr;unicode-bidi:isolate}
-#stage.th-rain .rbTm b{font-size:104px;line-height:.95;color:#fff;font-weight:800;letter-spacing:1px}
-#stage.th-rain .rbTm i{font-style:normal;font-size:46px;color:#2fd6e8;margin-bottom:10px}
+#stage.th-rain .rnb{border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(8,14,16,.55);border:1px solid rgba(170,225,235,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px rgba(0,0,0,.35);text-align:center;color:#e8eef0;font-weight:700;font-size:40px;line-height:1.1;padding:12px 10px;white-space:nowrap}
+#stage.th-rain .rnbT{border-color:rgba(47,214,232,.55);padding:8px 10px 6px}
+#stage.th-rain .rnbD{font-size:30px;color:#9fd9e1;line-height:1.1}
+#stage.th-rain .rnbTm{display:flex;justify-content:center;align-items:flex-end;gap:4px;font-family:inherit;direction:ltr}#stage.th-rain .rnbTm b,#stage.th-rain .rnbTm i{direction:ltr;unicode-bidi:isolate}
+#stage.th-rain .rnbTm b{font-size:104px;line-height:.95;color:#fff;font-weight:800;letter-spacing:1px}
+#stage.th-rain .rnbTm i{font-style:normal;font-size:46px;color:#2fd6e8;margin-bottom:10px}
 #stage.th-rain #rnH2{color:#5beaf7}
-#stage.th-rain .rbG{color:#c9d4d7;font-size:36px}
+#stage.th-rain .rnbG{color:#c9d4d7;font-size:36px}
 #stage.land.th-rain #clock{gap:18px;padding:0 22px}
-#stage.land.th-rain .rbTm b{font-size:76px}#stage.land.th-rain .rbTm i{font-size:34px;margin-bottom:6px}
-#stage.land.th-rain .rb{font-size:30px;padding:8px 8px;border-radius:16px}#stage.land.th-rain .rbD{font-size:24px}#stage.land.th-rain .rbG{font-size:27px}
+#stage.land.th-rain .rnbTm b{font-size:76px}#stage.land.th-rain .rnbTm i{font-size:34px;margin-bottom:6px}
+#stage.land.th-rain .rnb{font-size:30px;padding:8px 8px;border-radius:16px}#stage.land.th-rain .rnbD{font-size:24px}#stage.land.th-rain .rnbG{font-size:27px}
 
 
 
@@ -1109,7 +1109,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 
 <g opacity=".45" transform="translate(5 7)"><g id="rnxH"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#000" stroke="#000" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="none" stroke-width="3"/></g><g id="rnxM"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#000" stroke="#000" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="none" stroke-width="2.4"/></g><g id="rnxS"><path d="M200 236 L200 34" stroke="#000" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#000" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#000"/></g></g>
 <g id="rnH"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="#2fd6e8" stroke-width="3"/></g><g id="rnM"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="#2fd6e8" stroke-width="2.4"/></g><g id="rnS"><path d="M200 236 L200 34" stroke="#e9f1f3" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#2fd6e8" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#e9f1f3"/></g>
-<circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg><div id="rnSide"><div class="rb rbT"><div class="rbD" id="rnSd"></div><div class="rbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rb" id="rnH2"></div><div class="rb rbG" id="rnG2"></div></div></div>
+<circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg><div id="rnSide"><div class="rnb rnbT"><div class="rnbD" id="rnSd"></div><div class="rnbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rnb" id="rnH2"></div><div class="rnb rnbG" id="rnG2"></div></div></div>
    <div id="anlg"></div><div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
@@ -2546,7 +2546,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796891423';
+(function(){ if(window.ANDROID_TV) return; var V='1796912523';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
