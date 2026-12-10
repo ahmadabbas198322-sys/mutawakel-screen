@@ -444,6 +444,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rain .rnbTm{display:flex;justify-content:center;align-items:flex-end;gap:4px;font-family:inherit;direction:ltr}#stage.th-rain .rnbTm b,#stage.th-rain .rnbTm i{direction:ltr;unicode-bidi:isolate}
 #stage.th-rain .rnbTm b{font-size:104px;line-height:.95;color:#fff;font-weight:800;letter-spacing:1px}
 #stage.th-rain .rnbTm i{font-style:normal;font-size:46px;color:#2fd6e8;margin-bottom:10px}
+/* fixed slots so the hours/minutes don't slide as the seconds' width changes */
+#stage.th-rain .rnbTm i{display:inline-block;width:1.7em;text-align:left;font-variant-numeric:tabular-nums}#stage.th-rain .rnbTm b{font-variant-numeric:tabular-nums}
 #stage.th-rain #rnH2{color:#5beaf7}
 #stage.th-rain .rnbG{color:#c9d4d7;font-size:36px}
 #stage.land.th-rain #clock{gap:18px;padding:0 22px}
@@ -2550,7 +2552,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796913372';
+(function(){ if(window.ANDROID_TV) return; var V='1796913649';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>

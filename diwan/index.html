@@ -438,6 +438,8 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rain .rnbTm{display:flex;justify-content:center;align-items:flex-end;gap:4px;font-family:inherit;direction:ltr}#stage.th-rain .rnbTm b,#stage.th-rain .rnbTm i{direction:ltr;unicode-bidi:isolate}
 #stage.th-rain .rnbTm b{font-size:104px;line-height:.95;color:#fff;font-weight:800;letter-spacing:1px}
 #stage.th-rain .rnbTm i{font-style:normal;font-size:46px;color:#2fd6e8;margin-bottom:10px}
+/* fixed slots so the hours/minutes don't slide as the seconds' width changes */
+#stage.th-rain .rnbTm i{display:inline-block;width:1.7em;text-align:left;font-variant-numeric:tabular-nums}#stage.th-rain .rnbTm b{font-variant-numeric:tabular-nums}
 #stage.th-rain #rnH2{color:#5beaf7}
 #stage.th-rain .rnbG{color:#c9d4d7;font-size:36px}
 #stage.land.th-rain #clock{gap:18px;padding:0 22px}
