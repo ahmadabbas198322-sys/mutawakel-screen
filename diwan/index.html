@@ -227,6 +227,12 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #card .cs{text-align:center;font-size:38px;opacity:.75;flex:none;font-family:'Amiri',serif}
 #card .tg i{font-style:normal;display:inline-block;unicode-bidi:isolate;line-height:1.6;margin:0 .08em}
 #card .tg b{font-weight:normal;font-family:'Amiri Quran','Amiri',serif}
+/* خط بطاقات الأحاديث والتذكيرات (الآيات تبقى بخط المصحف) */
+#stage.cf-amiriB #card .cb,#stage.cf-amiriB #card .rb{font-weight:700}
+#stage.cf-naskh #card .cb,#stage.cf-naskh #card .rb{font-family:'Noto Naskh Arabic','Amiri',serif;font-weight:700;line-height:1.6}
+#stage.cf-cairo #card .cb,#stage.cf-cairo #card .rb{font-family:'Cairo','Tajawal',sans-serif;font-weight:700;line-height:1.55}
+#stage[class*="cf-"] #card .tg,#stage[class*="cf-"] #card .tg i,#stage[class*="cf-"] #card .tg b{font-weight:normal!important}
+
 @keyframes cardIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 #stage.card #top{animation:cardIn .6s ease both}
 #stage.land.card:not(.iqc) #main{grid-template-columns:760px 1fr;grid-template-rows:auto 1fr 76px;grid-template-areas:"top card" "next card" "brand card"}
@@ -1270,6 +1276,7 @@ function applyLook(){
   for(const t of Object.values(THEMES)) for(const k in t.v) if(!(k in th.v)) st.removeProperty('--'+k);
   sg.classList.add('th-'+(THEMES[S.theme]?S.theme:'classic')); (th.c||'').split(' ').filter(Boolean).forEach(c=>sg.classList.add(c));
   if(th.bgImg&&THEME_BG[th.bgImg]) st.setProperty('--bgImg',THEME_BG[th.bgImg]); else st.removeProperty('--bgImg');
+  [...sg.classList].forEach(c=>{ if(/^cf-/.test(c)) sg.classList.remove(c); }); if(S.cardFont&&S.cardFont!=='amiri') sg.classList.add('cf-'+S.cardFont);
   if(S.theme==='led'&&document.fonts) document.fonts.load("100px DSEG7").then(()=>{try{fixDigitWidth()}catch(e){}});
   $('stage').classList.toggle('land',S.orient==='l');
   { const src=S.orient==='l'?'adhkar-l.jpg':'adhkar.jpg'; document.querySelectorAll('#ovAdhImg img').forEach(im=>{ if(im.getAttribute('src')!==src) im.setAttribute('src',src); }); }
@@ -1377,7 +1384,7 @@ function yemWords(on){ const box=$('yemW'); if(!box) return; const el=box.queryS
   if(!on){ if(_yw){ _yw.onfinish=null; _yw.cancel(); _yw=null; } return; } if(_yw) return;
   const next=()=>{ _yw=null; if(S.theme!=='yemen') return; el.textContent=YW[_ywi++%YW.length];
     const W=box.clientWidth||1000, w=el.offsetWidth||600;
-    _yw=el.animate([{transform:`translate(${W+30}px,-50%)`},{transform:`translate(${-w-30}px,-50%)`}],{duration:(W+w+60)/75*1000,easing:'linear'});
+    _yw=el.animate([{transform:`translate(${-w-30}px,-50%)`},{transform:`translate(${W+30}px,-50%)`}],{duration:(W+w+60)/75*1000,easing:'linear'});
     _yw.onfinish=()=>setTimeout(next,1500); };
   if(document.fonts&&document.fonts.load) document.fonts.load("900 96px Kufam").then(next,next); else next(); }
 const _dw={};
@@ -2354,6 +2361,8 @@ function buildSettings(){
    <div class="f"><label>تظهر كل (دقائق)</label>${stepper('cardEvery',1,30,1)}</div>
    <div class="f"><label>مدة بقائها (ثانية)</label>${stepper('cardDur',15,90,5)}</div>
    <div class="f"><label>لا تظهر قبل الأذان بـ (دقائق)</label>${stepper('cardQuiet',0,15,1)}</div>
+   <div class="f"><label>خط الأحاديث والتذكيرات</label>${cyc("iCardFont",[['amiri','أميري (الحالي)'],['amiriB','أميري عريض'],['naskh','نسخ عريض واضح'],['cairo','حديث عريض (القاهرة)']],S.cardFont||'amiri')}</div>
+   <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">الآيات تبقى بخط المصحف. الخط العريض يصغر تلقائياً إذا النص طويل حتى ما يطلع عن إطار البطاقة.</p>
    <div class="f"><label>تجربة البطاقة الآن</label><button type="button" class="btn" data-act="cardNow">اعرض</button></div>`)+
   sec('إعلانات بالصور والفيديو',adSection())+
   sec('محتوى الشريط',`
@@ -2490,6 +2499,7 @@ $('set').addEventListener('input',e=>{
   setField(t.id,t.value);
 });
 function setField(id,v){
+  if(id==='iCardFont'){ S.cardFont=v; live(); try{ fitCard(); setTimeout(fitCard,400); }catch(e){} return; }
   if(/^iAd(On|Sel|Name|Act|Type|Full|Snd|Days|W_|P_)/.test(id) && adSetField(id,v)) return;
   const t={id:id,value:v};
   if(t.id==='iOrient'){S.orient=t.value;
