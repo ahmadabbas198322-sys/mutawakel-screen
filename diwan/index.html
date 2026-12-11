@@ -1366,7 +1366,7 @@ function fetchImage(u){ /* returns a data: URL or '' */
 function useCalligFrom(u,msgEl){ const say=t=>{ if(msgEl) msgEl.textContent=t; };
   if(!netOK()){ say('متاح في تطبيق التلفزيون فقط'); return; } say('جاري التحميل…');
   setTimeout(()=>{ const d=fetchImage(u); if(!d){ say('ما قدرت أحمّل الصورة — تأكد إن الملف مشارك «لأي شخص لديه الرابط» وإنه صورة PNG أو JPG'); return; }
-    prepCallig(d,x=>{ S.nameImg=x; S.nameMode='image'; live(); say('تم تحميل المخطوطة ✓'); }); },50); }
+    setCallig(d,say); },50); }
 function driveShow(){ const box=$('drvList'), st=$('drvSt'); if(!box) return;
   if(!netOK()){ st.textContent='متاح في تطبيق التلفزيون فقط'; return; } st.textContent='جاري قراءة المجلد…'; box.innerHTML='';
   setTimeout(()=>{ const r=driveList(S.driveFolder||DRIVE_DEF);
@@ -1375,25 +1375,45 @@ function driveShow(){ const box=$('drvList'), st=$('drvSt'); if(!box) return;
     st.textContent='اختر المخطوطة ('+r.list.length+' ملف):';
     box.innerHTML=r.list.map(f=>`<button type="button" class="btn" data-act="drvPick" data-id="${f.id}" style="margin:4px">${f.name.replace(/</g,'')}</button>`).join(''); },50); }
 
-function prepCallig(src,done){
+function prepCallig(src,done,maxW){
+  /* turns any calligraphy picture into an ink mask:
+     – a PNG with a transparent background keeps its own shape (any ink colour: black, white, gold…)
+     – a picture on a solid background: ink = whatever differs from the background colour, scaled so even light/gold ink comes out solid */
   const im=new Image(); im.onload=()=>{
-    const W=Math.min(1800,im.width), H=Math.round(im.height*W/im.width), c=document.createElement('canvas'); c.width=W; c.height=H;
-    const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.drawImage(im,0,0,W,H);
-    const d=x.getImageData(0,0,W,H), p=d.data; let x0=W,y0=H,x1=0,y1=0;
-    // decide ink: darker than background (usual) or lighter (white ink on dark background)
-    let sum=0; for(let i=0;i<p.length;i+=16) sum+=p[i]*.3+p[i+1]*.59+p[i+2]*.11; const bgLight=(sum/(p.length/16))>128;
-    for(let i=0,j=0;i<p.length;i+=4,j++){
-      const L=p[i]*.3+p[i+1]*.59+p[i+2]*.11; let a=bgLight?(235-L)/(235-60):(L-20)/(195-20); a=Math.max(0,Math.min(1,a));
-      p[i]=p[i+1]=p[i+2]=0; p[i+3]=Math.round(a*255);
-      if(a>0.15){const X=j%W,Y=(j/W)|0; if(X<x0)x0=X; if(X>x1)x1=X; if(Y<y0)y0=Y; if(Y>y1)y1=Y;}
+    const W=Math.min(maxW||1600,im.width), H=Math.max(1,Math.round(im.height*W/im.width)), c=document.createElement('canvas'); c.width=W; c.height=H;
+    const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+    const d=x.getImageData(0,0,W,H), p=d.data, n=W*H; let x0=W,y0=H,x1=0,y1=0, clear=0;
+    for(let i=3;i<p.length;i+=4) if(p[i]<200) clear++;
+    const A=new Float32Array(n);
+    if(clear>n*0.05){ for(let j=0;j<n;j++) A[j]=p[j*4+3]/255; }
+    else{
+      const Lof=i=>p[i]*.3+p[i+1]*.59+p[i+2]*.11; let bs=0,bn=0;
+      for(let X=0;X<W;X+=4){ bs+=Lof(X*4)+Lof(((H-1)*W+X)*4); bn+=2; } for(let Y=0;Y<H;Y+=4){ bs+=Lof(Y*W*4)+Lof((Y*W+W-1)*4); bn+=2; }
+      const bg=bs/bn, D=new Float32Array(n), hist=new Uint32Array(256);
+      for(let j=0;j<n;j++){ const v=Math.abs(Lof(j*4)-bg); D[j]=v; hist[Math.min(255,v|0)]++; }
+      let ink=0,cnt=0; for(let v=255;v>25;v--){ cnt+=hist[v]; if(cnt>n*0.01){ ink=v; break; } } ink=Math.max(ink,45);
+      for(let j=0;j<n;j++) A[j]=Math.max(0,Math.min(1,(D[j]-12)/(ink*0.75-12)));
     }
+    for(let j=0;j<n;j++){ const a=A[j], i=j*4; p[i]=p[i+1]=p[i+2]=0; p[i+3]=Math.round(a*255);
+      if(a>0.15){ const X=j%W,Y=(j/W)|0; if(X<x0)x0=X; if(X>x1)x1=X; if(Y<y0)y0=Y; if(Y>y1)y1=Y; } }
     x.putImageData(d,0,0);
-    if(x1<=x0||y1<=y0){ done(src); return; }
+    if(x1<=x0||y1<=y0){ done(null); return; }
     const m=8, o=document.createElement('canvas'); o.width=x1-x0+2*m; o.height=y1-y0+2*m;
     o.getContext('2d').drawImage(c,x0-m,y0-m,o.width,o.height,0,0,o.width,o.height);
     done(o.toDataURL('image/png'));
-  }; im.onerror=()=>done(src); im.src=src;
+  }; im.onerror=()=>done(null); im.src=src;
 }
+/* store the calligraphy; if the screen's storage is full, try a smaller copy so it isn't lost on the next start */
+function setCallig(src,say){ say=say||toast;
+  const tryW=[1600,1100,750]; let k=0;
+  const go=()=>prepCallig(src,u=>{
+    if(!u){ say('ما قدرت أقرأ المخطوطة من الصورة — جرّب صورة أوضح أو PNG بخلفية شفافة'); return; }
+    const old=S.nameImg; S.nameImg=u; S.nameMode='image';
+    let ok=true; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ ok=false; }
+    if(!ok && ++k<tryW.length){ S.nameImg=old; go(); return; }
+    live(); say(ok?'تم تغيير المخطوطة ✓':'تغيّرت المخطوطة، لكن ذاكرة الشاشة ممتلئة وقد ترجع القديمة بعد الإغلاق');
+  },tryW[k]);
+  go(); }
 function fitName(){const nm=$('name');if(S.nameMode!=='text')return;nm.style.fontSize=S.nameSize+'px';let fs=S.nameSize;
   requestAnimationFrame(()=>{while(nm.scrollWidth>nm.clientWidth&&fs>50){fs-=4;nm.style.fontSize=fs+'px'}});}
 function layout(){
@@ -2561,7 +2581,7 @@ $('set').addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='iDrv'){ S.driveFolder=t.value.trim(); save(); return }
   if(t.id==='iAdFile'){ const a=adCur(); adFromFile(a,t.files[0],adSay); return }
-  if(t.id==='iImg'){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{prepCallig(r.result,u=>{S.nameImg=u;S.nameMode='image';live()})};r.readAsDataURL(f);return}
+  if(t.id==='iImg'){const f=t.files[0];if(!f)return;toast('جاري تجهيز المخطوطة…');const r=new FileReader();r.onload=()=>setCallig(r.result);r.onerror=()=>toast('ما قدرت أفتح الملف');r.readAsDataURL(f);t.value='';return}
   setField(t.id,t.value);
 });
 function setField(id,v){
