@@ -442,6 +442,17 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rain .rnbTm i{font-style:normal;font-size:46px;color:#2fd6e8;margin-bottom:10px}
 /* fixed slots so the hours/minutes don't slide as the seconds' width changes */
 #stage.th-rain .rnbTm i{display:inline-block;width:1.7em;text-align:left;font-variant-numeric:tabular-nums}#stage.th-rain .rnbTm b{font-variant-numeric:tabular-nums}
+#stage.th-rain .rnbT{padding:10px 10px 8px}
+#stage.th-rain .rnbD{font-size:34px}
+#stage.th-rain .rnbTm b{font-size:150px;line-height:.92}
+#stage.th-rain .rnbTm i{font-size:58px;margin-bottom:14px}
+#stage.th-rain .rnbG{position:relative;height:66px;padding:0;overflow:hidden}
+#stage.th-rain .rnbG span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,transform .8s ease}
+#stage.th-rain #rnDa{color:#5beaf7;font-size:40px}#stage.th-rain #rnDb{color:#c9d4d7;font-size:40px;opacity:0;transform:translateY(14px)}
+#stage.th-rain .rnbG.alt #rnDa{opacity:0;transform:translateY(-14px)}#stage.th-rain .rnbG.alt #rnDb{opacity:1;transform:none}
+#stage.land.th-rain .rnbTm b{font-size:110px}#stage.land.th-rain .rnbTm i{font-size:44px;margin-bottom:8px}
+#stage.land.th-rain .rnbG{height:54px}#stage.land.th-rain #rnDa,#stage.land.th-rain #rnDb{font-size:31px}
+
 #stage.th-rain #rnH2{color:#5beaf7}
 #stage.th-rain .rnbG{color:#c9d4d7;font-size:36px}
 #stage.land.th-rain #clock{gap:18px;padding:0 22px}
@@ -1055,7 +1066,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 
 
 
-</svg><div class="rnHand" id="rnHh"><svg viewBox="0 0 400 400"><g opacity=".45" transform="translate(4 6)" data-x="H"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#000" stroke="#000" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="none" stroke-width="3"/></g><g><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="#2fd6e8" stroke-width="3"/></g></svg></div><div class="rnHand" id="rnHm"><svg viewBox="0 0 400 400"><g opacity=".45" transform="translate(4 6)" data-x="M"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#000" stroke="#000" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="none" stroke-width="2.4"/></g><g><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="#2fd6e8" stroke-width="2.4"/></g></svg></div><div class="rnHand" id="rnHs"><svg viewBox="0 0 400 400"><g><path d="M200 236 L200 34" stroke="#e9f1f3" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#2fd6e8" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#e9f1f3"/></g></svg></div><div class="rnHand rnCap"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg></div></div><div id="rnSide"><div class="rnb rnbT"><div class="rnbD" id="rnSd"></div><div class="rnbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rnb" id="rnH2"></div><div class="rnb rnbG" id="rnG2"></div></div></div>
+</svg><div class="rnHand" id="rnHh"><svg viewBox="0 0 400 400"><g opacity=".45" transform="translate(4 6)" data-x="H"><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#000" stroke="#000" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="none" stroke-width="3"/></g><g><path d="M193 214 L196 112 L200 100 L204 112 L207 214 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.6"/><path d="M200 120 L200 190" stroke="#2fd6e8" stroke-width="3"/></g></svg></div><div class="rnHand" id="rnHm"><svg viewBox="0 0 400 400"><g opacity=".45" transform="translate(4 6)" data-x="M"><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#000" stroke="#000" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="none" stroke-width="2.4"/></g><g><path d="M195 218 L197.5 62 L200 50 L202.5 62 L205 218 Z" fill="#2a3135" stroke="#aab4b8" stroke-width="1.4"/><path d="M200 70 L200 170" stroke="#2fd6e8" stroke-width="2.4"/></g></svg></div><div class="rnHand" id="rnHs"><svg viewBox="0 0 400 400"><g><path d="M200 236 L200 34" stroke="#e9f1f3" stroke-width="2.2"/><path d="M200 34 L200 58" stroke="#2fd6e8" stroke-width="3.2"/><circle cx="200" cy="232" r="6" fill="#e9f1f3"/></g></svg></div><div class="rnHand rnCap"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="9" fill="#c9a25a" stroke="#7a5f2c" stroke-width="2"/><circle cx="200" cy="200" r="3" fill="#2a2116"/></svg></div></div><div id="rnSide"><div class="rnb rnbT"><div class="rnbD" id="rnSd"></div><div class="rnbTm" dir="ltr"><b id="rnT">--:--</b><i id="rnTs">:--</i></div></div><div class="rnb rnbG" id="rnG2"><span id="rnDa"></span><span id="rnDb"></span></div></div></div>
    <div id="anlg"></div><div id="cal"></div><div id="flip"></div><div id="roll"></div><div id="wgt"><div class="wcard an"><svg viewBox="0 0 200 200" id="wDial"></svg></div><div class="wcard dg"><div class="w1 num" id="wH">--</div><div class="w2 num" id="wM">--</div><div class="wd num" id="wG"></div></div></div>
    <div id="dates"><div class="dl"><div id="hij"></div><div id="greg"></div></div><span class="day" id="dayName"></span></div>
    </div>
@@ -1473,7 +1484,9 @@ function rainTick(now,today,next){ const h=now.getHours()%12, m=now.getMinutes()
   rot('rnHh',h*30+m*.5); rot('rnHm',m*6+sec*.1); rot('rnHs',sec*6);
   const t1=fmtT(now), t2=':'+p2(sec); if($('rnT').textContent!==t1) $('rnT').textContent=t1; if($('rnTs').textContent!==t2) $('rnTs').textContent=t2;
   const k=now.getDate()+'|'+($('hij')||{}).textContent; if(k!==_rnK){ _rnK=k; const tx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.textContent.trim()).join(' ')||e.textContent:''; };
-    $('rnDay').textContent=''; $('rnSd').textContent=tx('dayName'); $('rnH2').textContent=tx('hij')+' هـ'; $('rnG2').textContent=tx('greg')+' م'; } }
+    $('rnDay').textContent=''; $('rnSd').textContent=tx('dayName'); $('rnDa').textContent=tx('hij')+' هـ'; $('rnDb').textContent=tx('greg')+' م'; }
+  /* one date box: Hijri and Gregorian take turns every 10 seconds */
+  const g=$('rnG2'), alt=Math.floor(now.getTime()/10000)%2===1; if(g&&g.classList.contains('alt')!==alt) g.classList.toggle('alt',alt); }
 
 /* «الإقامة بعد»: make the countdown as big as its box allows in every theme (it was fixed per theme and too small in some) */
 function fitCd(){ const bx=$('bottom'), c=$('cd'); if(!bx||!c) return;
