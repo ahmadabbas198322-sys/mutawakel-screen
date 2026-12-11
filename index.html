@@ -433,7 +433,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rain #rows .row.next{border:1.5px solid rgba(47,214,232,.75);box-shadow:0 0 0 1px rgba(47,214,232,.25),0 0 26px rgba(47,214,232,.28),0 16px 34px rgba(0,0,0,.45)}
 #stage.th-rain #thead{border:1px solid rgba(170,225,235,.18)}
 #stage.th-rain #bottom{border:1.5px solid rgba(47,214,232,.45);box-shadow:inset 0 0 0 6px rgba(47,214,232,.06),inset 0 1px 0 rgba(255,255,255,.12),0 16px 34px rgba(0,0,0,.45)}
-#stage.th-rain #bottom .lbl{color:#5beaf7}#stage.th-rain:not(.land) #bottom:not(.wide) #cd{font-size:138px!important;line-height:1.02}#stage.th-rain:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
+#stage.th-rain #bottom .lbl{color:#5beaf7}#stage.th-rain:not(.land) #bottom:not(.wide) #cd{font-size:192px!important;line-height:.86;margin-top:2px}#stage.th-rain:not(.land) #bottom:not(.wide){padding-top:8px;padding-bottom:6px}#stage.th-rain:not(.land) #bottom:not(.wide) .lbl small{margin-top:-4px}#stage.th-rain:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
 #stage.land.th-rain{background-image:url("bg/rainL.jpg")}
 #rnSide{display:none}
 #stage.th-rain #clock{flex-direction:row;justify-content:center;gap:34px;padding:0 40px}
@@ -2572,7 +2572,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796982488';
+(function(){ if(window.ANDROID_TV) return; var V='1796990231';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
