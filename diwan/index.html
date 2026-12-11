@@ -205,7 +205,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #bottom:not(.wide){grid-template-columns:1fr 1.7fr}
 #bottom:not(.wide) #cd{font-size:205px!important;line-height:.8}
 /* portrait «الإقامة بعد»: smaller title lines leave room for a big number */
-#stage:not(.land) #bottom:not(.wide) #cdLbl{font-size:46px!important;line-height:1.05!important;margin:0!important}#stage:not(.land) #bottom:not(.wide) #cdLbl small{font-size:25px!important;margin-top:0!important}#bottom.tight:not(.wide) #cdLbl small{display:none!important}
+#stage:not(.land) #bottom:not(.wide) #cdLbl{font-size:46px!important;line-height:1.05!important;margin:0!important}#stage:not(.land) #bottom:not(.wide) #cdLbl small{font-size:25px!important;margin-top:0!important}#bottom.tight:not(.wide) #cdLbl small{display:none!important}#bottom.lastm:not(.wide) #cdLbl{display:none!important}#bottom.lastm:not(.wide) #cd{line-height:.92!important}
 #stage.land #bottom:not(.wide) #cd{font-size:150px!important}
 #bottom:not(.wide) #phone svg{width:130px;height:130px}
 
@@ -1477,15 +1477,17 @@ function rainTick(now,today,next){ const h=now.getHours()%12, m=now.getMinutes()
 
 /* «الإقامة بعد»: make the countdown as big as its box allows in every theme (it was fixed per theme and too small in some) */
 function fitCd(){ const bx=$('bottom'), c=$('cd'); if(!bx||!c) return;
-  if(bx.classList.contains('wide') || S.theme==='led' || !bx.offsetHeight || $('stage').classList.contains('card')){ if(c._fit){ c._fit=''; c.style.removeProperty('font-size'); delete _w['cdf']; bx.classList.remove('tight'); } return; }
-  const key=S.theme+'|'+S.orient+'|'+c.textContent.length+'|'+$('stage').classList.contains('card'); if(c._fit===key) return; c._fit=key;
+  if(bx.classList.contains('wide') || S.theme==='led' || !bx.offsetHeight || $('stage').classList.contains('card')){ if(c._fit){ c._fit=''; c.style.removeProperty('font-size'); delete _w['cdf']; bx.classList.remove('tight','lastm'); } return; }
+  const key=S.theme+'|'+S.orient+'|'+c.textContent.length+'|'+$('stage').classList.contains('card'); if(c._fit===key && c.style.getPropertyPriority('font-size')==='important') return; c._fit=key;
   const land=S.orient==='l', col=c.parentElement; let fs=land?200:236; c.style.transition='none';
   const rg=document.createRange();
   const fits=()=>{ const br=bx.getBoundingClientRect(), cr=c.getBoundingClientRect(), pr=col.getBoundingClientRect(), sc=br.width/(bx.offsetWidth||1);
     rg.selectNodeContents(c); const tr=rg.getBoundingClientRect();
-    return cr.bottom<=br.bottom-10*sc && tr.width<=pr.width-20*sc && tr.left>=br.left; };
+    return cr.bottom<=br.bottom-10*sc && tr.top>=br.top+6*sc && tr.width<=pr.width-20*sc && tr.left>=br.left; };
   bx.classList.remove('tight');
-  const run=()=>{ fs=land?200:236; while(fs>100){ c.style.setProperty('font-size',fs+'px','important'); if(fits()) break; fs-=6; } };
+  /* last minute (60…0): only seconds are shown — drop the title and let them fill the box */
+  const last=c.textContent.replace(/\s/g,'').length<=2; bx.classList.toggle('lastm',last);
+  const run=()=>{ fs=last?(land?300:330):(land?200:236); while(fs>100){ c.style.setProperty('font-size',fs+'px','important'); if(fits()) break; fs-=6; } };
   run(); if(fs<150){ bx.classList.add('tight'); run(); }   /* short boxes: drop the small English line to give the number room */
   void c.offsetWidth; c.style.transition=''; }
 const _dw={};
@@ -1719,7 +1721,6 @@ function tick(){
     CD((target-t>=3600000? (()=>{const m=Math.floor((target-t)/60000);return Math.floor(m/60)+':'+p2(m%60)})() : fmtDur(target-t,false))); C('cd','num');
     F('cd','172px');
   }
-  try{ fitCd(); }catch(e){}
   // clock area: countdown for the last minute, then hold at 0
   const lastMin = (state.mode==='iqama' && state.left<=60000) || state.mode==='zero';
   if(S.theme==='widget'){ try{wgtTick(now)}catch(e){} }
