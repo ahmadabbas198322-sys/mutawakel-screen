@@ -194,7 +194,9 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 .d{display:inline-block;width:var(--dw,.6em);text-align:center;font-style:normal}
 .dkn{display:inline-block;margin-top:.5em;padding:4px 26px;border-radius:30px;background:var(--bar);color:var(--barInk,#fff);font-family:var(--uiFont,'Tajawal'),sans-serif;font-weight:800;font-size:.55em}
 #bottom:not(.wide){grid-template-columns:1fr 1.7fr}
-#bottom:not(.wide) #cd{font-size:205px!important}
+#bottom:not(.wide) #cd{font-size:205px!important;line-height:.8}
+/* portrait «الإقامة بعد»: smaller title lines leave room for a big number */
+#stage:not(.land) #bottom:not(.wide) #cdLbl{font-size:46px!important;line-height:1.05!important;margin:0!important}#stage:not(.land) #bottom:not(.wide) #cdLbl small{font-size:25px!important;margin-top:0!important}#bottom.tight:not(.wide) #cdLbl small{display:none!important}
 #stage.land #bottom:not(.wide) #cd{font-size:150px!important}
 #bottom:not(.wide) #phone svg{width:130px;height:130px}
 
@@ -411,7 +413,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-shalahi #bottom::before{opacity:1;inset:0;-webkit-mask-image:none;mask-image:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 38%,rgba(255,255,255,0) 39%)}
 #stage.th-shalahi #bottom::after{content:"";position:absolute;left:4%;top:7px;width:28%;height:10px;border-radius:10px;background:rgba(255,255,255,.35);filter:blur(1px);pointer-events:none}
 #stage.th-shalahi #bottom .lbl{color:#f3dca6}
-#stage.th-shalahi:not(.land) #bottom:not(.wide) #cd{font-size:138px!important;line-height:1.02}#stage.th-shalahi:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
+#stage.th-shalahi:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
 #stage.th-shalahi.card #card{background:rgba(255,252,245,.9);border:2px solid rgba(90,65,48,.5);box-shadow:inset 0 0 0 7px rgba(255,253,248,.9),inset 0 0 0 8.5px rgba(90,65,48,.3)}
 #stage.th-shalahi #card .cs{color:#17657c}
 #stage.land.th-shalahi{background-image:url("bg/shalahiL.jpg")}
@@ -433,7 +435,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rain #rows .row.next{border:1.5px solid rgba(47,214,232,.75);box-shadow:0 0 0 1px rgba(47,214,232,.25),0 0 26px rgba(47,214,232,.28),0 16px 34px rgba(0,0,0,.45)}
 #stage.th-rain #thead{border:1px solid rgba(170,225,235,.18)}
 #stage.th-rain #bottom{border:1.5px solid rgba(47,214,232,.45);box-shadow:inset 0 0 0 6px rgba(47,214,232,.06),inset 0 1px 0 rgba(255,255,255,.12),0 16px 34px rgba(0,0,0,.45)}
-#stage.th-rain #bottom .lbl{color:#5beaf7}#stage.th-rain:not(.land) #bottom:not(.wide) #cd{font-size:192px!important;line-height:.86;margin-top:2px}#stage.th-rain:not(.land) #bottom:not(.wide){padding-top:8px;padding-bottom:6px}#stage.th-rain:not(.land) #bottom:not(.wide) .lbl small{margin-top:-4px}#stage.th-rain:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
+#stage.th-rain #bottom .lbl{color:#5beaf7}#stage.th-rain:not(.land) #bottom:not(.wide){padding-top:8px;padding-bottom:6px}#stage.th-rain:not(.land) #bottom:not(.wide) .lbl small{margin-top:-4px}#stage.th-rain:not(.land) #bottom:not(.wide) #phone svg{width:104px;height:104px}
 #stage.land.th-rain{background-image:url("bg/rainL.jpg")}
 #rnSide{display:none}
 #stage.th-rain #clock{flex-direction:row;justify-content:center;gap:34px;padding:0 40px}
@@ -1529,6 +1531,20 @@ function rainTick(now,today,next){ const h=now.getHours()%12, m=now.getMinutes()
   const t1=fmtT(now), t2=':'+p2(sec); if($('rnT').textContent!==t1) $('rnT').textContent=t1; if($('rnTs').textContent!==t2) $('rnTs').textContent=t2;
   const k=now.getDate()+'|'+($('hij')||{}).textContent; if(k!==_rnK){ _rnK=k; const tx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.textContent.trim()).join(' ')||e.textContent:''; };
     $('rnDay').textContent=''; $('rnSd').textContent=tx('dayName'); $('rnH2').textContent=tx('hij')+' هـ'; $('rnG2').textContent=tx('greg')+' م'; } }
+
+/* «الإقامة بعد»: make the countdown as big as its box allows in every theme (it was fixed per theme and too small in some) */
+function fitCd(){ const bx=$('bottom'), c=$('cd'); if(!bx||!c) return;
+  if(bx.classList.contains('wide') || S.theme==='led' || !bx.offsetHeight || $('stage').classList.contains('card')){ if(c._fit){ c._fit=''; c.style.removeProperty('font-size'); delete _w['cdf']; bx.classList.remove('tight'); } return; }
+  const key=S.theme+'|'+S.orient+'|'+c.textContent.length+'|'+$('stage').classList.contains('card'); if(c._fit===key) return; c._fit=key;
+  const land=S.orient==='l', col=c.parentElement; let fs=land?200:236; c.style.transition='none';
+  const rg=document.createRange();
+  const fits=()=>{ const br=bx.getBoundingClientRect(), cr=c.getBoundingClientRect(), pr=col.getBoundingClientRect(), sc=br.width/(bx.offsetWidth||1);
+    rg.selectNodeContents(c); const tr=rg.getBoundingClientRect();
+    return cr.bottom<=br.bottom-10*sc && tr.width<=pr.width-20*sc && tr.left>=br.left; };
+  bx.classList.remove('tight');
+  const run=()=>{ fs=land?200:236; while(fs>100){ c.style.setProperty('font-size',fs+'px','important'); if(fits()) break; fs-=6; } };
+  run(); if(fs<150){ bx.classList.add('tight'); run(); }   /* short boxes: drop the small English line to give the number room */
+  void c.offsetWidth; c.style.transition=''; }
 const _dw={};
 function fixDigitWidth(){ for(const id of ['hm','ss','cd','oiC']){ const el=$(id); if(!el) continue;
   const cs=getComputedStyle(el), key=cs.fontFamily+cs.fontWeight; let w=_dw[key];
@@ -1757,6 +1773,7 @@ function tick(){
     CD((target-t>=3600000? (()=>{const m=Math.floor((target-t)/60000);return Math.floor(m/60)+':'+p2(m%60)})() : fmtDur(target-t,false))); C('cd','num');
     F('cd','172px');
   }
+  try{ fitCd(); }catch(e){}
   // clock area: countdown for the last minute, then hold at 0
   const lastMin = (state.mode==='iqama' && state.left<=60000) || state.mode==='zero';
   if(S.theme==='widget'){ try{wgtTick(now)}catch(e){} }
@@ -2572,7 +2589,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796990231';
+(function(){ if(window.ANDROID_TV) return; var V='1796990543';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
