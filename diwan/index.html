@@ -1731,6 +1731,7 @@ function tick(){
   if(S.theme==='rain'){ try{ rainTick(now,today,next); }catch(e){} }
   if(S.theme==='yemen'){ yemClock('hm',String(fmtT(now))); yemClock('ss',':'+p2(now.getSeconds())); } else { H('hm',digits(fmtT(now))); H('ss',digits(':'+p2(now.getSeconds()))); } D('ss',S.showSec?'':'none');
   if(lastMin){ CD((state.mode==='zero'?'00':p2(Math.ceil(state.left/1000)))); C('cd','num iqm last'+(state.mode==='zero'?' blink':'')); F('cd','190px'); }
+  try{ fitCd(); }catch(e){}
   nightTick(t,today,now); const qHold=qQuiet(state,t,next,today); qSchedule(t,today,now,qHold);
   if(dkTick(next,t,today,inSun)) { /* adhkar on screen */ } else cardTick(state,next,t,today,inSun);
   // overlays
