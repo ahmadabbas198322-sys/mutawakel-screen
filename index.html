@@ -458,7 +458,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-rain .rnbT{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 10px 4px}
 #stage.th-rain .rnbTm b{font-size:168px;line-height:1}
 /* seconds sit on the same baseline as the big digits */
-#stage.th-rain #rnSide .rnbTm{align-items:baseline}#stage.th-rain #rnSide .rnbTm i{margin-bottom:0!important}#stage.th-rain .rnbT .rnbD{margin-bottom:6px;line-height:1.2}
+#stage.th-rain #rnSide .rnbTm{align-items:baseline;margin-bottom:-52px}#stage.land.th-rain #rnSide .rnbTm{margin-bottom:-34px}#stage.th-rain #rnSide .rnbTm i{margin-bottom:0!important}#stage.th-rain .rnbT .rnbD{margin-bottom:6px;line-height:1.2}#stage.th-rain #rnSide .rnbT .rnbD{font-size:50px;font-weight:800}#stage.land.th-rain #rnSide .rnbT .rnbD{font-size:36px}
 #stage.th-rain .rnbTm i{font-size:64px;margin-bottom:16px}
 #stage.land.th-rain #rnSide .rnbTm b{font-size:118px;line-height:1}#stage.land.th-rain #rnSide .rnbTm i{font-size:48px;margin-bottom:10px}
 #stage.th-rain .rnbG span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,transform .8s ease}
@@ -2612,7 +2612,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796996642';
+(function(){ if(window.ANDROID_TV) return; var V='1796996776';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
