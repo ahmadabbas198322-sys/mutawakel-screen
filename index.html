@@ -410,14 +410,14 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #stage.th-felt #dates{background:none;border:0;box-shadow:none;color:#ece6da}
 #stage.th-felt #dates .day{color:#fff}
 #stage.th-felt #thead,#stage.th-felt #rows .row,#stage.th-felt #bottom{position:relative}
-#stage.th-felt #thead{background:linear-gradient(180deg,#31355b,#23263f);border:0;border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 8px 14px rgba(0,0,0,.3)}
+#stage.th-felt #thead{background:linear-gradient(180deg,#fffdf8,#f4f1e9 55%,#e8e4d9);color:#1f2340;border:0;border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 8px 14px rgba(0,0,0,.3)}
 #stage.th-felt #rows .row{background:linear-gradient(180deg,#fffdf8,#f4f1e9 55%,#e8e4d9);border:0;border-radius:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.08),0 7px 12px rgba(0,0,0,.16);transform:none}
-#stage.th-felt #rows .row.next{background:linear-gradient(180deg,#6c4ca8,#5b3d93 50%,#4b2f7f);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -4px 8px rgba(0,0,0,.2),0 12px 20px rgba(42,20,80,.38)}
+#stage.th-felt #rows .row.next{background:linear-gradient(180deg,#6c4ca8,#5b3d93 50%,#4b2f7f);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -4px 8px rgba(0,0,0,.2),0 12px 20px rgba(0,0,0,.45)}
 #stage.th-felt #thead::after,#stage.th-felt #rows .row::after,#stage.th-felt #bottom::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(40,45,80,.26);border-radius:13px;pointer-events:none;background:none;filter:none;opacity:1;-webkit-mask:none;mask:none}
-#stage.th-felt #thead::after{border-color:rgba(255,255,255,.3);border-radius:11px}
-#stage.th-felt #rows .row.next::after{border-color:rgba(255,255,255,.5)}
+#stage.th-felt #thead *{color:#1f2340}#stage.th-felt #thead::after{border-color:rgba(40,45,80,.26);border-radius:11px}
+#stage.th-felt #rows .row.next::after{border-color:rgba(255,255,255,.55)}
 #stage.th-felt #rows .row.next.flHide{background:transparent;box-shadow:none}#stage.th-felt #rows .row.next.flHide::after{border-color:transparent}
-#stage.th-felt #bottom{background:linear-gradient(180deg,#bfb93b,#aea82c 50%,#9b9524);border:0;border-radius:40px 60px 40px 70px;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -6px 10px rgba(0,0,0,.15),0 14px 22px rgba(0,0,0,.28)}
+#stage.th-felt #bottom{background:linear-gradient(180deg,#fffdf8,#f4f1e9 55%,#e8e4d9);border:0;border-radius:40px 60px 40px 70px;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -6px 10px rgba(0,0,0,.15),0 14px 22px rgba(0,0,0,.28)}
 #stage.th-felt #bottom::after{border:0}
 #stage.th-felt #bottom .lbl{color:#1d2036}#stage.th-felt #bottom>div{padding-top:16px;padding-bottom:4px}#stage.th-felt #bottom svg:not(#flSt) *{stroke:#1d2036}#stage.th-felt #bottom>div+div{border-right-color:rgba(29,32,54,.25)}
 #flSt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#stage #flSt path{fill:none!important}#stage #flSt .b{stroke:rgba(29,32,54,.2)!important}#stage #flSt .s{stroke:#2b1f52!important}#stage #flSt #flMp{stroke:#fff!important}
@@ -436,7 +436,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #flAk .sp{position:absolute;width:26px;height:26px;border-radius:50%;left:50%;top:46%;opacity:0;animation:flSp 1s ease-out .6s forwards}
 @keyframes flSp{0%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
 #stage.land.th-felt #flAk .ak{width:640px;height:520px}
-#stage.land.th-felt{background-image:url("bg/feltL.jpg")}
+#stage.land.th-felt{background-image:url("bg/feltL.jpg")}#stage.th-felt #brandRow,#stage.th-felt #brandRow *{color:#e8e2d4!important;stroke:#e8e2d4}#stage.th-felt #brandRow .blogo{background:#e8e2d4}
 
 /* ===== محراب الشلاحي: رخام كريمي، أقواس مُبلَّقة (بني وكريمي متناوب)، شبابيك جصّ مخرّمة، مخمل فيروزي، وسجاد الجامع ===== */
 #stage.th-shalahi #top{border:2px solid rgba(90,65,48,.55);box-shadow:inset 0 0 0 6px rgba(255,253,248,.9),inset 0 0 0 7.5px rgba(90,65,48,.35),0 14px 30px rgba(74,53,38,.16)}
@@ -1261,7 +1261,7 @@ const THEMES = {
  gold:{n:'الفضي والذهبي',c:'',v:{bg:'#e6e8ec',bg2:'#c3c7ce',pattern:'rgba(150,110,30,.10)',ink:'#24272d',muted:'#5d636d',line:'#d9b45a',bar:'#2b2f36',barInk:'#f1d27c',azan:'#24272d',iqama:'#9a6b16',sec:'#2b2f36',hl:'#d9a93c',hlInk:'#2b1a02',hlAzan:'#2b1a02',hlIqama:'#2b1a02',panel:'#ffffff',tick:'#2b2f36',tickInk:'#f1d27c'}},
  white:{n:'الأبيض الصافي',c:'pro th-white bgi',bgImg:'white',v:{bg:'#fbfaf6',bg2:'#f1ece0',pattern:'rgba(201,163,90,.08)',ink:'#14213d',muted:'#7a7468',line:'#c9a35a',bar:'linear-gradient(180deg,#22345e,#14213d)',barInk:'#f3d58a',azan:'#c81e1e',iqama:'#1450b4',sec:'#c81e1e',hl:'linear-gradient(180deg,#22345e,#14213d)',hlInk:'#ffffff',hlAzan:'#ffb4a8',hlIqama:'#bcd4ff',panel:'rgba(255,255,255,.62)',tick:'#14213d',tickInk:'#f3d58a',hdr:'linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(251,245,230,.5) 100%)',hdrInk:'#14213d',hdrAcc:'#c81e1e',btm:'linear-gradient(160deg,#22345e 0%,#101a33 100%)',btmInk:'#ffffff'}},
  yemen:{n:'المسجد اليمني',c:'pro th-yemen bgi',bgImg:'yemen',v:{bg:'#f8f1e4',bg2:'#ead9bd',pattern:'rgba(140,69,39,.08)',ink:'#3a1c0c',muted:'#86654a',line:'#a8683c',bar:'linear-gradient(180deg,#94502c,#5e2a14)',barInk:'#fbe7c4',azan:'#a3361a',iqama:'#1b5e66',sec:'#a3361a',hl:'linear-gradient(180deg,#8e4726,#55250f)',hlInk:'#ffffff',hlAzan:'#ffd29a',hlIqama:'#bfeae4',panel:'rgba(255,251,243,.74)',tick:'#4a210e',tickInk:'#fbe2b4',hdr:'linear-gradient(180deg,rgba(255,252,245,.66) 0%,rgba(250,240,222,.5) 100%)',hdrInk:'#4a210e',hdrAcc:'#a3361a',btm:'#4c210f',btmInk:'#ffffff'}},
- felt:{n:'قصاصات الصوف',c:'pro th-felt bgi',bgImg:'felt',v:{bg:'#eef0ec',bg2:'#e4e6e2',pattern:'rgba(0,0,0,0)',ink:'#1f2340',muted:'#4a4e6a',line:'#1f2340',bar:'#272a44',barInk:'#f2ede3',azan:'#1f2340',iqama:'#5b3d93',sec:'#cdbcff',hl:'#5b3d93',hlInk:'#ffffff',hlAzan:'#ffffff',hlIqama:'#ffffff',panel:'#f8f6f0',tick:'#23263d',tickInk:'#f2ede3',hdr:'transparent',hdrInk:'#f4efe6',hdrAcc:'#cdbcff',btm:'#aea82c',btmInk:'#1d2036'}},
+ felt:{n:'قصاصات الصوف',c:'pro th-felt bgi',bgImg:'felt',v:{bg:'#1e2036',bg2:'#191b2e',pattern:'rgba(0,0,0,0)',ink:'#1f2340',muted:'#4a4e6a',line:'#1f2340',bar:'#f4f1e9',barInk:'#1f2340',azan:'#1f2340',iqama:'#2e3360',sec:'#e8e2d4',hl:'#5b3d93',hlInk:'#ffffff',hlAzan:'#ffffff',hlIqama:'#ffffff',panel:'#f8f6f0',tick:'#23263d',tickInk:'#f2ede3',hdr:'transparent',hdrInk:'#f4efe6',hdrAcc:'#e8e2d4',btm:'#f4f1e9',btmInk:'#1d2036'}},
  rug:{n:'السجادة السماوية',c:'pro th-rug bgi',bgImg:'rug',v:{bg:'#a9c8ea',bg2:'#86a9d8',pattern:'rgba(255,255,255,.08)',ink:'#1a2a56',muted:'#4f6492',line:'#ffffff',bar:'linear-gradient(180deg,rgba(36,54,106,.92),rgba(22,34,72,.95))',barInk:'#e8f0ff',azan:'#1f3f8f',iqama:'#0b6476',sec:'#2c4fa8',hl:'linear-gradient(135deg,rgba(32,50,104,.9),rgba(18,30,66,.94))',hlInk:'#ffffff',hlAzan:'#cfe2ff',hlIqama:'#ffe3a1',panel:'linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.34))',tick:'#1b2a5a',tickInk:'#eaf2ff',hdr:'linear-gradient(160deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.3) 100%)',hdrInk:'#1a2a56',hdrAcc:'#2c4fa8',btm:'#1b2a5a',btmInk:'#ffffff'}},
  shalahi:{n:'محراب الشلاحي',c:'pro th-shalahi bgi',bgImg:'shalahi',v:{bg:'#f1e6d3',bg2:'#e2d1b6',pattern:'rgba(90,65,48,.06)',ink:'#3b2a1e',muted:'#7d6450',line:'#8b6a50',bar:'linear-gradient(180deg,#f8f1e3,#efe2cb)',barInk:'#5a4130',azan:'#7a4f2e',iqama:'#17657c',sec:'#17657c',hl:'linear-gradient(180deg,#1f7189,#124f61)',hlInk:'#ffffff',hlAzan:'#f3dca6',hlIqama:'#cdeef5',panel:'rgba(255,252,245,.88)',tick:'#4a3526',tickInk:'#f3e2bf',hdr:'linear-gradient(180deg,rgba(255,253,248,.95),rgba(246,238,224,.92))',hdrInk:'#3b2a1e',hdrAcc:'#17657c',btm:'#145a6d',btmInk:'#ffffff'}},
  rain:{n:'قطرات المطر',c:'pro th-rain bgi',bgImg:'rain',v:{bg:'#1f2c31',bg2:'#0e1518',pattern:'rgba(255,255,255,.03)',ink:'#e8eef0',muted:'#9fb0b4',line:'rgba(160,220,230,.3)',bar:'linear-gradient(180deg,rgba(44,56,60,.9),rgba(20,28,31,.94))',barInk:'#bfeef4',azan:'#f2f6f7',iqama:'#2fd6e8',sec:'#2fd6e8',hl:'linear-gradient(180deg,rgba(28,62,70,.94),rgba(12,30,35,.96))',hlInk:'#ffffff',hlAzan:'#ffffff',hlIqama:'#5beaf7',panel:'rgba(16,24,27,.62)',tick:'#0e1518',tickInk:'#d7f6fa',hdr:'linear-gradient(180deg,rgba(24,32,36,.6),rgba(12,18,20,.72))',hdrInk:'#e8eef0',hdrAcc:'#2fd6e8',btm:'rgba(12,20,23,.8)',btmInk:'#ffffff'}},
@@ -1580,7 +1580,7 @@ function feltTick(now,t,today,next,state,iqm,lastMin){
 }
 function feltAz(on){ if(on===_flAz) return; _flAz=on; if(!on||S.theme!=='felt'||document.hidden) return;
   let o=$('flAk'); if(!o){ $('stage').insertAdjacentHTML('beforeend','<div id="flAk"><div class="akw"><div class="ak"></div></div></div>'); o=$('flAk'); }
-  o.querySelectorAll('.sp').forEach(x=>x.remove()); const cols=['#aea82c','#7b5bc0','#e8c95a','#c0573a','#f2ede3'];
+  o.querySelectorAll('.sp').forEach(x=>x.remove()); const cols=['#f4f1e9','#ffffff','#7b5bc0','#d9d2c2','#5b3d93'];
   for(let i=0;i<18;i++){ const a=i/18*6.283+Math.random()*.3, r=260+Math.random()*240; o.insertAdjacentHTML('beforeend',`<i class="sp" style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;background:${cols[i%5]}"></i>`); }
   o.classList.remove('on'); void o.offsetWidth; o.classList.add('on'); clearTimeout(o._t); o._t=setTimeout(()=>o.classList.remove('on'),3300); }
 let lastRowsKey='';
@@ -2696,7 +2696,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1797002783';
+(function(){ if(window.ANDROID_TV) return; var V='1797028920';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
