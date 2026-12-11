@@ -1280,9 +1280,9 @@ const CLK=(function(){
     try{ localStorage.setItem('clk',JSON.stringify({lastNet:netAt,diff:netDiff})); }catch(e){}
     return true; }
   /* manual seconds: +1 / −1 on top of what the screen shows right now */
-  function nudge(sec){ const c=corr(); S.clkM=c+sec*1000; S.clkR=Date.now(); S.secFix=Math.round(S.clkM/1000); }
+  function nudge(sec){ const c=Math.round(corr()/1000); S.clkM=(c+sec)*1000; S.clkR=Date.now(); S.secFix=c+sec; }  /* whole seconds only */
   function setRate(r){ if(mode()==='man'){ S.clkM=corr(); S.clkR=Date.now(); } S.rateFix=r; }
-  function manSec(){ return mode()==='man'? corr()/1000 : 0; }
+  function manSec(){ return corr()/1000; }  /* the correction in use right now (manual or from the internet) */
   /* after start-up Wi-Fi may need a minute: retry every 15 s for the first 15 minutes, then every 5 min; every 30 min once synced */
   const boot=Date.now();
   let lt=null; function loop(){ const ok=sync(); clearTimeout(lt); lt=setTimeout(loop, ok?30*60000:(Date.now()-boot<15*60000?15000:5*60000)); }
@@ -1290,7 +1290,7 @@ const CLK=(function(){
   lt=setTimeout(loop, 3000);
   try{ addEventListener('online',soon); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) soon(); }); }catch(e){}
   function status(){ const fmt=ms=>{ const m=Math.round(ms/60000); return m<1?'الآن':m<60?('قبل '+m+' دقيقة'):m<1440?('قبل '+Math.round(m/60)+' ساعة'):('قبل '+Math.round(m/1440)+' يوم'); };
-    const c=corr()/1000, cs=(Math.abs(c)<0.05?'بدون تصحيح':('ساعة التلفزيون '+(c>0?'متأخرة ':'متقدمة ')+Math.abs(c).toFixed(1)+' ثانية'));
+    const c=corr()/1000, cs=(Math.abs(c)<0.5?'بدون تصحيح':('ساعة التلفزيون '+(c>0?'متأخرة ':'متقدمة ')+Math.abs(Math.round(c))+' ثانية'));
     const rate=+S.rateFix?(' · وتسبق '+S.rateFix+' ث باليوم ومحسوبة'):'';
     if(mode()==='net') return 'مضبوط من الإنترنت '+fmt(Date.now()-netAt)+' · '+cs+rate;
     const net=(!BR||!BR.netTime)?'':(lastOk?'':' · الإنترنت ما رد على آخر محاولة');
@@ -2325,7 +2325,7 @@ function buildSettings(){
   sec('الساعة والشروق',`
    <div class="f"><label>ضبط الثواني</label><output id="clkSt" style="flex:1">${CLK.status()}</output></div>
    <div class="f"><label></label><button type="button" class="btn" data-act="clkSync">ضبط الآن من الإنترنت</button></div>
-   <div class="f"><label>تعديل يدوي (ثانية)</label><button type="button" class="btn" data-act="sec+">+</button><output id="secV" style="min-width:3em;text-align:center;direction:ltr">${(v=>(v>0?'+':'')+v.toFixed(1))(CLK.manSec())}</output><button type="button" class="btn" data-act="sec-">−</button></div>
+   <div class="f"><label>تعديل يدوي (ثانية)</label><button type="button" class="btn" data-act="sec+">+</button><output id="secV" style="min-width:3em;text-align:center;direction:ltr">${(v=>(Math.round(v)>0?'+':'')+Math.round(v))(CLK.manSec())}</output><button type="button" class="btn" data-act="sec-">−</button></div>
    <div class="f"><label>سرعة ساعة التلفزيون (ثانية باليوم)</label><button type="button" class="btn" data-act="rate+">+</button><output id="rateV" style="min-width:3em;text-align:center;direction:ltr">${(+S.rateFix||0)>0?'+':''}${+S.rateFix||0}</output><button type="button" class="btn" data-act="rate-">−</button></div>
    <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">«تعديل يدوي»: كل ضغطة تقدّم أو تأخّر الساعة ثانية فوراً — اضغط − إذا الشاشة متقدمة و+ إذا متأخرة. «سرعة الساعة»: إذا الشاشة تسبق كل يوم، حط كم ثانية تسبق (مثلاً +8) وتنحسب تلقائياً من لحظة الضبط. إذا وصلت الشاشة للإنترنت تضبط نفسها منه كل نص ساعة، وأي تعديل يدوي بعدها يمشي لين الضبط الجاي.</p>
 
@@ -2486,7 +2486,7 @@ $('set').addEventListener('click',e=>{
   if(b.dataset.act==='prepNow'){prepForce=Date.now()+S.cardDur*1000;cardShownIdx=-1;closeAll();tick();return}
   if(b.dataset.act==='clkSync'){ const ok=CLK.sync(true); const o=$('clkSt'); if(o) o.textContent=CLK.status(); (typeof toast==='function')&&toast(ok?'تم ضبط الوقت من الإنترنت':'ما قدرت أوصل للإنترنت'); return }
   if(b.dataset.act==='rate+'||b.dataset.act==='rate-'){ const r=Math.max(-60,Math.min(60,(+S.rateFix||0)+(b.dataset.act==='rate+'?1:-1))); CLK.setRate(r); save(); const o=$('rateV'); if(o) o.textContent=(r>0?'+':'')+r; const st=$('clkSt'); if(st) st.textContent=CLK.status(); tick(); return }
-  if(b.dataset.act==='sec+'||b.dataset.act==='sec-'){ CLK.nudge(b.dataset.act==='sec+'?1:-1); save(); const v=CLK.manSec(), o=$('secV'); if(o) o.textContent=(v>0?'+':'')+v.toFixed(1); const st=$('clkSt'); if(st) st.textContent=CLK.status(); for(const k in _w) delete _w[k]; tick(); return }
+  if(b.dataset.act==='sec+'||b.dataset.act==='sec-'){ CLK.nudge(b.dataset.act==='sec+'?1:-1); save(); const v=CLK.manSec(), o=$('secV'); if(o) o.textContent=(Math.round(v)>0?'+':'')+Math.round(v); const st=$('clkSt'); if(st) st.textContent=CLK.status(); for(const k in _w) delete _w[k]; tick(); return }
   if(b.dataset.act==='cardNow'){cardForce=Date.now()+S.cardDur*1000;cardShownIdx=-1;closeAll();tick();return}
   if(b.dataset.act==='drvShow'){ driveShow(); return }
   if(b.dataset.act==='adNew'){ adNew(); live(); adReopen('iAdName'); return }
@@ -2604,7 +2604,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1796991528';
+(function(){ if(window.ANDROID_TV) return; var V='1796995360';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
