@@ -47,6 +47,10 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #clock .s{font-size:96px;color:var(--sec);line-height:1;margin-bottom:22px;min-width:120px}
 #dates{height:150px;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:0 80px;color:var(--ink)}
 #dates .day{font-size:78px;font-weight:700}
+.cg{display:inline-block;vertical-align:middle;background:currentColor;-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}.cgt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#dates .day .cg{height:1.75em;width:3.7em;margin:-.3em 0}#dates .dl>div{align-items:center}#dates .dl .cg{height:1.3em;width:6em;margin:-.08em 0}#stage.cgon #dates .dl{gap:0}#stage.th-widget #dates .day .cg{height:1.15em;margin:-.1em 0}
+#stage.th-widget #dates .day .cg{background:linear-gradient(180deg,#fff,#c3c9d8)}
+#stage.th-rain #rnSide .rnbD .cg{height:1.9em;width:4em;margin:-.2em 0}#stage.th-rain .rnbG .cg{height:1.45em;width:4.2em;margin:0 .15em}
 #dates .dl{display:grid;gap:2px;font-size:50px;font-weight:700;white-space:nowrap}
 #dates .dl>div{display:grid;grid-template-columns:80px 360px 140px;text-align:center;direction:rtl}
 
@@ -1334,6 +1338,7 @@ function dayPlan(date){
 const p2=n=>String(n).padStart(2,'0');
 const fmtT=d=>{let h=d.getHours();if(S.h12){h=h%12||12}return p2(h)+':'+p2(d.getMinutes())};
 const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const CG=(dir,n,t)=>S.dateCal===false?t:`<i class="cg" style="--u:url(${dir}/${n}.png)"></i><b class="cgt">${t}</b>`;
 const GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function hijri(d){
@@ -1353,7 +1358,7 @@ function applyLook(){
   for(const t of Object.values(THEMES)) for(const k in t.v) if(!(k in th.v)) st.removeProperty('--'+k);
   sg.classList.add('th-'+(THEMES[S.theme]?S.theme:'classic')); (th.c||'').split(' ').filter(Boolean).forEach(c=>sg.classList.add(c));
   if(th.bgImg&&THEME_BG[th.bgImg]) st.setProperty('--bgImg',THEME_BG[th.bgImg]); else st.removeProperty('--bgImg');
-  [...sg.classList].forEach(c=>{ if(/^cf-/.test(c)) sg.classList.remove(c); }); if(S.cardFont&&S.cardFont!=='amiri') sg.classList.add('cf-'+S.cardFont);
+  [...sg.classList].forEach(c=>{ if(/^cf-/.test(c)) sg.classList.remove(c); }); if(S.cardFont&&S.cardFont!=='amiri') sg.classList.add('cf-'+S.cardFont); sg.classList.toggle('cgon',S.dateCal!==false);
   if(S.theme==='led'&&document.fonts) document.fonts.load("100px DSEG7").then(()=>{try{fixDigitWidth()}catch(e){}});
   $('stage').classList.toggle('land',S.orient==='l');
   { const src=S.orient==='l'?'adhkar-l.jpg':'adhkar.jpg'; document.querySelectorAll('#ovAdhImg img').forEach(im=>{ if(im.getAttribute('src')!==src) im.setAttribute('src',src); }); }
@@ -1491,8 +1496,9 @@ function rainTick(now,today,next){ const h=now.getHours()%12, m=now.getMinutes()
   const rot=(id,a)=>{ const e=document.getElementById(id); if(!e) return; a=Math.round(a*10)/10; if(e._a!==a){ e._a=a; e.style.transform='rotate('+a+'deg)'; } };
   rot('rnHh',h*30+m*.5); rot('rnHm',m*6+sec*.1); rot('rnHs',sec*6);
   const t1=fmtT(now), t2=':'+p2(sec); if($('rnT').textContent!==t1) $('rnT').textContent=t1; if($('rnTs').textContent!==t2) $('rnTs').textContent=t2;
-  const k=now.getDate()+'|'+($('hij')||{}).textContent; if(k!==_rnK){ _rnK=k; const tx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.textContent.trim()).join(' ')||e.textContent:''; };
-    $('rnDay').textContent=''; $('rnSd').textContent=tx('dayName'); $('rnDa').textContent=tx('hij')+' هـ'; $('rnDb').textContent=tx('greg')+' م'; }
+  const k=now.getDate()+'|'+($('hij')||{}).textContent+'|'+S.dateCal; if(k!==_rnK){ _rnK=k; const tx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.textContent.trim()).join(' ')||e.textContent:''; };
+    $('rnDay').textContent=''; const hx=id=>{ const e=$(id); return e?[...e.children].map(c=>c.innerHTML.trim()).join(' ')||e.innerHTML:''; };
+    $('rnSd').innerHTML=$('dayName').innerHTML; $('rnDa').innerHTML=hx('hij')+' هـ'; $('rnDb').innerHTML=hx('greg')+' م'; }
   /* one date box: Hijri and Gregorian take turns every 10 seconds */
   const g=$('rnG2'), alt=Math.floor(now.getTime()/10000)%2===1; if(g&&g.classList.contains('alt')!==alt) g.classList.toggle('alt',alt); }
 
@@ -1704,9 +1710,9 @@ function tick(){
   const today=planFor(now), tomorrow=planFor(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));
   // clock
   const hj=hijri(now);
-  H('hij',hj?`<span class="num">${hj.d}</span><span>${HM[hj.m-1]}</span><span class="num">${hj.y}</span>`:'');
-  H('greg',`<span class="num">${p2(now.getDate())}</span><span>${GM[now.getMonth()]}</span><span class="num">${now.getFullYear()}</span>`);
-  T('dayName',DAYS[now.getDay()]);
+  H('hij',hj?`<span class="num">${hj.d}</span><span>${CG('months',hj.m,HM[hj.m-1])}</span><span class="num">${hj.y}</span>`:'');
+  H('greg',`<span class="num">${p2(now.getDate())}</span><span>${CG('gmonths',now.getMonth()+1,GM[now.getMonth()])}</span><span class="num">${now.getFullYear()}</span>`);
+  H('dayName',CG('days',now.getDay(),DAYS[now.getDay()]));
   // state
   let state={mode:'normal'}, t=now.getTime();
   for(const x of today.list){
@@ -2488,6 +2494,7 @@ function buildSettings(){
    <div class="f"><label>مدة بقائها (ثانية)</label>${stepper('cardDur',15,90,5)}</div>
    <div class="f"><label>لا تظهر قبل الأذان بـ (دقائق)</label>${stepper('cardQuiet',0,15,1)}</div>
    <div class="f"><label>خط الأحاديث والتذكيرات</label>${cyc("iCardFont",[['amiri','أميري (الحالي)'],['amiriB','أميري عريض'],['naskh','نسخ عريض واضح'],['cairo','حديث عريض (القاهرة)']],S.cardFont||'amiri')}</div>
+   <div class="f"><label>أسماء الأيام والأشهر</label>${cyc("iDateCal",[['1','مخطوطة'],['0','نص عادي']],S.dateCal===false?'0':'1')}</div>
    <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">الآيات تبقى بخط المصحف. الخط العريض يصغر تلقائياً إذا النص طويل حتى ما يطلع عن إطار البطاقة.</p>
    <div class="f"><label>تجربة البطاقة الآن</label><button type="button" class="btn" data-act="cardNow">اعرض</button></div>`)+
   sec('إعلانات بالصور والفيديو',adSection())+
@@ -2625,6 +2632,7 @@ $('set').addEventListener('input',e=>{
   setField(t.id,t.value);
 });
 function setField(id,v){
+  if(id==='iDateCal'){ S.dateCal=v!=='0'; live(); return; }
   if(id==='iCardFont'){ S.cardFont=v; live(); try{ fitCard(); setTimeout(fitCard,400); }catch(e){} return; }
   if(/^iAd(On|Sel|Name|Act|Type|Full|Snd|Days|W_|P_)/.test(id) && adSetField(id,v)) return;
   const t={id:id,value:v};
