@@ -2460,7 +2460,7 @@ function awPlan(dur,pk){ const ten=(pk==='fajr'||pk==='maghrib'); const B=AW.map
 function awTick(state,t){ if(!_aw||_aw.bg!==(S.awBg||'paper')) awBuild(); const A=_aw; const dur=Math.max(60000,(state.e||t+1)-(state.s||t));
   const pk=state.x&&state.x.k; if(!A.plan||A.pk!==pk||A.dur!==dur){ A.plan=awPlan(dur,pk); A.pk=pk; A.dur=dur; A.cur=-1; A.its.forEach(e=>{ const c=e.querySelector('.tc'); if(c) c.hidden=!A.plan.ten; }); }
   const L=A.plan.L; let u=Math.max(0,(t-state.s)/1000), i=0; while(i<AW.length && u>=L[i]){ u-=L[i]; i++; }
-  const ov=$('ovAdhW'); if(i>=AW.length){ if(!ov.classList.contains('fin')){ ov.classList.add('fin'); A.cur=AW.length; A.its.forEach(e=>e.classList.remove('on','dn')); A.dots.forEach(d=>d.className='done'); $('awL').textContent='تقبّل الله منا ومنكم'; } return; }
+  const ov=$('ovAdhW'); if(i>=AW.length){ if(!ov.classList.contains('fin')){ ov.classList.add('fin'); A.cur=AW.length; A.its.forEach(e=>{ e.classList.remove('on','dn'); e._n=-1; e.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=e.querySelector('.qt'); if(q){ e._x=''; q.style.setProperty('--x','0px'); } }); A.dots.forEach(d=>d.className='done'); $('awL').textContent='تقبّل الله منا ومنكم'; } return; }
   ov.classList.remove('fin'); const p=Math.min(1,u/L[i]);
   if(i!==A.cur){ A.cur=i; A.its.forEach((e,j)=>{ if(e.classList.contains('on')!==(j===i)) e.classList.toggle('on',j===i); });
     A.dots.forEach((d,j)=>{ const c=j===i?'on':j<i?'done':''; if(d.className!==c) d.className=c; }); A.its.forEach((x,j)=>{ if(x.classList.contains('dn')!==(j<i)) x.classList.toggle('dn',j<i); }); $('awL').textContent=`الذكر ${i+1} من ${AW.length}`; A.its.forEach((x,j)=>{ if(j!==i){ x._n=-1; x.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=x.querySelector('.qt'); if(q){ x._x=''; q.style.setProperty('--x','0px'); } } }); requestAnimationFrame(awLayout); }
@@ -3357,7 +3357,7 @@ try{document.fonts.addEventListener('loadingdone',()=>fitName())}catch(e){}
   const f=(document.fonts&&document.fonts.ready)||Promise.resolve(); Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(go,go); setTimeout(go,4000); })();
 </script>
 <script>/* web: pick up new versions automatically (GitHub Pages caches ~10 min) */
-(function(){ if(window.ANDROID_TV) return; var V='1797448343';
+(function(){ if(window.ANDROID_TV) return; var V='1797448542';
  function chk(){ try{ fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var V='(\d+)'/); if(m&&(+m[1])>(+V)+60&&location.search.indexOf('v='+m[1])<0){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} }
  setTimeout(chk,8000); setInterval(chk,10*60000); document.addEventListener('visibilitychange',function(){ if(!document.hidden) chk(); });
 })();</script>
