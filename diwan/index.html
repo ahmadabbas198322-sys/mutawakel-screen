@@ -1448,7 +1448,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #ovAdhW .it.on .tp.go{border-color:#b79a6b;background:#fff;box-shadow:0 0 16px rgba(183,154,107,.45)}
 #ovAdhW .it.on .tp.dn{opacity:.55}
 #ovAdhW .tr{display:none!important}
-#stage.land #ovAdhW .wh{top:195px;bottom:70px;left:210px;right:250px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:50px;row-gap:.2em;align-content:center}
+#stage.land #ovAdhW .wh{top:195px;bottom:70px;left:210px;right:250px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,auto);column-gap:50px;row-gap:.2em;align-content:center}
 #stage.land #ovAdhW .it{margin:0;align-self:center}
 #ovAdhW .it{text-shadow:0 0 6px #f3f2ee,0 0 2px #f3f2ee}
 
@@ -1460,6 +1460,37 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #ovAdhW .tc{display:inline-block;margin-inline-start:.4em;padding:.02em .5em;border-radius:30px;border:2px solid #b79a6b;color:#8b6a3e;font-size:.75em;background:#fff;vertical-align:middle}
 #ovAdhW .it:not(.on) .tc{visibility:hidden}
 #ovAdhW.fin .it{color:#2e2b27!important}
+/* interactive adhkar: mushaf strips for آية الكرسي والمعوذات */
+#ovAdhW{--gold:#b79a6b;--onBg:rgba(255,253,247,.85);--inkQ:#2b2924}
+#ovAdhW .it.qr{display:flex;align-items:center;gap:.4em}
+#ovAdhW .ql{flex:none}
+#ovAdhW .qs{flex:1;min-width:0;overflow:hidden;white-space:nowrap;border-radius:.55em;border:2px solid var(--gold);height:1.55em;position:relative;background:var(--onBg)}
+#ovAdhW .qt{direction:rtl;unicode-bidi:bidi-override;position:absolute;right:.35em;top:50%;transform:translate(var(--x,0px),-50%);font-size:1.12em;font-weight:400;line-height:1;white-space:nowrap;color:var(--inkQ);text-shadow:none!important}
+#ovAdhW .it.on .w.lit{color:var(--lit,#8b6a3e)}
+/* interactive adhkar: picture backgrounds (green velvet / minaret / frame) */
+#ovAdhW.bgx{background:var(--bgImg) center/100% 100% no-repeat,var(--lbase)!important}
+#ovAdhW.bgx::before{content:"";position:absolute;inset:0;background:var(--veil,none);pointer-events:none}
+#ovAdhW.bgx .hd{top:var(--hdTop)}
+#ovAdhW.bgx .hd b{display:inline-block;position:relative;font:800 54px/1.2 'Tajawal',sans-serif;color:var(--title);text-shadow:var(--sh);padding:0 60px;background:none;border:0;box-shadow:none}
+#ovAdhW.bgx .hd b::before,#ovAdhW.bgx .hd b::after{content:"❁";position:absolute;top:50%;transform:translateY(-50%);font-size:40px;color:var(--gold)}
+#ovAdhW.bgx .hd b::before{right:6px}#ovAdhW.bgx .hd b::after{left:6px}
+#ovAdhW.bgx .hd small{display:block;margin-top:0;font:700 26px 'Tajawal',sans-serif;color:var(--sub);text-shadow:var(--sh)}
+#ovAdhW.bgx .wh{top:var(--whTop);bottom:var(--whBot);left:var(--whSide);right:var(--whSide);gap:0;justify-content:space-between}
+#ovAdhW.bgx .it,#ovAdhW.bgx .it.on,#ovAdhW.bgx .it.dn,#ovAdhW.bgx.fin .it{line-height:1.3;margin:0 0 .12em;padding:.06em .4em .14em;color:var(--ink)!important;text-shadow:var(--sh)}
+#ovAdhW.bgx .it.on{background:var(--onBg);box-shadow:0 0 0 3px var(--gold),0 10px 26px rgba(0,0,0,.25);color:var(--inkOn)!important}
+#ovAdhW.bgx .it .n{color:var(--gold)!important}
+#ovAdhW.bgx .it.on::after{background:var(--gold)}
+#ovAdhW.bgx .tp em{color:var(--gold)}
+#ovAdhW.bgx .it.on .tp.go{border-color:var(--gold);background:var(--tpBg);box-shadow:0 0 16px var(--tpGlow)}
+#ovAdhW.bgx .it.on .tp.dn{opacity:.6}
+#ovAdhW.bgx .tc{background:var(--onBg);border-color:var(--gold);color:var(--gold)}
+#ovAdhW.bgx .dots{display:none}
+#ovAdhW.bgx .qt{color:var(--inkQ)}
+#stage.land #ovAdhW.bgx{background:var(--bgImg) center/cover no-repeat,var(--lbase)!important}
+#stage.land #ovAdhW.bgx::before{background:var(--lveil)}
+#stage.land #ovAdhW.bgx .hd{top:26px}
+#stage.land #ovAdhW.bgx .wh{top:130px;bottom:30px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,auto);column-gap:40px;row-gap:.15em;align-content:space-between}
+
 
 .favs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.favs .btn[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
 
@@ -1479,6 +1510,14 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #ovAdhW .it,#ovAdhW .it.on{line-height:1.36!important;padding:.08em .45em .2em!important}
 #stage.land #ovAdhW .hd{top:22px}#stage.land #ovAdhW .hd b{font-size:48px;padding:6px 80px 10px}
 #stage.land #ovAdhW .wh{top:160px!important;bottom:50px!important;left:150px!important;right:210px!important;row-gap:.1em!important}
+/* picture backgrounds for the interactive adhkar override the paper frame above */
+#ovAdhW.bgx .hd{top:var(--hdTop)!important}
+#ovAdhW.bgx .hd b{font-size:54px!important;padding:0 60px!important}
+#ovAdhW.bgx .wh{top:var(--whTop)!important;bottom:var(--whBot)!important;left:var(--whSide)!important;right:var(--whSide)!important;gap:0!important}
+#ovAdhW.bgx .it,#ovAdhW.bgx .it.on{line-height:1.3!important;padding:.06em .4em .14em!important}
+#stage.land #ovAdhW.bgx .hd{top:26px!important}#stage.land #ovAdhW.bgx .hd b{font-size:46px!important}
+#stage.land #ovAdhW.bgx .wh{top:140px!important;bottom:30px!important;left:70px!important;right:70px!important;row-gap:.12em!important}
+
 
 /* performance: background and pattern on their own layers so per-second updates never repaint them */
 #stage::before{will-change:transform}
@@ -1636,7 +1675,7 @@ const DEF = {
  adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},
  iq:{fajr:25,dhuhr:20,asr:25,maghrib:10,isha:10}, jumuah:40,
  pray:{fajr:10,dhuhr:10,asr:10,maghrib:8,isha:10}, jumuahPray:15,
- fullIqama:false, zeroMin:1, blackOn:false, adhkar:true, adhkarMin:5, adhkarStyle:'img',
+ fullIqama:false, zeroMin:1, blackOn:false, adhkar:true, adhkarMin:5, adhkarStyle:'img', awBg:'paper',
  adhanNotify:false, adhanSound:true, adhanPr:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true}, adhanInApp:true, hijriAdj:0,
  tickSpeed:90,
  tickMode:'auto', tickDays:3, tickSrc:true,
@@ -2296,29 +2335,40 @@ function anTick(now){ if(!_an) anBuild(); const h=now.getHours()%12, m=now.getMi
 
 /* interactive post-prayer adhkar (wheel of light) — same order as the adhkar board */
 const AW=[
- {x:'أَسْتَغْفِرُ اللهَ … أَسْتَغْفِرُ اللهَ … أَسْتَغْفِرُ اللهَ',w:3,b:7},
- {x:'اللهم أنت السَّلَام ومنكَ السلَام، تباركتَ يا ذا الجلالِ والإكرامِ',w:3,b:7},
- {x:'لا إله إلّا الله وحده لا شريكَ له، لَه الملكُ وله الحمد وهو علَى كل شيء قدير، اللهمَّ لا مانع لما أعطيت، ولا معطي لِما منعت، ولا ينفعَ ذا الجدِّ منك الجد',w:6,b:16},
- {x:'اللهم أعنّي على ذكرك وشكرك، وحسن عبادتك',w:2.5,b:5},
- {x:'لا إله إلا الله وحده لا شريك له، لَه الملك وله الحمد وهو على كل شيء قدير',w:3.5,b:9},
- {x:'لا حول ولا قوة إلا بالله',w:2,b:4},
- {x:'لا إلَه إلا الله ولا نعبدَ إلا إياه، له النِّعمة وله الفضل وله الثناء الحسن',w:3.5,b:10},
- {x:'لا إله إلا الله مخلصين لَه الدين ولو كره الكافرون',w:2.5,b:6},
- {x:'لا إله إلا الله وحده لا شريك له، لَه الملك وله الحمد، يحيي ويميت، وهو على كل شيء قدير',n:'عشر مرات بعد صلاتي الفجر والمغرب',w:5,ten:1,b:9,b10:70},
- {tas:1,w:15,b:99},
- {x:'ثم تمام المائة: لا إله إلا الله وحده لا شريك له، لَه الملك، وله الحمد، وهو على كل شيء قدير',w:3.5,b:8},
- {x:'قراءة آية الكرسي (الله لا إله إلا هو الحي القيوم …)',w:5,b:45},
- {x:'قراءة سورة الإخلاص (قل هو الله أحد …) والمعوذتين (قل أعوذ بربّ الفلق …) (قل أعوذ بربّ الناس …)',w:6,b:35}];
+ {x:'أَسْتَغْفِرُ اللهَ … أَسْتَغْفِرُ اللهَ … أَسْتَغْفِرُ اللهَ',b:3},
+ {x:'اللهم أنت السَّلَام ومنكَ السلَام، تباركتَ يا ذا الجلالِ والإكرامِ',b:5},
+ {x:'لا إله إلّا الله وحده لا شريكَ له، لَه الملكُ وله الحمد وهو علَى كل شيء قدير، اللهمَّ لا مانع لما أعطيت، ولا معطي لِما منعت، ولا ينفعَ ذا الجدِّ منك الجد',b:15},
+ {x:'اللهم أعنّي على ذكرك وشكرك، وحسن عبادتك',b:5},
+ {x:'لا إله إلا الله وحده لا شريك له، لَه الملك وله الحمد وهو على كل شيء قدير',b:6},
+ {x:'لا حول ولا قوة إلا بالله',b:4},
+ {x:'لا إلَه إلا الله ولا نعبدَ إلا إياه، له النِّعمة وله الفضل وله الثناء الحسن',b:6},
+ {x:'لا إله إلا الله مخلصين لَه الدين ولو كره الكافرون',b:5},
+ {x:'لا إله إلا الله وحده لا شريك له، لَه الملك وله الحمد، يحيي ويميت، وهو على كل شيء قدير',n:'عشر مرات بعد صلاتي الفجر والمغرب',ten:1,b:8,b10:60},
+ {tas:1,b:75},
+ {x:'ثم تمام المائة: لا إله إلا الله وحده لا شريك له، لَه الملك، وله الحمد، وهو على كل شيء قدير',b:6},
+ {q:'kursi',f:'q04',lab:'آية الكرسي',b:15},
+ {q:'ikhlas',f:'q47',lab:'سورة الإخلاص',b:7},
+ {q:'falaq',f:'q47',lab:'سورة الفلق',b:8},
+ {q:'nas',f:'q47',lab:'سورة الناس',b:9}];
+/* mushaf glyphs (QCF4, Madinah mushaf) for the scrolling strips */
+const AWQ={"kursi": "                                                  ", "ikhlas": "                  ", "falaq": "                           ", "nas": "                         "};
+/* interactive adhkar backgrounds */
+const AWBG={
+ green:{bg:'bg/adhkarGreen.jpg',hdTop:'38px',whTop:'150px',whBot:'30px',whSide:'10px',title:'#f0d690',sub:'#e6d9b6',ink:'#fff6e2',inkOn:'#ffffff',lit:'#f6d77e',gold:'#e8c878',onBg:'rgba(6,28,22,.7)',tpBg:'rgba(232,200,120,.22)',tpGlow:'rgba(232,200,120,.5)',sh:'0 2px 6px rgba(0,0,0,.85)',lveil:'rgba(4,22,17,.35)',lbase:'#0c2a22'},
+ minaret:{bg:'bg/adhkarMinaret.jpg',hdTop:'150px',whTop:'260px',whBot:'40px',whSide:'14px',veil:'linear-gradient(90deg,rgba(250,243,228,0) 0%,rgba(250,243,228,0) 55%,rgba(250,243,228,.82) 80%,rgba(250,243,228,.82) 100%),linear-gradient(0deg,rgba(250,243,228,.8) 0%,rgba(250,243,228,0) 22%)',title:'#17505e',sub:'#6b5a3c',ink:'#2a2620',inkOn:'#141210',lit:'#a6792a',gold:'#b08a3e',onBg:'rgba(255,251,242,.9)',tpBg:'rgba(176,138,62,.15)',tpGlow:'rgba(176,138,62,.35)',sh:'0 0 10px rgba(255,250,238,.95),0 0 3px rgba(255,250,238,.9)',lveil:'rgba(250,243,228,.72)',lbase:'#f4ecdc'},
+ frame:{bg:'bg/adhkarFrame.jpg',hdTop:'345px',whTop:'450px',whBot:'340px',whSide:'64px',title:'#3f5e2a',sub:'#7a6a45',ink:'#25301c',inkOn:'#141a0f',lit:'#9a7a32',gold:'#a88a46',onBg:'rgba(255,255,255,.95)',tpBg:'rgba(168,138,70,.15)',tpGlow:'rgba(168,138,70,.35)',sh:'none',lveil:'rgba(255,255,255,.8)',lbase:'#f6f3ea'}};
+
 let _aw=null;
-function awBuild(){ const o=$('ovAdhW'); try{ o.style.setProperty('--paperBg',THEME_BG.paper); o.style.setProperty('--paperBgL',THEME_BG.paperL); }catch(e){} const words=s=>s.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+function awBuild(){ const o=$('ovAdhW'); try{ o.style.setProperty('--paperBg',THEME_BG.paper); o.style.setProperty('--paperBgL',THEME_BG.paperL); }catch(e){} awBg(o); const words=s=>s.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
   let beads=''; for(let i=0;i<33;i++){ const a=(i/33)*2*Math.PI-Math.PI/2; beads+=`<circle cx="${(320+290*Math.cos(a)).toFixed(1)}" cy="${(320+290*Math.sin(a)).toFixed(1)}" r="13"/>`; }
   let motes=''; for(let i=0;i<16;i++) motes+=`<i class="mote" style="left:${60+Math.random()*960|0}px;top:${900+Math.random()*900|0}px;animation-duration:${9+Math.random()*9|0}s;animation-delay:-${Math.random()*16|0}s"></i>`;
   o.innerHTML=`<div class="rays"></div><svg class="arch" viewBox="0 0 1080 1920" preserveAspectRatio="none"><path d="M60 1900 V560 C60 330 300 250 540 120 C780 250 1020 330 1020 560 V1900" fill="none" stroke="var(--aw)" stroke-width="3" opacity=".45"/><path d="M84 1900 V570 C84 350 316 272 540 148 C764 272 996 350 996 570 V1900" fill="none" stroke="var(--aw)" stroke-width="1.2" opacity=".28"/></svg>${motes}
    <div class="hd"><b>الأذكارُ بعدَ الصلاة</b><small id="awL"></small></div>
-   <div class="wh">${AW.map(d=>d.tas?`<div class="it tas"><div class="tl"><span class="tp">سبحان الله <em>٣٣</em></span><span class="tp">الحمد لله <em>٣٣</em></span><span class="tp">الله أكبر <em>٣٣</em></span></div><div class="tr" hidden><svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="290" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="2"/><g class="bd">${beads}</g></svg><div class="c"><b>0</b><span>سبحان الله</span><i></i></div></div></div>`:`<div class="it">${words(d.x)}${d.n?`<span class="n">${d.n}</span>`:''}${d.ten?'<span class="tc" hidden>١ / ١٠</span>':''}</div>`).join('')}</div>
+   <div class="wh">${AW.map(d=>d.q?`<div class="it qr"><span class="ql">${d.lab}</span><span class="qs"><span class="qt ${d.f}">${AWQ[d.q]}</span></span></div>`:d.tas?`<div class="it tas"><div class="tl"><span class="tp">سبحان الله <em>٣٣</em></span><span class="tp">الحمد لله <em>٣٣</em></span><span class="tp">الله أكبر <em>٣٣</em></span></div><div class="tr" hidden><svg viewBox="0 0 640 640"><circle cx="320" cy="320" r="290" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="2"/><g class="bd">${beads}</g></svg><div class="c"><b>0</b><span>سبحان الله</span><i></i></div></div></div>`:`<div class="it">${words(d.x)}${d.n?`<span class="n">${d.n}</span>`:''}${d.ten?'<span class="tc" hidden>١ / ١٠</span>':''}</div>`).join('')}</div>
    <div class="dots">${AW.map(()=>'<i></i>').join('')}</div>`;
-  _aw={cur:-1,its:[...o.querySelectorAll('.it')],dots:[...o.querySelectorAll('.dots i')],tot:AW.reduce((a,d)=>a+d.w,0)}; }
-function awFit(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) return; let fs=60; w.style.fontSize=fs+'px'; while((w.scrollHeight>w.clientHeight+2 || w.scrollWidth>w.clientWidth+2) && fs>18){ fs-=1; w.style.fontSize=fs+'px'; } }
+  _aw={cur:-1,its:[...o.querySelectorAll('.it')],dots:[...o.querySelectorAll('.dots i')],tot:AW.reduce((a,d)=>a+d.b,0),bg:S.awBg||'paper'}; }
+function awBg(o){ const k=S.awBg||'paper', t=AWBG[k]; o.classList.toggle('bgx',!!t); if(!t) return; o.style.setProperty('--bgImg',`url("${t.bg}")`); for(const a of ['veil','hdTop','whTop','whBot','whSide','title','sub','ink','inkOn','lit','gold','onBg','tpBg','tpGlow','sh','lveil','lbase']) o.style.setProperty('--'+a,t[a]||'none'); o.style.setProperty('--inkQ',t.inkOn); }
+function awFit(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) return; const bx=$('ovAdhW').classList.contains('bgx'); const dsp=w.style.display; if(bx&&S.orient!=='land') w.style.display='block'; let lo=18,hi=bx?90:60; while(hi-lo>.25){ const m=(lo+hi)/2; w.style.fontSize=m+'px'; if(w.scrollHeight>w.clientHeight+1||w.scrollWidth>w.clientWidth+1) hi=m; else lo=m; } w.style.fontSize=lo+'px'; w.style.display=dsp; }
 function awLayout(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) return; const key=S.orient+'|'+w.clientWidth+'x'+w.clientHeight;
   if(_aw._fit!==key){ _aw._fit=key; awFit(); return; }
   let fs=parseFloat(w.style.fontSize)||40; while((w.scrollHeight>w.clientHeight+2||w.scrollWidth>w.clientWidth+2)&&fs>18){ fs-=1; w.style.fontSize=fs+'px'; } return; const A=_aw, its=A.its, cur=A.cur, hOn=its[cur].offsetHeight;
@@ -2329,20 +2379,22 @@ function awLayout(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) retur
    then all are stretched or squeezed together to fit «مدة الأذكار». Never faster than half speed or slower than 1.25×:
    if the duration is longer, the list finishes early and «تقبّل الله» stays; if much shorter, the tail is squeezed evenly. */
 function awPlan(dur,pk){ const ten=(pk==='fajr'||pk==='maghrib'); const B=AW.map(d=>d.ten&&ten?d.b10:d.b);
-  const tot=B.reduce((a,b)=>a+b,0), cap=dur/1000*.96; const f=Math.min(1.25,cap/tot);
-  let L=B.map(x=>Math.max(3,x*f)); const s2=L.reduce((a,b)=>a+b,0); if(s2>cap) L=L.map(x=>x*cap/s2);
+  const tot=B.reduce((a,b)=>a+b,0), cap=dur/1000*.98; const f=Math.min(1,cap/tot);
+  const L=B.map(x=>x*f);
   return {L,ten,need:Math.ceil(tot/60)}; }
-function awTick(state,t){ if(!_aw) awBuild(); const A=_aw; const dur=Math.max(60000,(state.e||t+1)-(state.s||t));
+function awTick(state,t){ if(!_aw||_aw.bg!==(S.awBg||'paper')) awBuild(); const A=_aw; const dur=Math.max(60000,(state.e||t+1)-(state.s||t));
   const pk=state.x&&state.x.k; if(!A.plan||A.pk!==pk||A.dur!==dur){ A.plan=awPlan(dur,pk); A.pk=pk; A.dur=dur; A.cur=-1; A.its.forEach(e=>{ const c=e.querySelector('.tc'); if(c) c.hidden=!A.plan.ten; }); }
   const L=A.plan.L; let u=Math.max(0,(t-state.s)/1000), i=0; while(i<AW.length && u>=L[i]){ u-=L[i]; i++; }
   const ov=$('ovAdhW'); if(i>=AW.length){ if(!ov.classList.contains('fin')){ ov.classList.add('fin'); A.cur=AW.length; A.its.forEach(e=>e.classList.remove('on','dn')); A.dots.forEach(d=>d.className='done'); $('awL').textContent='تقبّل الله منا ومنكم'; } return; }
   ov.classList.remove('fin'); const p=Math.min(1,u/L[i]);
   if(i!==A.cur){ A.cur=i; A.its.forEach((e,j)=>{ if(e.classList.contains('on')!==(j===i)) e.classList.toggle('on',j===i); });
-    A.dots.forEach((d,j)=>{ const c=j===i?'on':j<i?'done':''; if(d.className!==c) d.className=c; }); A.its.forEach((x,j)=>{ if(x.classList.contains('dn')!==(j<i)) x.classList.toggle('dn',j<i); }); $('awL').textContent=`الذكر ${i+1} من ${AW.length}`; requestAnimationFrame(awLayout); }
+    A.dots.forEach((d,j)=>{ const c=j===i?'on':j<i?'done':''; if(d.className!==c) d.className=c; }); A.its.forEach((x,j)=>{ if(x.classList.contains('dn')!==(j<i)) x.classList.toggle('dn',j<i); }); $('awL').textContent=`الذكر ${i+1} من ${AW.length}`; A.its.forEach((x,j)=>{ if(j!==i){ x._n=-1; x.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=x.querySelector('.qt'); if(q){ x._x=''; q.style.setProperty('--x','0px'); } } }); requestAnimationFrame(awLayout); }
   const e=A.its[i];
   if(AW[i].tas){ const c=Math.min(99,Math.floor(p*101)), ph=Math.min(2,Math.floor(c/33)), k=c>=99?33:c-ph*33; e.querySelectorAll('.tp').forEach((t,j)=>{ t.classList.toggle('go',j===ph); t.classList.toggle('dn',j<ph); }); if(e._k!==k){ e._k=k; const em=e.querySelectorAll('.tp em')[ph]; if(em) em.textContent=k; e.querySelectorAll('.tp em').forEach((m,j)=>{ if(j!==ph) m.textContent='٣٣'; }); }
     if(e.querySelector('.tr').offsetParent) e.querySelectorAll('.bd circle').forEach((b,j)=>{ b.setAttribute('fill',j<k?'var(--aw)':'var(--ink)'); b.setAttribute('fill-opacity',j<k?1:.18); b.setAttribute('r',j===k-1?19:13); });
     e.querySelector('.c b').textContent=k; e.querySelector('.c span').textContent=['سبحان الله','الحمد لله','الله أكبر'][ph]; e.querySelector('.c i').textContent=`${['١','٢','٣'][ph]} من ٣`; }
+  else if(AW[i].q){ const qs=e.querySelector('.qs'), qt=e.querySelector('.qt'), pp=Math.max(0,Math.min(1,(p-.06)/.88)), d=Math.max(0,qt.offsetWidth-qs.clientWidth+20), x=(pp*d).toFixed(1)+'px'; if(e._x!==x){ e._x=x; qt.style.setProperty('--x',x); } }
+  else { const ws=e.querySelectorAll('.w'), n=Math.floor(p*ws.length+.0001); if(e._n!==n){ e._n=n; ws.forEach((w,j)=>w.classList.toggle('lit',j<n)); } }
   { const pr=p.toFixed(3); if(e._pr!==pr){ e._pr=pr; e.style.setProperty('--pr',pr); } } if(AW[i].ten&&A.plan.ten){ const n=Math.min(10,1+Math.floor(p*10)); const c=e.querySelector('.tc'); const tx=n.toLocaleString('ar-EG')+' / ١٠'; if(c&&c.textContent!==tx) c.textContent=tx; } }
 
 
@@ -3137,8 +3189,9 @@ function buildSettings(){
   sec('الأذكار بعد الصلاة',`
    <div class="f"><label>أذكار بعد الصلاة</label>${cyc("iAdh",[['1','نعم'],['0','لا']],S.adhkar?'1':'0')}</div>
    <div class="f"><label>شكل شاشة الأذكار</label>${cyc("iAdhS",[['img','لوحة الأذكار الثابتة'],['wheel','أذكار تفاعلية'],['txt','نص مختصر']],['txt','wheel'].includes(S.adhkarStyle)?S.adhkarStyle:'img')}</div>
+   <div class="f"><label>خلفية الأذكار التفاعلية</label>${cyc("iAwBg",[['paper','الورق الأبيض'],['green','المخمل الأخضر'],['minaret','المنارة'],['frame','الإطار والمصحف']],S.awBg||'paper')}</div>
    <div class="f"><label>مدة الأذكار (دقائق)</label>${stepper('adhkarMin',1,15,1)}</div>
-   <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">في «الأذكار التفاعلية» كل ذكر ياخذ وقت قراءته الطبيعي (التسبيح ٩٩ ≈ دقيقة ونص، آية الكرسي ≈ ٤٥ ثانية). المدة المناسبة ٥ دقائق (والفجر والمغرب فيها التهليل عشر مرات ≈ ٦ دقائق). لو المدة أقصر يسرّع الكل بالتساوي، ولو أطول تبقى «تقبّل الله» لين تخلص المدة.</p>`)+
+   <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">في «الأذكار التفاعلية» كل ذكر له وقت محدد (التسبيح والتحميد والتكبير ٢٥ ثانية لكل واحد، آية الكرسي ١٥ ثانية) والمجموع ≈ ٣ دقائق، والفجر والمغرب ≈ ٤ دقائق (التهليل عشر مرات دقيقة). المدة المناسبة ٥ دقائق؛ لو المدة أقصر يسرّع الكل بالتساوي، ولو أطول تبقى «تقبّل الله» لين تخلص المدة.</p>`)+
   sec('إعلانات العائلة والترحيب',`
    <div class="f col"><label for="iAnn">إعلانات (كل سطر إعلان — مثل: زواج فلان يوم الخميس)</label><textarea id="iAnn">${esc(S.ann||'')}</textarea></div>
    <div class="f"><label>رسالة الترحيب</label>${cyc("iWel",[['1','تشغيل'],['0','إيقاف']],S.welOn?'1':'0')}</div>
@@ -3338,7 +3391,7 @@ function setField(id,v){
   if(t.id==='iName')S.name=t.value; else if(t.id==='iFont')S.nameFont=t.value;
   else if(t.id==='iH12')S.h12=t.value==='1'; else if(t.id==='iSec')S.showSec=t.value==='1';
   else if(t.id==='iSun')S.showSun=t.value==='1'; else if(t.id==='iRot')S.rotate=+t.value;
-  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iTickL'){S.tickLite=t.value==='1'; setTimeout(()=>{try{buildTicker()}catch(e){}},50);} else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
+  else if(t.id==='iFull')S.fullIqama=t.value==='1'; else if(t.id==='iAdh')S.adhkar=t.value==='1'; else if(t.id==='iBlack')S.blackOn=t.value==='1'; else if(t.id==='iAdhS')S.adhkarStyle=t.value; else if(t.id==='iAwBg')S.awBg=t.value; else if(t.id==='iTickL'){S.tickLite=t.value==='1'; setTimeout(()=>{try{buildTicker()}catch(e){}},50);} else if(t.id==='iFavOn'){S.favOn=t.value==='1'; S.favStart=null; setTimeout(favMarks,0); setTimeout(()=>{try{favApply()}catch(e){}},50);} else if(t.id==='iFavD'){S.favDays=+t.value; S.favStart=null;}
   else if(t.id==='iAN')S.adhanNotify=t.value==='1'; else if(t.id==='iAS')S.adhanSound=t.value==='1'; else if(t.id==='iAI')S.adhanInApp=t.value==='1';
   else if(t.id.startsWith('iAP_'))S.adhanPr[t.id.slice(4)]=t.value==='1';
   else if(t.id==='iTick')S.ticker=t.value; else if(t.id==='iAnn')S.ann=t.value; else if(t.id==='iWelT')S.welText=t.value; else if(t.id==='iMode')S.nameMode=t.value;
