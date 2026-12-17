@@ -4,12 +4,12 @@
  *
  * التركيب (مرة واحدة):
  * 1) من ملف Google Sheets: الإضافات > Apps Script، والصق هذا الملف كاملاً مكان المحتوى.
- * 2) غيّر كلمة المرور في السطر التالي ثم شغّل الدالة setup مرة واحدة (زر ▶ Run) ووافق على الأذونات.
+ * 2) شغّل الدالة setup مرة واحدة (زر ▶ Run) ووافق على الأذونات.
  * 3) Deploy > New deployment > النوع Web app:
  *      Execute as: Me    —    Who has access: Anyone
  *    انسخ رابط Web app وضعه في js/config.js في الحقل api.
+ * 4) ادخل لوحة التحكم فوراً: أول كلمة مرور تُكتب هناك (6 أحرف فأكثر) تصبح كلمة المرور الدائمة.
  */
-const INITIAL_PASSWORD = 'غيّر-كلمة-المرور-هنا';
 
 const SHEET = 'items';
 const COLS = ['id', 'src', 'url', 'type', 'title', 'speaker', 'bab', 'series', 'topics', 'summary', 'featured', 'hidden', 'thumb', 'published', 'seconds', 'short', 'updated'];
@@ -21,7 +21,6 @@ function setup() {
   sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
   sh.setFrozenRows(1);
   sh.setRightToLeft(true);
-  PropertiesService.getScriptProperties().setProperty('ADMIN_PASSWORD', INITIAL_PASSWORD);
 }
 
 function sheet_() {
@@ -55,7 +54,13 @@ function doGet(e) {
 function doPost(e) {
   let body = {};
   try { body = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad request' }); }
-  const pass = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
+  const props = PropertiesService.getScriptProperties();
+  let pass = props.getProperty('ADMIN_PASSWORD');
+  if (!pass && body.action === 'check' && String(body.password || '').length >= 6) {
+    // first login sets the permanent password
+    props.setProperty('ADMIN_PASSWORD', String(body.password));
+    pass = String(body.password);
+  }
   if (!pass || body.password !== pass) { Utilities.sleep(800); return json_({ ok: false, error: 'كلمة المرور غير صحيحة' }); }
 
   const lock = LockService.getScriptLock();

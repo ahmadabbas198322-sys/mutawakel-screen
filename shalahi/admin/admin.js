@@ -16,7 +16,7 @@
       <ol style="margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px">
         <li>أنشئ ملف Google Sheets جديداً باسم «موقع الجامع».</li>
         <li>من القائمة: <b>الإضافات ← Apps Script</b>، والصق محتوى الملف <code>apps-script/Code.gs</code>.</li>
-        <li>اكتب كلمة المرور في السطر الأول، ثم شغّل الدالة <b>setup</b> ووافق على الأذونات.</li>
+        <li>شغّل الدالة <b>setup</b> ووافق على الأذونات.</li>
         <li><b>Deploy ← New deployment ← Web app</b>، واختر: Execute as: <b>Me</b> و Who has access: <b>Anyone</b>.</li>
         <li>انسخ رابط Web app وضعه في الملف <code>js/config.js</code> في الحقل <code>api</code>.</li>
       </ol></div></div></div>`;
@@ -25,7 +25,7 @@
   function login(err) {
     app.innerHTML = `<div class="layout"><div class="pane" style="max-width:440px;margin-inline:auto"><form class="panel" id="lf">
       <h1>تسجيل الدخول</h1>
-      <div class="f"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <p class="muted" style="margin:0;font-size:16px">أول دخول: الكلمة التي تكتبها (6 أحرف فأكثر) تصبح كلمة المرور الدائمة.</p><div class="f"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required></div>
       ${err ? `<p style="margin:0;color:#9B2C2C">${esc(err)}</p>` : ''}
       <button class="btn solid">دخول</button></form></div></div>`;
     document.getElementById('lf').addEventListener('submit', async (e) => {
