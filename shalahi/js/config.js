@@ -6,7 +6,7 @@ window.SITE = {
   instagram: 'https://www.instagram.com/alshalahi_masjd',
   maps: 'https://maps.app.goo.gl/7HAyoZwdK3omuSbM7',
   // رابط Google Apps Script بعد نشره (لوحة التحكم + الإضافات اليدوية). اتركه فارغاً حتى يُجهَّز.
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbzkqQ9NeYGHhDAE0ds7JWdcREg-iMhfCg-PtmVUMg_kzNngzE_XDLJF3Zo183RmsBrO/exec',
   // رابط إرسال الأسئلة الفقهية (واتساب أو نموذج). اتركه فارغاً لإخفاء الزر.
   askUrl: '',
 };
