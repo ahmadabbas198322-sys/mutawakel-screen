@@ -1526,7 +1526,7 @@ body{font-family:'Tajawal',system-ui,sans-serif;-webkit-font-smoothing:antialias
 #ovAdhW .it.qr{display:flex;align-items:center;gap:.4em}
 #ovAdhW .ql{flex:none}
 #ovAdhW .qs{flex:1;min-width:0;overflow:hidden;white-space:nowrap;border-radius:.55em;border:2px solid var(--gold);height:1.55em;position:relative;background:var(--onBg)}
-#ovAdhW .qt{direction:rtl;unicode-bidi:bidi-override;position:absolute;right:.35em;top:50%;transform:translate(var(--x,0px),-50%);font-size:1.12em;font-weight:400;line-height:1;white-space:nowrap;color:var(--inkQ);text-shadow:none!important}
+#ovAdhW .qt{will-change:transform;direction:rtl;unicode-bidi:bidi-override;position:absolute;right:.35em;top:50%;transform:translate(var(--x,0px),-50%);font-size:1.12em;font-weight:400;line-height:1;white-space:nowrap;color:var(--inkQ);text-shadow:none!important}
 #ovAdhW .it.on .w.lit{color:var(--lit,#8b6a3e)}
 /* interactive adhkar: picture backgrounds (green velvet / minaret / frame) */
 #ovAdhW.bgx{background:var(--bgImg) center/100% 100% no-repeat,var(--lbase)!important}
@@ -2562,22 +2562,38 @@ function awLayout(){ const w=document.querySelector('#ovAdhW .wh'); if(!w) retur
 /* each dhikr gets its natural reading time (b seconds; 99 tasbeehat ≈ a second each, آية الكرسي ≈ 45 s),
    then all are stretched or squeezed together to fit «مدة الأذكار». Never faster than half speed or slower than 1.25×:
    if the duration is longer, the list finishes early and «تقبّل الله» stays; if much shorter, the tail is squeezed evenly. */
-function awPlan(dur,pk){ const ten=(pk==='fajr'||pk==='maghrib'); const B=AW.map(d=>d.ten&&ten?d.b10:d.b);
+/* verses scroll at the ticker's own speed: each verse gets the time its width needs (hold 6% at each end) */
+function awQSec(A){ const sp=Math.max(30,S.tickSpeed||90); return AW.map((d,j)=>{ if(!d.q) return 0; const e=A.its[j], qs=e&&e.querySelector('.qs'), qt=e&&e.querySelector('.qt'); if(!qs||!qt) return 0;
+  const w=Math.max(0,qt.offsetWidth-qs.clientWidth+20); return w>0? Math.ceil(w/sp/.88) : 0; }); }
+function awPlan(dur,pk,qs){ const ten=(pk==='fajr'||pk==='maghrib'); const B=AW.map((d,j)=>Math.max(d.ten&&ten?d.b10:d.b,(qs&&qs[j])||0));
   const tot=B.reduce((a,b)=>a+b,0), cap=dur/1000*.98; const f=Math.min(1,cap/tot);
   const L=B.map(x=>x*f);
   return {L,ten,need:Math.ceil(tot/60)}; }
+/* verse line in the interactive adhkar: one continuous linear animation on the compositor (like the ticker),
+   instead of moving it a step on every 250 ms tick, which made the verse jump. Held still for the first and last 6%. */
+function awQStop(e){ if(e&&e._qa){ try{ e._qa.cancel(); }catch(x){} e._qa=null; } }
+function awQRun(e,durMs,atMs){ const qs=e.querySelector('.qs'), qt=e.querySelector('.qt'); if(!qs||!qt) return;
+  const d=Math.max(0,qt.offsetWidth-qs.clientWidth+20), rate=simAdh==='wheel'?5:1, key=d.toFixed(0)+'|'+Math.round(durMs);
+  let a=e._qa;
+  if(!a||e._qk!==key){ awQStop(e); if(!qt.animate){ qt.style.setProperty('--x',(Math.max(0,Math.min(1,(atMs/durMs-.06)/.88))*d).toFixed(1)+'px'); return; }
+    a=qt.animate([{transform:'translate(0px,-50%)',offset:0},{transform:'translate(0px,-50%)',offset:.06},{transform:`translate(${d.toFixed(1)}px,-50%)`,offset:.94},{transform:`translate(${d.toFixed(1)}px,-50%)`,offset:1}],
+      {duration:Math.max(1,durMs),easing:'linear',fill:'forwards'});
+    e._qa=a; e._qk=key; a.playbackRate=rate; a.currentTime=Math.min(durMs,atMs); return; }
+  if(a.playbackRate!==rate) a.playbackRate=rate;
+  const ct=a.currentTime||0; if(Math.abs(ct-atMs)>400*rate) a.currentTime=Math.min(durMs,atMs); }
 function awTick(state,t){ if(!_aw||_aw.bg!==(S.awBg||'paper')) awBuild(); const A=_aw; const dur=Math.max(60000,(state.e||t+1)-(state.s||t));
-  const pk=state.x&&state.x.k; if(!A.plan||A.pk!==pk||A.dur!==dur){ A.plan=awPlan(dur,pk); A.pk=pk; A.dur=dur; A.cur=-1; A.its.forEach(e=>{ const c=e.querySelector('.tc'); if(c) c.hidden=!A.plan.ten; }); }
+  const pk=state.x&&state.x.k; if(!A.qsec||A.qfit!==A._fit+'|'+S.tickSpeed){ A.qsec=awQSec(A); A.qfit=A._fit+'|'+S.tickSpeed; A.plan=null; }
+  if(!A.plan||A.pk!==pk||A.dur!==dur){ A.plan=awPlan(dur,pk,A.qsec); A.pk=pk; A.dur=dur; A.cur=-1; A.its.forEach(e=>{ const c=e.querySelector('.tc'); if(c) c.hidden=!A.plan.ten; }); }
   const L=A.plan.L; let u=Math.max(0,(t-state.s)/1000), i=0; while(i<AW.length && u>=L[i]){ u-=L[i]; i++; }
-  const ov=$('ovAdhW'); if(i>=AW.length){ if(!ov.classList.contains('fin')){ ov.classList.add('fin'); A.cur=AW.length; A.its.forEach(e=>{ e.classList.remove('on','dn'); e._n=-1; e.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=e.querySelector('.qt'); if(q){ e._x=''; q.style.setProperty('--x','0px'); } }); A.dots.forEach(d=>d.className='done'); $('awL').textContent='تقبّل الله منا ومنكم'; } return; }
+  const ov=$('ovAdhW'); if(i>=AW.length){ if(!ov.classList.contains('fin')){ ov.classList.add('fin'); A.cur=AW.length; A.its.forEach(e=>{ e.classList.remove('on','dn'); e._n=-1; e.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=e.querySelector('.qt'); if(q){ e._x=''; awQStop(e); q.style.setProperty('--x','0px'); } }); A.dots.forEach(d=>d.className='done'); $('awL').textContent='تقبّل الله منا ومنكم'; } return; }
   ov.classList.remove('fin'); const p=Math.min(1,u/L[i]);
   if(i!==A.cur){ A.cur=i; A.its.forEach((e,j)=>{ if(e.classList.contains('on')!==(j===i)) e.classList.toggle('on',j===i); });
-    A.dots.forEach((d,j)=>{ const c=j===i?'on':j<i?'done':''; if(d.className!==c) d.className=c; }); A.its.forEach((x,j)=>{ if(x.classList.contains('dn')!==(j<i)) x.classList.toggle('dn',j<i); }); $('awL').textContent=`الذكر ${i+1} من ${AW.length}`; A.its.forEach((x,j)=>{ if(j!==i){ x._n=-1; x.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=x.querySelector('.qt'); if(q){ x._x=''; q.style.setProperty('--x','0px'); } } }); requestAnimationFrame(awLayout); }
+    A.dots.forEach((d,j)=>{ const c=j===i?'on':j<i?'done':''; if(d.className!==c) d.className=c; }); A.its.forEach((x,j)=>{ if(x.classList.contains('dn')!==(j<i)) x.classList.toggle('dn',j<i); }); $('awL').textContent=`الذكر ${i+1} من ${AW.length}`; A.its.forEach((x,j)=>{ if(j!==i){ x._n=-1; x.querySelectorAll('.w.lit').forEach(w=>w.classList.remove('lit')); const q=x.querySelector('.qt'); if(q){ x._x=''; awQStop(x); q.style.setProperty('--x','0px'); } } }); requestAnimationFrame(awLayout); }
   const e=A.its[i];
   if(AW[i].tas){ const c=Math.min(99,Math.floor(p*101)), ph=Math.min(2,Math.floor(c/33)), k=c>=99?33:c-ph*33; e.querySelectorAll('.tp').forEach((t,j)=>{ t.classList.toggle('go',j===ph); t.classList.toggle('dn',j<ph); }); if(e._k!==k){ e._k=k; const em=e.querySelectorAll('.tp em')[ph]; if(em) em.textContent=k; e.querySelectorAll('.tp em').forEach((m,j)=>{ if(j!==ph) m.textContent='٣٣'; }); }
     if(e.querySelector('.tr').offsetParent) e.querySelectorAll('.bd circle').forEach((b,j)=>{ b.setAttribute('fill',j<k?'var(--aw)':'var(--ink)'); b.setAttribute('fill-opacity',j<k?1:.18); b.setAttribute('r',j===k-1?19:13); });
     e.querySelector('.c b').textContent=k; e.querySelector('.c span').textContent=['سبحان الله','الحمد لله','الله أكبر'][ph]; e.querySelector('.c i').textContent=`${['١','٢','٣'][ph]} من ٣`; }
-  else if(AW[i].q){ const qs=e.querySelector('.qs'), qt=e.querySelector('.qt'), pp=Math.max(0,Math.min(1,(p-.06)/.88)), d=Math.max(0,qt.offsetWidth-qs.clientWidth+20), x=(pp*d).toFixed(1)+'px'; if(e._x!==x){ e._x=x; qt.style.setProperty('--x',x); } }
+  else if(AW[i].q){ awQRun(e, L[i]*1000, u*1000); }
   else { const ws=e.querySelectorAll('.w'), n=Math.floor(p*ws.length+.0001); if(e._n!==n){ e._n=n; ws.forEach((w,j)=>w.classList.toggle('lit',j<n)); } }
   { const pr=p.toFixed(3); if(e._pr!==pr){ e._pr=pr; e.style.setProperty('--pr',pr); } } if(AW[i].ten&&A.plan.ten){ const n=Math.min(10,1+Math.floor(p*10)); const c=e.querySelector('.tc'); const tx=n.toLocaleString('ar-EG')+' / ١٠'; if(c&&c.textContent!==tx) c.textContent=tx; } }
 
@@ -3223,7 +3239,7 @@ function buildSettings(){
    <div class="f"><label>شكل شاشة الأذكار</label>${cyc("iAdhS",[['img','لوحة الأذكار الثابتة'],['wheel','أذكار تفاعلية'],['txt','نص مختصر']],['txt','wheel'].includes(S.adhkarStyle)?S.adhkarStyle:'img')}</div>
    <div class="f"><label>خلفية الأذكار التفاعلية</label>${cyc("iAwBg",[['paper','الورق الأبيض'],['green','المخمل الأخضر'],['minaret','المنارة'],['frame','الإطار والمصحف']],S.awBg||'paper')}</div>
    <div class="f"><label>مدة الأذكار (دقائق)</label>${stepper('adhkarMin',1,15,1)}</div>
-   <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">في «الأذكار التفاعلية» كل ذكر له وقت محدد (التسبيح والتحميد والتكبير ٢٥ ثانية لكل واحد، آية الكرسي ١٥ ثانية) والمجموع ≈ ٣ دقائق، والفجر والمغرب ≈ ٤ دقائق (التهليل عشر مرات دقيقة). المدة المناسبة ٥ دقائق؛ لو المدة أقصر يسرّع الكل بالتساوي، ولو أطول تبقى «تقبّل الله» لين تخلص المدة.</p>
+   <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">في «الأذكار التفاعلية» كل ذكر له وقت محدد (التسبيح والتحميد والتكبير ٢٥ ثانية لكل واحد، والآيات تمشي بسلاسة بنفس سرعة الشريط، فآية الكرسي ≈ ٣٥ ثانية) والمجموع ≈ ٣٫٥ دقائق، والفجر والمغرب ≈ ٤٫٥ دقائق (التهليل عشر مرات دقيقة). المدة المناسبة ٥ دقائق؛ لو المدة أقصر يسرّع الكل بالتساوي، ولو أطول تبقى «تقبّل الله» لين تخلص المدة.</p>
    <div class="f"><label>أذكار الصباح والمساء كبطاقات</label>${cyc("iDkC",[['1','نعم'],['0','لا']],S.dkCards?'1':'0')}</div>
    <div class="f"><label>تبدأ بعد أذكار الصلاة بـ (دقائق)</label>${stepper('dkDelay',0,30,1)}</div>
    <p class="note" style="opacity:.75;font-size:.8em;margin:.2em 0 .6em">أذكار الصباح بعد الفجر (وتتوقف عند الشروق)، وأذكار المساء بعد العصر. تظهر مكان الجدول بطاقة بعد بطاقة حتى تنتهي.</p>`)+
