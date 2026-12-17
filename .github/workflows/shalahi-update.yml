@@ -1,0 +1,26 @@
+name: تحديث موقع جامع سعد الشلاحي من يوتيوب
+on:
+  schedule:
+    - cron: '17 * * * *'   # كل ساعة
+  workflow_dispatch: {}     # تشغيل يدوي من تبويب Actions
+permissions:
+  contents: write
+concurrency:
+  group: shalahi-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: قراءة القناة وتحديث البيانات
+        run: node shalahi/scripts/update.js
+      - name: حفظ التغييرات
+        run: |
+          git config user.name "shalahi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shalahi/data
+          git diff --cached --quiet || (git commit -m "تحديث محتوى موقع الجامع" && git push)

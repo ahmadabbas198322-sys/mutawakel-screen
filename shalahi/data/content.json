@@ -1,0 +1,3339 @@
+{
+ "updated": "2026-12-17T20:58:35.458Z",
+ "playlists": [
+  {
+   "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
+   "title": "ملتقى (لتطمئن قلوبكم)",
+   "type": "multaqa",
+   "count": 8
+  },
+  {
+   "id": "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ",
+   "title": "دروس التفسير الرمضانية",
+   "type": "dars",
+   "count": 7
+  },
+  {
+   "id": "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG",
+   "title": "الملتقى الرمضاني 1447ه",
+   "type": "multaqa",
+   "count": 3
+  },
+  {
+   "id": "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb",
+   "title": "صلاة التراويح 1447 هـ",
+   "type": "tilawa",
+   "count": 25
+  },
+  {
+   "id": "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs",
+   "title": "سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "type": "dars",
+   "count": 2
+  },
+  {
+   "id": "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO",
+   "title": "ملتقى (التوحيد أولاً)",
+   "type": "multaqa",
+   "count": 19
+  },
+  {
+   "id": "PLx2oJf9bWa-szucvuSNapA287HlobvspT",
+   "title": "برنامج الكتاب الواحد (الأول)",
+   "type": "dars",
+   "count": 6
+  },
+  {
+   "id": "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26",
+   "title": "المجالس الفقهية",
+   "type": "majlis",
+   "count": 3
+  },
+  {
+   "id": "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-",
+   "title": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "type": "dars",
+   "count": 6
+  },
+  {
+   "id": "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT",
+   "title": "خطب الجمعة",
+   "type": "khutba",
+   "count": 34
+  }
+ ],
+ "items": [
+  {
+   "id": "es8YWo23sg0",
+   "src": "youtube",
+   "title": "التلازم الوثيق بين التوحيد والاتباع",
+   "rawTitle": "التلازم الوثيق بين التوحيد والاتباع / د. فيصل القلاف",
+   "speaker": "د. فيصل القلاف",
+   "seconds": 1281,
+   "short": false,
+   "published": "2026-12-15",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "rKm94HQguA8",
+   "src": "youtube",
+   "title": "الثابتون على الإيمان",
+   "rawTitle": "الثابتون على الإيمان / الشيخ د. لؤي الصمادي",
+   "speaker": "د. لؤي الصمادي",
+   "seconds": 1749,
+   "short": false,
+   "published": "2026-12-07",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "Y-8hNrH0lEk",
+   "src": "youtube",
+   "title": "خطبة الاستسقاء",
+   "rawTitle": "خطبة الاستسقاء . د.أحمد المتوكل",
+   "speaker": "د. أحمد المتوكل",
+   "seconds": 305,
+   "short": false,
+   "published": "2026-11-30",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "WBKukLSPRxE",
+   "src": "youtube",
+   "title": "كف عليك هذا",
+   "rawTitle": "كف عليك هذا. د. أحمد المتوكل",
+   "speaker": "د. أحمد المتوكل",
+   "seconds": 768,
+   "short": false,
+   "published": "2026-11-27",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "RGcytEImf8s",
+   "src": "youtube",
+   "title": "المعاملات المالية. أهم المسائل في المعاملات والبيوع المعاصرة",
+   "rawTitle": "المعاملات المالية. أهم المسائل في المعاملات والبيوع المعاصرة د. محمد ضاوي العصيمي",
+   "speaker": "د. محمد ضاوي العصيمي",
+   "seconds": 2864,
+   "short": false,
+   "published": "2026-11-24",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "المعاملات المالية"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "M4M-Gy0Jckk",
+   "src": "youtube",
+   "title": "الاستعجال في الطلاق",
+   "rawTitle": "الاستعجال في الطلاق د علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 79,
+   "short": true,
+   "published": "2026-11-24",
+   "type": "fatwa",
+   "bab": "الطلاق",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "tZAnfY-Pspo",
+   "src": "youtube",
+   "title": "العجلة أم الندامات",
+   "rawTitle": "العجلة أم الندامات . د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 662,
+   "short": false,
+   "published": "2026-11-21",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "bAr-pCdhG4A",
+   "src": "youtube",
+   "title": "حكم إبرة النضارة",
+   "rawTitle": "حكم إبرة النضارة. د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 50,
+   "short": true,
+   "published": "2026-11-18",
+   "type": "fatwa",
+   "bab": "اللباس والزينة",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "gQm3lLaI5eU",
+   "src": "youtube",
+   "title": "أهم المسائل في المواريث والوصايا",
+   "rawTitle": "أهم المسائل في المواريث والوصايا الشيخ د. عادل المطيرات",
+   "speaker": "د. عادل المطيرات",
+   "seconds": 1872,
+   "short": false,
+   "published": "2026-11-17",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "o3s18YdGMjw",
+   "src": "youtube",
+   "title": "خير يوم طلعت فيه الشمس",
+   "rawTitle": "خير يوم طلعت فيه الشمس د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 541,
+   "short": false,
+   "published": "2026-11-15",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "iWDrz6GXwBY",
+   "src": "youtube",
+   "title": "أحكام الطلاق الخمسة",
+   "rawTitle": "أحكام الطلاق الخمسة. د. مطلق الجاسر",
+   "speaker": "د. مطلق الجاسر",
+   "seconds": 134,
+   "short": true,
+   "published": "2026-11-13",
+   "type": "fatwa",
+   "bab": "الطلاق",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "eAdz61n8QxM",
+   "src": "youtube",
+   "title": "صلاة المغرب القارئ احمد المتوكل",
+   "rawTitle": "صلاة المغرب القارئ احمد المتوكل",
+   "speaker": "القارئ احمد المتوكل",
+   "seconds": 90,
+   "short": true,
+   "published": "2026-11-11",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "xKUKgZOzuHc",
+   "src": "youtube",
+   "title": "الطلاق الجاسر",
+   "rawTitle": "الطلاق الجاسر",
+   "speaker": "",
+   "seconds": 1569,
+   "short": false,
+   "published": "2026-11-10",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "sSjVY97V6p4",
+   "src": "youtube",
+   "title": "أـهزأ بالدعاء وتزدريه؟!",
+   "rawTitle": "أـهزأ بالدعاء وتزدريه؟!",
+   "speaker": "",
+   "seconds": 80,
+   "short": true,
+   "published": "2026-11-10",
+   "type": "fatwa",
+   "bab": "",
+   "topics": [
+    "الدعاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "DKtTH5AsdEY",
+   "src": "youtube",
+   "title": "الدعاء هو العبادة",
+   "rawTitle": "الدعاء هو العبادة/ د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 896,
+   "short": false,
+   "published": "2026-11-06",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الدعاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "-2UMe64_btk",
+   "src": "youtube",
+   "title": "الميثاق الغليظ (الزواج)، مسائل يكثر السؤال عنها",
+   "rawTitle": "الميثاق الغليظ (الزواج)، مسائل يكثر السؤال عنها. د. فرحان عبيد الشمري",
+   "speaker": "د. فرحان عبيد الشمري",
+   "seconds": 2312,
+   "short": false,
+   "published": "2026-11-03",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "twJEk9hjZ7M",
+   "src": "youtube",
+   "title": "لقد كان لسبإ في مسكنهم آية",
+   "rawTitle": "لقد كان لسبإ في مسكنهم آية. د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 726,
+   "short": false,
+   "published": "2026-10-30",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "YYhSNjfAeXQ",
+   "src": "youtube",
+   "title": "موضوعية أحكام الشريعة، و اتزان علماء الفقه الإسلامي",
+   "rawTitle": "موضوعية أحكام الشريعة، و اتزان علماء الفقه الإسلامي. فضيلة الشيخ عبدالله العوضي",
+   "speaker": "الشيخ عبدالله العوضي",
+   "seconds": 2721,
+   "short": false,
+   "published": "2026-10-27",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "76Ax29s5BMg",
+   "src": "youtube",
+   "title": "لماذا الرجال قوامون على النساء ؟",
+   "rawTitle": "لماذا الرجال قوامون على النساء ؟ د. مساعد الجمهور",
+   "speaker": "د. مساعد الجمهور",
+   "seconds": 134,
+   "short": true,
+   "published": "2026-10-27",
+   "type": "fatwa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "3oOdbrq5vXg",
+   "src": "youtube",
+   "title": "الوقت رأس مال الإنسان وتجارته مع الرحمن",
+   "rawTitle": "الوقت رأس مال الإنسان وتجارته مع الرحمن/ د. أحمد المتوكل",
+   "speaker": "د. أحمد المتوكل",
+   "seconds": 854,
+   "short": false,
+   "published": "2026-10-23",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الرقائق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "xF5W9n2H_lE",
+   "src": "youtube",
+   "title": "المساواة الجنسين من منظور الشرع",
+   "rawTitle": "المساواة الجنسين من منظور الشرع فضيلة الشيخ د. مساعد راشد الجمهور",
+   "speaker": "د. مساعد راشد الجمهور",
+   "seconds": 2050,
+   "short": false,
+   "published": "2026-10-19",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "j1AxY6WxdmE",
+   "src": "youtube",
+   "title": "وحدة المصير وحرمة الاعتداء",
+   "rawTitle": "وحدة المصير وحرمة الاعتداء، د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 648,
+   "short": false,
+   "published": "2026-10-17",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "J9kP2a-zEWU",
+   "src": "youtube",
+   "title": "حقوق المرأة بين الإفراط والتفريط",
+   "rawTitle": "حقوق المرأة بين الإفراط والتفريط . د. عثمان الشعلان",
+   "speaker": "د. عثمان الشعلان",
+   "seconds": 2317,
+   "short": false,
+   "published": "2026-10-13",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "2_2Qrt_mCFQ",
+   "src": "youtube",
+   "title": "معنى حديث تنكح المرأة لأربع خصال",
+   "rawTitle": "معنى حديث تنكح المرأة لأربع خصال",
+   "speaker": "",
+   "seconds": 48,
+   "short": true,
+   "published": "2026-10-13",
+   "type": "fatwa",
+   "bab": "النكاح",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "au9zg1B8Lsg",
+   "src": "youtube",
+   "title": "مداخل الشيطان. وطرق الوقاية منها",
+   "rawTitle": "مداخل الشيطان. وطرق الوقاية منها, الشيخ د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 725,
+   "short": false,
+   "published": "2026-10-09",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "48Q16gRPrw8",
+   "src": "youtube",
+   "title": "وهل يلعن الرجل والديه؟",
+   "rawTitle": "وهل يلعن الرجل والديه؟",
+   "speaker": "",
+   "seconds": 90,
+   "short": true,
+   "published": "2026-10-09",
+   "type": "fatwa",
+   "bab": "",
+   "topics": [
+    "بر الوالدين",
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "KNs0MaFp6Us",
+   "src": "youtube",
+   "title": "حفلات الطلاق",
+   "rawTitle": "حفلات الطلاق",
+   "speaker": "",
+   "seconds": 78,
+   "short": true,
+   "published": "2026-10-07",
+   "type": "fatwa",
+   "bab": "الطلاق",
+   "topics": [
+    "المناسبات والبدع"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "yD5UVwhxPlA",
+   "src": "youtube",
+   "title": "هوس الاحتفالات",
+   "rawTitle": "هوس الاحتفالات",
+   "speaker": "",
+   "seconds": 65,
+   "short": true,
+   "published": "2026-10-06",
+   "type": "clip",
+   "bab": "",
+   "topics": [
+    "المناسبات والبدع"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "CtScv9-hBY0",
+   "src": "youtube",
+   "title": "اللعانون لا يكونون شفعاء ولا شهداء يوم القيامة",
+   "rawTitle": "اللعانون لا يكونون شفعاء ولا شهداء يوم القيامة. الشيخ د علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 685,
+   "short": false,
+   "published": "2026-10-03",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "pai677GC3KQ",
+   "src": "youtube",
+   "title": "التربية النبوية للأبناء . لماذا وكيف؟",
+   "rawTitle": "التربية النبوية للأبناء . لماذا وكيف؟ الشيخ د. مالك السندي",
+   "speaker": "د. مالك السندي",
+   "seconds": 1283,
+   "short": false,
+   "published": "2026-09-28",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "S52pGGJWe14",
+   "src": "youtube",
+   "title": "حاسبوا أنفسكم",
+   "rawTitle": "حاسبوا أنفسكم . الشيخ د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 607,
+   "short": false,
+   "published": "2026-09-26",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الرقائق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "iMeaIWCZWnY",
+   "src": "youtube",
+   "title": "أبناؤنا و الهواتف الذكية بين الاستثمار والمراقبة",
+   "rawTitle": "أبناؤنا و الهواتف الذكية بين الاستثمار والمراقبة، الشيخ د. عبدالله عجيل العازمي",
+   "speaker": "د. عبدالله عجيل العازمي",
+   "seconds": 981,
+   "short": false,
+   "published": "2026-09-22",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الأسرة",
+    "الشباب"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "Ssz_Yc5AAo4",
+   "src": "youtube",
+   "title": "عادات دخيلة على الزواج والطلاق",
+   "rawTitle": "عادات دخيلة على الزواج والطلاق/ الشيخ د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 702,
+   "short": false,
+   "published": "2026-09-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "SvBiC1JjZYo",
+   "src": "youtube",
+   "title": "الأحكام الفقهية المتعلقة بالمولود",
+   "rawTitle": "الأحكام الفقهية المتعلقة بالمولود. الشيخ خالد راعي الفحماء",
+   "speaker": "الشيخ خالد راعي الفحماء",
+   "seconds": 1631,
+   "short": false,
+   "published": "2026-09-15",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "GSFxy-asCPM",
+   "src": "youtube",
+   "title": "أبناؤنا أمانة. كيف نلقى الله بها؟",
+   "rawTitle": "أبناؤنا أمانة. كيف نلقى الله بها؟",
+   "speaker": "",
+   "seconds": 701,
+   "short": false,
+   "published": "2026-09-12",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "Zfab-c5MCcM",
+   "src": "youtube",
+   "title": "غرس العقيدة في الأبناء",
+   "rawTitle": "غرس العقيدة في الأبناء/ فضيلة الشيخ د. ماجد الدوسري",
+   "speaker": "د. ماجد الدوسري",
+   "seconds": 734,
+   "short": false,
+   "published": "2026-09-08",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الأسرة",
+    "العقيدة والتوحيد"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "bLu62JOU2cU",
+   "src": "youtube",
+   "title": "التحذير من التشاؤم",
+   "rawTitle": "التحذير من التشاؤم - 4/9/2026 - د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 574,
+   "short": false,
+   "published": "2026-09-05",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "wYIanIXpkL4",
+   "src": "youtube",
+   "title": "عرش الرحمن",
+   "rawTitle": "عرش الرحمن | الدكتور علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 667,
+   "short": false,
+   "published": "2026-06-24",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "RDseIq9QICU",
+   "src": "youtube",
+   "title": "فضل احترام الآخرين",
+   "rawTitle": "فضل احترام الآخرين | فضيلة الشيخ الدكتور علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 705,
+   "short": false,
+   "published": "2026-06-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "8brJn99zpYw",
+   "src": "youtube",
+   "title": "العشر الأول من ذي الحجة",
+   "rawTitle": "العشر الأول من ذي الحجة | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 528,
+   "short": false,
+   "published": "2026-05-20",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الحج"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "efWUmK_Aa4A",
+   "src": "youtube",
+   "title": "التعليق على كتاب (من أحكام الحج والعمرة",
+   "rawTitle": "التعليق على كتاب (من أحكام الحج والعمرة - مسائل يكثر السؤال عنها) | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 7841,
+   "short": false,
+   "published": "2026-05-18",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الحج"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "hWrYotWCjCc",
+   "src": "youtube",
+   "title": "وأتموا الحج والعمرة لله",
+   "rawTitle": "وأتموا الحج والعمرة لله | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 581,
+   "short": false,
+   "published": "2026-05-17",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الحج"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "IFEZhZ5tb74",
+   "src": "youtube",
+   "title": "أسباب رفع البلاء",
+   "rawTitle": "أسباب رفع البلاء | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 754,
+   "short": false,
+   "published": "2026-05-07",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "cyUq6cwOFvY",
+   "src": "youtube",
+   "title": "{ومن يتوكل على الله فهو حسبه}",
+   "rawTitle": "{ومن يتوكل على الله فهو حسبه} | د.محمد فرحان العتيبي",
+   "speaker": "د. محمد فرحان العتيبي",
+   "seconds": 878,
+   "short": false,
+   "published": "2026-04-30",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "6XODqw7Wgck",
+   "src": "youtube",
+   "title": "سلوك المسلم الاقتصادي وقت الأزمات",
+   "rawTitle": "سلوك المسلم الاقتصادي وقت الأزمات | فضيلة الشيخ د.مساعد الجمهور",
+   "speaker": "د. مساعد الجمهور",
+   "seconds": 1888,
+   "short": false,
+   "published": "2026-04-23",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء",
+    "المعاملات المالية"
+   ],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "MhoGSzUneu0",
+   "src": "youtube",
+   "title": "فتن آخر الزمان وضوابط تنزيل الأحاديث على الوقائع",
+   "rawTitle": "فتن آخر الزمان وضوابط تنزيل الأحاديث على الوقائع | فضيلة الشيخ د.أحمد المطيري",
+   "speaker": "د. أحمد المطيري",
+   "seconds": 1104,
+   "short": false,
+   "published": "2026-04-20",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "lcicpt9UjjE",
+   "src": "youtube",
+   "title": "الدعاء سلاح المؤمن",
+   "rawTitle": "الدعاء سلاح المؤمن | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 617,
+   "short": false,
+   "published": "2026-04-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الدعاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "knJNTELevPI",
+   "src": "youtube",
+   "title": "{واستعينوا بالصبر والصلاة}",
+   "rawTitle": "{واستعينوا بالصبر والصلاة} | فضيلة الشيخ محمد الحربي",
+   "speaker": "الشيخ محمد الحربي",
+   "seconds": 846,
+   "short": false,
+   "published": "2026-04-18",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الصلاة",
+    "الثبات والابتلاء"
+   ],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "GPyNgbYc2bU",
+   "src": "youtube",
+   "title": "العناية بالحصون الشرعية لاطمئنان النفوس",
+   "rawTitle": "العناية بالحصون الشرعية لاطمئنان النفوس | فضيلة الشيخ د.محمد هشام طاهري",
+   "speaker": "د. محمد هشام طاهري",
+   "seconds": 1481,
+   "short": false,
+   "published": "2026-04-14",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "yacvIsQV5ek",
+   "src": "youtube",
+   "title": "فضل الرباط والمرابطين",
+   "rawTitle": "فضل الرباط والمرابطين | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 666,
+   "short": false,
+   "published": "2026-04-11",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "المعاملات المالية"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "-raOE8e3R8Q",
+   "src": "youtube",
+   "title": "الولاء والبراء وأثره في عزة المسلمين",
+   "rawTitle": "الولاء والبراء وأثره في عزة المسلمين | فضيلة الشيخ خالد القحطاني",
+   "speaker": "الشيخ خالد القحطاني",
+   "seconds": 1869,
+   "short": false,
+   "published": "2026-04-10",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "NXHhTSYmWE8",
+   "src": "youtube",
+   "title": "الابتلاءات أقدار وأحكام",
+   "rawTitle": "الابتلاءات أقدار وأحكام | فضيلة الشيخ عبدالله العوضي",
+   "speaker": "الشيخ عبدالله العوضي",
+   "seconds": 1443,
+   "short": false,
+   "published": "2026-04-06",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "vvA2C6t5yUc",
+   "src": "youtube",
+   "title": "أثر العقيدة الصحيحة في الثبات عن الأزمات",
+   "rawTitle": "أثر العقيدة الصحيحة في الثبات عن الأزمات | فضيلة الشيخ د.لؤي غالب الصمادي",
+   "speaker": "د. لؤي غالب الصمادي",
+   "seconds": 1098,
+   "short": false,
+   "published": "2026-04-03",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد",
+    "الثبات والابتلاء"
+   ],
+   "series": "ملتقى (لتطمئن قلوبكم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
+  },
+  {
+   "id": "93S6xotTpAY",
+   "src": "youtube",
+   "title": "الثبات في زمن التقلبات",
+   "rawTitle": "الثبات في زمن التقلبات | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 673,
+   "short": false,
+   "published": "2026-03-27",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "WtZOhbj1AoQ",
+   "src": "youtube",
+   "title": "خطبة العيد: يوم الجائزة",
+   "rawTitle": "خطبة العيد بعنوان يوم الجائزة | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 598,
+   "short": false,
+   "published": "2026-03-24",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "saR_ZgECCfo",
+   "src": "youtube",
+   "title": "تفسير سورة الأعراف كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة الأعراف كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 13103,
+   "short": false,
+   "published": "2026-03-24",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "emOzKrw6UVs",
+   "src": "youtube",
+   "title": "تفسير سورة الأنفال كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة الأنفال كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 5173,
+   "short": false,
+   "published": "2026-03-24",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "luN2drppmFE",
+   "src": "youtube",
+   "title": "سورة ابراهيم كاملةً",
+   "rawTitle": "سورة ابراهيم كاملةً | الشيخ د.علي الوسمي | صلاة القيام 1447 هـ",
+   "speaker": "د. علي الوسمي",
+   "seconds": 997,
+   "short": false,
+   "published": "2026-03-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "5PWAGpm3Ymg",
+   "src": "youtube",
+   "title": "سورة النور كاملةً",
+   "rawTitle": "سورة النور كاملةً| الشيخ د.علي الوسمي | صلاة القيام 1447 هـ",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1548,
+   "short": false,
+   "published": "2026-03-16",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "U6QGKbR0Tu8",
+   "src": "youtube",
+   "title": "سورة يوسف كاملةً",
+   "rawTitle": "سورة يوسف كاملةً| الشيخ د.علي الوسمي | صلاة القيام 1447 هـ",
+   "speaker": "د. علي الوسمي",
+   "seconds": 2066,
+   "short": false,
+   "published": "2026-03-16",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "OKAF4eX4RQI",
+   "src": "youtube",
+   "title": "ما تيسر من سورة ق",
+   "rawTitle": "ما تيسر من سورة ق | القارئ سالم العنزي | صلاة القيام 1447 هـ",
+   "speaker": "القارئ سالم العنزي",
+   "seconds": 698,
+   "short": false,
+   "published": "2026-03-14",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "N0HamePM90U",
+   "src": "youtube",
+   "title": "ما تيسر من سورة الإسراء",
+   "rawTitle": "ما تيسر من سورة الإسراء| القارئ سلطان الصرام | صلاة القيام 1447 هـ",
+   "speaker": "القارئ سلطان الصرام",
+   "seconds": 316,
+   "short": false,
+   "published": "2026-03-14",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "YswfAcWIFJM",
+   "src": "youtube",
+   "title": "معية الله : أسبابها وثمراتها",
+   "rawTitle": "معية الله : أسبابها وثمراتها | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 724,
+   "short": false,
+   "published": "2026-03-14",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "uZEi51-KaBw",
+   "src": "youtube",
+   "title": "تفسير سورة الانعام كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة الانعام كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 10005,
+   "short": false,
+   "published": "2026-03-14",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "5p4W-2jBpJE",
+   "src": "youtube",
+   "title": "تفسير سورة المائدة كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة المائدة كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 10263,
+   "short": false,
+   "published": "2026-03-14",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "F4OtLwaML50",
+   "src": "youtube",
+   "title": "تفسير سورة النساء كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة النساء كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 12326,
+   "short": false,
+   "published": "2026-03-09",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "BPxWZgnBCJk",
+   "src": "youtube",
+   "title": "ما تيسر من سورة سبأ",
+   "rawTitle": "ما تيسر من سورة سبأ | القارئ عبدالله السعدي | صلاة التراويح (ليلة 10 رمضان 1447ه)",
+   "speaker": "القارئ عبدالله السعدي",
+   "seconds": 607,
+   "short": false,
+   "published": "2026-03-04",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "rXOKYkJ9vdA",
+   "src": "youtube",
+   "title": "دعاء القارئ عبدالله السعدي",
+   "rawTitle": "دعاء القارئ عبدالله السعدي | صلاة التراويح (ليلة 10 رمضان 1447ه)",
+   "speaker": "القارئ عبدالله السعدي",
+   "seconds": 320,
+   "short": false,
+   "published": "2026-03-04",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "F_0CkKvGaXc",
+   "src": "youtube",
+   "title": "ما تيسر من سورة الأحزاب",
+   "rawTitle": "ما تيسر من سورة الأحزاب | القارئ عبدالله السعدي | (ليلة 10 رمضان 1447ه)",
+   "speaker": "القارئ عبدالله السعدي",
+   "seconds": 415,
+   "short": false,
+   "published": "2026-03-04",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "9Tuyw0casqE",
+   "src": "youtube",
+   "title": "تفسير سورة آل عمران كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة آل عمران كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 13112,
+   "short": false,
+   "published": "2026-03-01",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "QxF1MVsUVks",
+   "src": "youtube",
+   "title": "تفسير سورة البقرة كاملةً من كتاب المختصر في التفسير",
+   "rawTitle": "تفسير سورة البقرة كاملةً من كتاب المختصر في التفسير | الشيخ د.علي الوسمي | الدروس الرمضانية",
+   "speaker": "د. علي الوسمي",
+   "seconds": 19941,
+   "short": false,
+   "published": "2026-02-28",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "دروس التفسير الرمضانية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
+   ]
+  },
+  {
+   "id": "4Za3_0dr9vw",
+   "src": "youtube",
+   "title": "أحكام الوتر",
+   "rawTitle": "أحكام الوتر | الشيخ أسامة الشطي",
+   "speaker": "الشيخ أسامة الشطي",
+   "seconds": 1099,
+   "short": false,
+   "published": "2026-02-28",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "الملتقى الرمضاني 1447ه",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
+   ]
+  },
+  {
+   "id": "K4557GH7xzk",
+   "src": "youtube",
+   "title": "الزكاة تزكية و الطهارة",
+   "rawTitle": "الزكاة تزكية و الطهارة | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 640,
+   "short": false,
+   "published": "2026-02-28",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الزكاة والصدقة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "x3GXvW4PAco",
+   "src": "youtube",
+   "title": "ما تيسر من سورة ق",
+   "rawTitle": "ما تيسر من سورة ق | القارئ ناصر خلف العنزي | صلاة التراويح (ليلة 9 رمضان 1447ه)",
+   "speaker": "القارئ ناصر خلف",
+   "seconds": 619,
+   "short": false,
+   "published": "2026-02-25",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "SgHLxxb8Jek",
+   "src": "youtube",
+   "title": "ما تيسر من سورة طه",
+   "rawTitle": "ما تيسر من سورة طه| القارئ أحمد المتوكل |صلاة التراويح (ليلة 8 رمضان 1447ه)",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 564,
+   "short": false,
+   "published": "2026-02-24",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "HlIHS7Cnfyw",
+   "src": "youtube",
+   "title": "عبادة السلف في رمضان",
+   "rawTitle": "عبادة السلف في رمضان | الشيخ د.حمد محمد العتيبي",
+   "speaker": "د. حمد محمد العتيبي",
+   "seconds": 1564,
+   "short": false,
+   "published": "2026-02-24",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "الملتقى الرمضاني 1447ه",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
+   ]
+  },
+  {
+   "id": "1eZefAeQF4g",
+   "src": "youtube",
+   "title": "دعاء القارئ الشيخ أحمد المتوكل",
+   "rawTitle": "دعاء القارئ الشيخ أحمد المتوكل | صلاة التراويح (ليلة 8 رمضان 1447ه)",
+   "speaker": "الشيخ أحمد المتوكل",
+   "seconds": 323,
+   "short": false,
+   "published": "2026-02-24",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "9t9gTmBvs7Y",
+   "src": "youtube",
+   "title": "ما تيسر من سورة الأعراف",
+   "rawTitle": "ما تيسر من سورة الأعراف | القارئ سلمان عبيد المطيري | (ليلة 6 رمضان 1447ه)",
+   "speaker": "القارئ سلمان عبيد",
+   "seconds": 960,
+   "short": false,
+   "published": "2026-02-22",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "tr7AtS0AU7k",
+   "src": "youtube",
+   "title": "دعاء القارئ الشيخ سلمان عبيد المطيري",
+   "rawTitle": "دعاء القارئ الشيخ سلمان عبيد المطيري | صلاة التراويح (ليلة 6 رمضان 1447ه)",
+   "speaker": "الشيخ سلمان عبيد المطيري",
+   "seconds": 232,
+   "short": false,
+   "published": "2026-02-22",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "LFLpUcm1BvM",
+   "src": "youtube",
+   "title": "ما تيسر من سورة البقرة",
+   "rawTitle": "ما تيسر من سورة البقرة| القارئ هشام المقدشي | صلاة التراويح (ليلة 5 رمضان 1447ه)",
+   "speaker": "القارئ هشام المقدشي",
+   "seconds": 752,
+   "short": false,
+   "published": "2026-02-21",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "qmATj9J6eLk",
+   "src": "youtube",
+   "title": "دعاء القارئ الشيخ هشام المقدشي",
+   "rawTitle": "دعاء القارئ الشيخ هشام المقدشي | صلاة التراويح (ليلة 5 رمضان 1447ه)",
+   "speaker": "الشيخ هشام المقدشي",
+   "seconds": 377,
+   "short": false,
+   "published": "2026-02-21",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "MFLkdPiq8gs",
+   "src": "youtube",
+   "title": "وجاء رمضان",
+   "rawTitle": "وجاء رمضان | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 651,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "95q6qQZ0CJ8",
+   "src": "youtube",
+   "title": "ما تيسر من سورة البقرة",
+   "rawTitle": "ما تيسر من سورة البقرة| القارئ سلطان الجمعان |صلاة التراويح (ليلة 4 رمضان 1447ه)",
+   "speaker": "القارئ سلطان الجمعان",
+   "seconds": 347,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "rcmLfaB65rM",
+   "src": "youtube",
+   "title": "ما تيسر من سورة الأنبياء",
+   "rawTitle": "ما تيسر من سورة الأنبياء | القارئ نواف النومس |صلاة التراويح (ليلة 3 رمضان 1447ه)",
+   "speaker": "القارئ نواف النومس",
+   "seconds": 812,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "fdTq_5uHVU0",
+   "src": "youtube",
+   "title": "تعظيم الله تعالى",
+   "rawTitle": "تعظيم الله تعالى |فضيلة الشيخ د.غانم الشلاحي",
+   "speaker": "د. غانم الشلاحي",
+   "seconds": 615,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "R8s_Td6S2O4",
+   "src": "youtube",
+   "title": "فضائل شهر رمضان",
+   "rawTitle": "فضائل شهر رمضان | فضيلة الشيخ فالح الرتيبان",
+   "speaker": "الشيخ فالح الرتيبان",
+   "seconds": 1088,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "الملتقى الرمضاني 1447ه",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
+   ]
+  },
+  {
+   "id": "oya6ysWgA_Y",
+   "src": "youtube",
+   "title": "دعاء القارئ سلطان الجمعان ليلة 4 رمضان 1447هـ",
+   "rawTitle": "دعاء القارئ سلطان الجمعان من صلاة التراويح ليلة 4 رمضان 1447هـ.",
+   "speaker": "القارئ سلطان الجمعان",
+   "seconds": 166,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "kjURWlCSCGg",
+   "src": "youtube",
+   "title": "دعاء القارئ نواف النومس",
+   "rawTitle": "دعاء القارئ نواف النومس |صلاة التراويح (ليلة 3 رمضان 1447ه)",
+   "speaker": "القارئ نواف النومس",
+   "seconds": 425,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "J1CtSlEySwc",
+   "src": "youtube",
+   "title": "مرحبا بمطهر القلوب",
+   "rawTitle": "مرحبا بمطهر القلوب | فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 796,
+   "short": false,
+   "published": "2026-02-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الرقائق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "CuBEGKNvl_U",
+   "src": "youtube",
+   "title": "ما تيسر من سورة البقرة",
+   "rawTitle": "ما تيسر من سورة البقرة| القارئ عبدالرحمن شلبي |صلاة التراويح (ليلة 2 رمضان 1447ه)",
+   "speaker": "القارئ عبدالرحمن شلبي",
+   "seconds": 825,
+   "short": false,
+   "published": "2026-02-18",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "L1A7EawaWk0",
+   "src": "youtube",
+   "title": "دعاء القارئ عبدالرحمن شلبي ليلة 2 رمضان 1447هـ",
+   "rawTitle": "دعاء القارئ عبدالرحمن شلبي من صلاة التراويح ليلة 2 رمضان 1447هـ.",
+   "speaker": "القارئ عبدالرحمن شلبي",
+   "seconds": 305,
+   "short": false,
+   "published": "2026-02-18",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "KxwTH2eTytU",
+   "src": "youtube",
+   "title": "سورة الأعلى",
+   "rawTitle": "سورة الأعلى | القارئ عبدالرحمن شلبي |صلاة التراويح (ليلة 2 رمضان 1447ه)",
+   "speaker": "القارئ عبدالرحمن شلبي",
+   "seconds": 90,
+   "short": false,
+   "published": "2026-02-18",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "llhD5irfqYQ",
+   "src": "youtube",
+   "title": "ما تيسر من سورة الإسراء",
+   "rawTitle": "ما تيسر من سورة الإسراء | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 692,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "-Ykvrmq5-TQ",
+   "src": "youtube",
+   "title": "دعاء القارئ أحمد المتوكل ليلة 1 رمضان 1447هـ",
+   "rawTitle": "دعاء القارئ أحمد المتوكل من صلاة التراويح ليلة 1 رمضان 1447هـ.",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 268,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "EhQg17w1pNc",
+   "src": "youtube",
+   "title": "سورة الكافرون",
+   "rawTitle": "سورة الكافرون | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 32,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "-BetL-wnWuo",
+   "src": "youtube",
+   "title": "سورة القدر",
+   "rawTitle": "سورة القدر | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 36,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "cn94BJdy_KE",
+   "src": "youtube",
+   "title": "اوثق عرى الإيمان الولاء والبراء",
+   "rawTitle": "اوثق عرى الإيمان الولاء والبراء | فضيلة الشيخ د.لؤي الصمادي",
+   "speaker": "د. لؤي الصمادي",
+   "seconds": 892,
+   "short": false,
+   "published": "2026-02-14",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "cEjbvNg3kME",
+   "src": "youtube",
+   "title": "عيد الحب ليس لنا",
+   "rawTitle": "عيد الحب ليس لنا | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 699,
+   "short": false,
+   "published": "2026-02-14",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "المناسبات والبدع"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "8L9aLWC5glc",
+   "src": "youtube",
+   "title": "النهي عن سب الدهر وسب الريح",
+   "rawTitle": "النهي عن سب الدهر وسب الريح | فضيلة الشيخ بداح المطيري",
+   "speaker": "الشيخ بداح المطيري",
+   "seconds": 906,
+   "short": false,
+   "published": "2026-02-02",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "1rddIODeIzQ",
+   "src": "youtube",
+   "title": "التعليق على كتاب الداء و الدواء (المجلس الثاني)",
+   "rawTitle": "التعليق على كتاب الداء و الدواء (المجلس الثاني) - سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "speaker": "",
+   "seconds": 6523,
+   "short": false,
+   "published": "2026-02-01",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs"
+   ]
+  },
+  {
+   "id": "Yd8QC_LJCL8",
+   "src": "youtube",
+   "title": "عبادة التفكر",
+   "rawTitle": "عبادة التفكر| الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 633,
+   "short": false,
+   "published": "2026-01-30",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الرقائق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "6CDq2aOPDN8",
+   "src": "youtube",
+   "title": "التبرك أنواعه و أحكامه",
+   "rawTitle": "التبرك أنواعه و أحكامه | فضيلة الشيخ د.فيصل القلاف",
+   "speaker": "د. فيصل القلاف",
+   "seconds": 1385,
+   "short": false,
+   "published": "2026-01-26",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "NsYDwTkHi-8",
+   "src": "youtube",
+   "title": "التعليق على كتاب الداء و الدواء",
+   "rawTitle": "التعليق على كتاب الداء و الدواء - سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "speaker": "",
+   "seconds": 10234,
+   "short": false,
+   "published": "2026-01-17",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs"
+   ]
+  },
+  {
+   "id": "zi9P8qwIdCY",
+   "src": "youtube",
+   "title": "نعمة البيت والمسكن",
+   "rawTitle": "نعمة البيت والمسكن | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 580,
+   "short": false,
+   "published": "2026-01-16",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأسرة",
+    "الرقائق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "pCk9GnCFhpw",
+   "src": "youtube",
+   "title": "مدعي علم الغيب وفتنتهم",
+   "rawTitle": "مدعي علم الغيب وفتنتهم | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 579,
+   "short": false,
+   "published": "2026-01-11",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد",
+    "الثبات والابتلاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "MKL2Xw8icjs",
+   "src": "youtube",
+   "title": "الشفاعة أنواعها وطرق تحصيلها",
+   "rawTitle": "الشفاعة أنواعها وطرق تحصيلها | الشيخ د.عبدالسلام الفيلكاوي",
+   "speaker": "د. عبدالسلام الفيلكاوي",
+   "seconds": 543,
+   "short": false,
+   "published": "2026-01-11",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد",
+    "الأخلاق"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "X7okvd3EFSo",
+   "src": "youtube",
+   "title": "الاستعانة بالله",
+   "rawTitle": "الاستعانة بالله | فضيلة الشيخ د.ياسر بن عبدالرحمن المحميد من مملكة البحرين",
+   "speaker": "د. ياسر بن عبدالرحمن",
+   "seconds": 573,
+   "short": false,
+   "published": "2026-01-06",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "HxuLa1W1Uvg",
+   "src": "youtube",
+   "title": "الحلف بغير الله",
+   "rawTitle": "الحلف بغير الله | الشيخ أسامة الشطي",
+   "speaker": "الشيخ أسامة الشطي",
+   "seconds": 498,
+   "short": false,
+   "published": "2026-01-03",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "evvJRvli-4c",
+   "src": "youtube",
+   "title": "الرياء وخطره على الأعمال",
+   "rawTitle": "الرياء وخطره على الأعمال | الشيخ المشعل العدواني",
+   "speaker": "الشيخ المشعل العدواني",
+   "seconds": 598,
+   "short": false,
+   "published": "2025-12-28",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "5Kj6v3TqprU",
+   "src": "youtube",
+   "title": "الإبتلاء وفضل الصبر",
+   "rawTitle": "الإبتلاء وفضل الصبر | الشيخ سعدي الشمري",
+   "speaker": "الشيخ سعدي الشمري",
+   "seconds": 743,
+   "short": false,
+   "published": "2025-12-28",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "ouDcZY11KAw",
+   "src": "youtube",
+   "title": "الإعتزاز بالهوية الإسلامية",
+   "rawTitle": "الإعتزاز بالهوية الإسلامية | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 378,
+   "short": false,
+   "published": "2025-12-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الشباب"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "Da7_dlBI5s0",
+   "src": "youtube",
+   "title": "العبودية",
+   "rawTitle": "العبودية | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 437,
+   "short": false,
+   "published": "2025-12-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "5jac5khyivk",
+   "src": "youtube",
+   "title": "التوكل على الله أحكامه و فضائله",
+   "rawTitle": "التوكل على الله أحكامه و فضائله | الشيخ خالد الحميدي",
+   "speaker": "الشيخ خالد الحميدي",
+   "seconds": 732,
+   "short": false,
+   "published": "2025-12-16",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "Fh_dFNibg_8",
+   "src": "youtube",
+   "title": "سبيل السداد في مدافعة الفساد",
+   "rawTitle": "سبيل السداد في مدافعة الفساد | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 655,
+   "short": false,
+   "published": "2025-12-05",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "w7miuIYceDM",
+   "src": "youtube",
+   "title": "التطير والتشاؤم",
+   "rawTitle": "التطير والتشاؤم | الشيخ ناصر العمران",
+   "speaker": "الشيخ ناصر العمران",
+   "seconds": 839,
+   "short": false,
+   "published": "2025-12-03",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "KVIl_0e-lhs",
+   "src": "youtube",
+   "title": "السحر خطره وسبل الوقاية منه",
+   "rawTitle": "السحر خطره وسبل الوقاية منه | الشيخ د.فرحان عبيد الشمري",
+   "speaker": "د. فرحان عبيد الشمري",
+   "seconds": 2041,
+   "short": false,
+   "published": "2025-12-02",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "T6RkCr537ew",
+   "src": "youtube",
+   "title": "رؤية المؤمنين لربهم",
+   "rawTitle": "رؤية المؤمنين لربهم | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 517,
+   "short": false,
+   "published": "2025-11-28",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "Zuwi_m8a8oM",
+   "src": "youtube",
+   "title": "تعظيم القبور والغلو في الصالحين",
+   "rawTitle": "تعظيم القبور والغلو في الصالحين | الشيخ د.فيحان الجرمان",
+   "speaker": "د. فيحان الجرمان",
+   "seconds": 808,
+   "short": false,
+   "published": "2025-11-18",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "LMQDfdmaQn8",
+   "src": "youtube",
+   "title": "وقفات مع الشتاء",
+   "rawTitle": "وقفات مع الشتاء | خطبة الجمعة | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 885,
+   "short": false,
+   "published": "2025-11-14",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "wBjS4lCxmL4",
+   "src": "youtube",
+   "title": "النذر المشروع منه والممنوع",
+   "rawTitle": "النذر المشروع منه والممنوع | فضيلة الشيخ د.محمد ضاوي العصيمي",
+   "speaker": "د. محمد ضاوي العصيمي",
+   "seconds": 915,
+   "short": false,
+   "published": "2025-11-11",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "byp9NSc5Y5E",
+   "src": "youtube",
+   "title": "خطبة الاستسقاء",
+   "rawTitle": "خطبة الاستسقاء | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 800,
+   "short": false,
+   "published": "2025-11-08",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "ZNGPVHqjTqY",
+   "src": "youtube",
+   "title": "(وبالوالدين إحساناً)",
+   "rawTitle": "(وبالوالدين إحساناً) | خطبة الجمعة | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 735,
+   "short": false,
+   "published": "2025-11-07",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "بر الوالدين"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "h3RY1mX2HgY",
+   "src": "youtube",
+   "title": "الذبح لغير الله",
+   "rawTitle": "الذبح لغير الله | فضيلة الشيخ عبدالرحمن النومسي",
+   "speaker": "الشيخ عبدالرحمن النومسي",
+   "seconds": 703,
+   "short": false,
+   "published": "2025-11-04",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "nNE45FpqPxM",
+   "src": "youtube",
+   "title": "وصية مُحب",
+   "rawTitle": "وصية مُحب | فضيلة الشيخ د.عبدالعزيز السدحان",
+   "speaker": "د. عبدالعزيز السدحان",
+   "seconds": 426,
+   "short": false,
+   "published": "2025-11-01",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "DAp2VRF7UuU",
+   "src": "youtube",
+   "title": "الرقى و التمائم المشروع منها و الممنوع",
+   "rawTitle": "الرقى و التمائم المشروع منها و الممنوع | الشيخ د.احمد تركي المطيري",
+   "speaker": "د. احمد تركي المطيري",
+   "seconds": 594,
+   "short": false,
+   "published": "2025-10-28",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "T4LMQ_MOT70",
+   "src": "youtube",
+   "title": "الكهانة المعاصرة",
+   "rawTitle": "الكهانة المعاصرة | خطبة الجمعة | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 691,
+   "short": false,
+   "published": "2025-10-24",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "se2pQb6wjQ0",
+   "src": "youtube",
+   "title": "من مظاهر الشرك لبس الحلقة ونحوها لدفع البلاء",
+   "rawTitle": "من مظاهر الشرك لبس الحلقة ونحوها لدفع البلاء | الشيخ د.يوسف الضاوي",
+   "speaker": "د. يوسف الضاوي",
+   "seconds": 668,
+   "short": false,
+   "published": "2025-10-21",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "الثبات والابتلاء"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "TclTTUvYtV4",
+   "src": "youtube",
+   "title": "الربا .. حرب لله ورسوله",
+   "rawTitle": "الربا .. حرب لله ورسوله | خطبة الجمعة | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 850,
+   "short": false,
+   "published": "2025-10-17",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "المعاملات المالية"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "FfDE6aIn3KU",
+   "src": "youtube",
+   "title": "الخوف من الشرك سبيل الموحدين",
+   "rawTitle": "الخوف من الشرك سبيل الموحدين | الشيخ د.مساعد الجمهور",
+   "speaker": "د. مساعد الجمهور",
+   "seconds": 741,
+   "short": false,
+   "published": "2025-10-14",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "vfv3MCur0W4",
+   "src": "youtube",
+   "title": "آداب المساجد",
+   "rawTitle": "آداب المساجد | خطبة الجمعة | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 566,
+   "short": false,
+   "published": "2025-10-10",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الصلاة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "qSXR9BBk0lc",
+   "src": "youtube",
+   "title": "أثر تحقيق التوحيد في دخول الجنة",
+   "rawTitle": "أثر تحقيق التوحيد في دخول الجنة - لفضيلة الشيخ د.محمد فرحان العتيبي",
+   "speaker": "د. محمد فرحان العتيبي",
+   "seconds": 472,
+   "short": false,
+   "published": "2025-10-09",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد",
+    "الرقائق"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "85uE52Zp8rc",
+   "src": "youtube",
+   "title": "فضل التوحيد وتكفيره للذنوب",
+   "rawTitle": "فضل التوحيد وتكفيره للذنوب مع فضيلة الشيخ د.محمد زايد العتيبي",
+   "speaker": "د. محمد زايد العتيبي",
+   "seconds": 718,
+   "short": false,
+   "published": "2025-10-02",
+   "type": "multaqa",
+   "bab": "",
+   "topics": [
+    "العقيدة والتوحيد"
+   ],
+   "series": "ملتقى (التوحيد أولاً)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
+  },
+  {
+   "id": "-G81RbXyThU",
+   "src": "youtube",
+   "title": "حقوق كبار السن",
+   "rawTitle": "خطبة | حقوق كبار السن | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1353,
+   "short": false,
+   "published": "2025-09-12",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "بر الوالدين"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "obeBeYr9baQ",
+   "src": "youtube",
+   "title": "محبة النبي ﷺ بين الاتباع والابتداع",
+   "rawTitle": "خطبة | محبة النبي ﷺ بين الاتباع والابتداع | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1224,
+   "short": false,
+   "published": "2025-09-05",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "المناسبات والبدع"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "mZwgP5bIR1E",
+   "src": "youtube",
+   "title": "أهم الوسائل المفيدة للحياة السعيدة",
+   "rawTitle": "لقاء حواري بعنوان | أهم الوسائل المفيدة للحياة السعيدة | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1962,
+   "short": false,
+   "published": "2025-09-03",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "fKZlBZmdmZU",
+   "src": "youtube",
+   "title": "شرح كتاب الوصية الصغرى لشيخ الإسلام ابن تيمية رحمه الله",
+   "rawTitle": "شرح كتاب الوصية الصغرى لشيخ الإسلام ابن تيمية رحمه الله | الشيخ سعدي الشمري",
+   "speaker": "الشيخ سعدي الشمري",
+   "seconds": 7817,
+   "short": false,
+   "published": "2025-09-03",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "برنامج الكتاب الواحد (الأول)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
+   ]
+  },
+  {
+   "id": "eX-K8omOWbA",
+   "src": "youtube",
+   "title": "احفظ الله يحفظك",
+   "rawTitle": "خطبة الشيخ د.علي الوسمي | احفظ الله يحفظك",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1431,
+   "short": false,
+   "published": "2025-08-29",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "VIFOuwR6GQg",
+   "src": "youtube",
+   "title": "شرح كتاب شروط الصلاة وأركانها لابن عبدالوهاب",
+   "rawTitle": "شرح كتاب شروط الصلاة وأركانها لابن عبدالوهاب | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 8064,
+   "short": false,
+   "published": "2025-08-27",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصلاة"
+   ],
+   "series": "برنامج الكتاب الواحد (الأول)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
+   ]
+  },
+  {
+   "id": "X7fKJdIbjPM",
+   "src": "youtube",
+   "title": "شرح كتاب مختصر في أصول العقائد الدينية للسعدي",
+   "rawTitle": "شرح كتاب مختصر في أصول العقائد الدينية للسعدي | الشيخ يوسف الساكت",
+   "speaker": "الشيخ يوسف الساكت",
+   "seconds": 7177,
+   "short": false,
+   "published": "2025-08-20",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "برنامج الكتاب الواحد (الأول)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
+   ]
+  },
+  {
+   "id": "nAA3-f7zDb0",
+   "src": "youtube",
+   "title": "شرح كتاب تفسير سورة الإخلاص لابن رجب",
+   "rawTitle": "شرح كتاب تفسير سورة الإخلاص لابن رجب | الشيخ محمد الحربي",
+   "speaker": "الشيخ محمد الحربي",
+   "seconds": 5462,
+   "short": false,
+   "published": "2025-08-13",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "برنامج الكتاب الواحد (الأول)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
+   ]
+  },
+  {
+   "id": "dWc2aU8W5QQ",
+   "src": "youtube",
+   "title": "شرح كتاب خلاصة مقدمة أصول التفسير",
+   "rawTitle": "شرح كتاب خلاصة مقدمة أصول التفسير| الشيخ د. محمد هشام طاهري",
+   "speaker": "د. محمد هشام طاهري",
+   "seconds": 7702,
+   "short": false,
+   "published": "2025-08-06",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "برنامج الكتاب الواحد (الأول)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
+   ]
+  },
+  {
+   "id": "Z_t6JIylI1E",
+   "src": "youtube",
+   "title": "شرح كتاب قاعدة في حق الله على عباده وقِسْمِه من أم القرآن",
+   "rawTitle": "شرح كتاب قاعدة في حق الله على عباده وقِسْمِه من أم القرآن | الشيخ د.محمد النورستاني",
+   "speaker": "د. محمد النورستاني",
+   "seconds": 8694,
+   "short": false,
+   "published": "2025-07-30",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "برنامج الكتاب الواحد (الأول)",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
+   ]
+  },
+  {
+   "id": "YkVr7tdx5gQ",
+   "src": "youtube",
+   "title": "شرح كتاب قاعدة في حق الله على عباده",
+   "rawTitle": "شرح كتاب قاعدة في حق الله على عباده مع الشيخ د.محمد النورستاني",
+   "speaker": "د. محمد النورستاني",
+   "seconds": 5733,
+   "short": false,
+   "published": "2025-07-30",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "NI44effZ-iE",
+   "src": "youtube",
+   "title": "شرح كتاب قاعدة في حق الله على عباده",
+   "rawTitle": "شرح كتاب قاعدة في حق الله على عباده - د.محمد النورستاني",
+   "speaker": "د. محمد النورستاني",
+   "seconds": 14,
+   "short": false,
+   "published": "2025-07-30",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "MJhbkFLS4xs",
+   "src": "youtube",
+   "title": "شرح كتاب قاعدة في حق الله على عباده",
+   "rawTitle": "شرح كتاب قاعدة في حق الله على عباده - د.محمد النورستاني",
+   "speaker": "د. محمد النورستاني",
+   "seconds": 296,
+   "short": false,
+   "published": "2025-07-30",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "G50TxAbSO-0",
+   "src": "youtube",
+   "title": "شرح كتاب قاعدة في حق الله على عباده",
+   "rawTitle": "شرح كتاب قاعدة في حق الله على عباده - د.محمد النورستاني",
+   "speaker": "د. محمد النورستاني",
+   "seconds": 106,
+   "short": false,
+   "published": "2025-07-30",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "kC3E1X78UDs",
+   "src": "youtube",
+   "title": "نِعم منسية",
+   "rawTitle": "خطبة | نِعم منسية | الشيخ دعلي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1577,
+   "short": false,
+   "published": "2025-07-29",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "YBTeO1An_EM",
+   "src": "youtube",
+   "title": "مراعاة المشاعر والأحاسيس",
+   "rawTitle": "خطبة | مراعاة المشاعر والأحاسيس | الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1442,
+   "short": false,
+   "published": "2025-07-29",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "20cNEekgcOw",
+   "src": "youtube",
+   "title": "التحريش بين المسلمين",
+   "rawTitle": "خطبة | التحريش بين المسلمين | الشيخ د علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 988,
+   "short": false,
+   "published": "2025-07-29",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "kATVCtinj1o",
+   "src": "youtube",
+   "title": "وأقبلت أفضل الليالي",
+   "rawTitle": "خطبة الجمعة بعنوان : وأقبلت أفضل الليالي لفضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 931,
+   "short": false,
+   "published": "2025-03-21",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "tLxhh99mIV4",
+   "src": "youtube",
+   "title": "المجلس الفقهي الثالث 21 رمضان 1446 هـ",
+   "rawTitle": "المجلس الفقهي الثالث 21 رمضان 1446 هـ الموافق 21-3-2025م للشيخ د.محمد ضاوي العصيمي",
+   "speaker": "د. محمد ضاوي العصيمي",
+   "seconds": 1393,
+   "short": false,
+   "published": "2025-03-21",
+   "type": "majlis",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "المجالس الفقهية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
+   ]
+  },
+  {
+   "id": "DVQcmumgIqo",
+   "src": "youtube",
+   "title": "المجلس السابع والاخير شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "rawTitle": "المجلس السابع والاخير شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات للشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1900,
+   "short": false,
+   "published": "2025-03-21",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان",
+    "الزكاة والصدقة"
+   ],
+   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
+   ]
+  },
+  {
+   "id": "W0zHu3wI85c",
+   "src": "youtube",
+   "title": "المجلس السادس شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "rawTitle": "المجلس السادس شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات للشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1765,
+   "short": false,
+   "published": "2025-03-18",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان",
+    "الزكاة والصدقة"
+   ],
+   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
+   ]
+  },
+  {
+   "id": "egyrYtGv7_I",
+   "src": "youtube",
+   "title": "المجلس الخامس شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "rawTitle": "المجلس الخامس شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات للشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1707,
+   "short": false,
+   "published": "2025-03-18",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان",
+    "الزكاة والصدقة"
+   ],
+   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
+   ]
+  },
+  {
+   "id": "4bZPrgwh6M4",
+   "src": "youtube",
+   "title": "المجلس الفقهي الثاني 14 رمضان 1446 هـ",
+   "rawTitle": "المجلس الفقهي الثاني 14 رمضان 1446 هـ الموافق 14-3-2025م للشيخ د.عادل المطيرات",
+   "speaker": "د. عادل المطيرات",
+   "seconds": 990,
+   "short": false,
+   "published": "2025-03-14",
+   "type": "majlis",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "المجالس الفقهية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
+   ]
+  },
+  {
+   "id": "WSashDJxvho",
+   "src": "youtube",
+   "title": "فريضة الزكاة",
+   "rawTitle": "خطبة الجمعة بعنوان : فريضة الزكاة لفضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 823,
+   "short": false,
+   "published": "2025-03-14",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الزكاة والصدقة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "srTrX-rEMcA",
+   "src": "youtube",
+   "title": "احرص على تدبر",
+   "rawTitle": "احرص على تدبر",
+   "speaker": "",
+   "seconds": 84,
+   "short": true,
+   "published": "2025-03-10",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "XzIs9mxGa-4",
+   "src": "youtube",
+   "title": "المجلس الثاني: شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "rawTitle": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات للشيخ د علي الوسمي - المجلس الثاني",
+   "speaker": "د. علي الوسمي",
+   "seconds": 2078,
+   "short": false,
+   "published": "2025-03-08",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان",
+    "الزكاة والصدقة"
+   ],
+   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
+   ]
+  },
+  {
+   "id": "WxCbFndAiyY",
+   "src": "youtube",
+   "title": "المجلس الثالث: شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "rawTitle": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات للشيخ د علي الوسمي - المجلس الثالث",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1873,
+   "short": false,
+   "published": "2025-03-08",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان",
+    "الزكاة والصدقة"
+   ],
+   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
+   ]
+  },
+  {
+   "id": "HVB6oYAjoK8",
+   "src": "youtube",
+   "title": "المجلس الفقهي الأول 7 رمضان 1446 هـ",
+   "rawTitle": "المجلس الفقهي الأول 7 رمضان 1446 هـ الموافق 7-3-2025م للشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 555,
+   "short": false,
+   "published": "2025-03-07",
+   "type": "majlis",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "المجالس الفقهية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
+   ]
+  },
+  {
+   "id": "ou8CXWm2nVQ",
+   "src": "youtube",
+   "title": "صيام الجوارح",
+   "rawTitle": "خطبة الجمعة بعنوان : صيام الجوارح لفضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 992,
+   "short": false,
+   "published": "2025-03-07",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "vtXlK4hQj6o",
+   "src": "youtube",
+   "title": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "rawTitle": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات للشيخ د علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1236,
+   "short": false,
+   "published": "2025-03-06",
+   "type": "dars",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان",
+    "الزكاة والصدقة"
+   ],
+   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
+   ]
+  },
+  {
+   "id": "mBYzdpBO_J0",
+   "src": "youtube",
+   "title": "اللصقات العلاجية تفطر أم لا",
+   "rawTitle": "اللصقات العلاجية تفطر أم لا",
+   "speaker": "",
+   "seconds": 9,
+   "short": true,
+   "published": "2025-03-06",
+   "type": "fatwa",
+   "bab": "الصيام",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "6BaGOdCOtm0",
+   "src": "youtube",
+   "title": "احرص على التبر ولا تستعجل",
+   "rawTitle": "احرص على التبر ولا تستعجل",
+   "speaker": "",
+   "seconds": 110,
+   "short": true,
+   "published": "2025-03-06",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "Xi-KLIJrb_w",
+   "src": "youtube",
+   "title": "يا من أدرك رمضان",
+   "rawTitle": "خطبة الجمعة بعنوان : يا من أدرك رمضان لفضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 841,
+   "short": false,
+   "published": "2025-03-03",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الصيام ورمضان"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "Z5uLYiH04rk",
+   "src": "youtube",
+   "title": "وخيرهم الذي يبدأ بالسلام",
+   "rawTitle": "وخيرهم الذي يبدأ بالسلام",
+   "speaker": "",
+   "seconds": 89,
+   "short": true,
+   "published": "2025-03-03",
+   "type": "clip",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "aI9AiQ8kZDg",
+   "src": "youtube",
+   "title": "وصايا جبريل عليه السلام",
+   "rawTitle": "خطبة الجمعة بعنوان : وصايا جبريل عليه السلام - ألقاها فضيلة الشيخ د.علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 1185,
+   "short": false,
+   "published": "2025-02-22",
+   "type": "khutba",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
+  {
+   "id": "UFcxqMTPn7A",
+   "src": "youtube",
+   "title": "دعاء الشيخ علي الوسمي لسعد الشلاحي رحمه الله",
+   "rawTitle": "دعاء الشيخ علي الوسمي لسعد الشلاحي رحمه الله",
+   "speaker": "الشيخ علي الوسمي",
+   "seconds": 59,
+   "short": false,
+   "published": "2025-02-22",
+   "type": "clip",
+   "bab": "",
+   "topics": [
+    "الدعاء"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  }
+ ]
+}
