@@ -67,7 +67,12 @@ def chunks_digest(parts):
 
 lp = lambda b: struct.pack('<I', len(b)) + b
 digest = chunks_digest([bytes(body), bytes(cdir), eocd])
-key, cert, _ = pkcs12.load_key_and_certificates(open(p12, 'rb').read(), open(pwf, 'rb').read())
+if p12.endswith('.pem'):
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    pem = open(p12, 'rb').read(); key = load_pem_private_key(pem, None); cert = x509.load_pem_x509_certificate(pem)
+else:
+    key, cert, _ = pkcs12.load_key_and_certificates(open(p12, 'rb').read(), open(pwf, 'rb').read())
 cert_der = cert.public_bytes(Encoding.DER)
 ALG = 0x0103
 signed_data = lp(lp(struct.pack('<I', ALG) + lp(digest))) + lp(lp(cert_der)) + lp(b'')

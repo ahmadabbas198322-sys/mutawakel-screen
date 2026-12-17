@@ -1,10 +1,15 @@
 """Stamp index.html with its version + the sha1 of every other screen file, and write web.json
 (the list the in-app «تحديث من الإنترنت» button downloads). Run before every push that changes the screen:
-    python3 tools/web_manifest.py
+    python3 tools/web_manifest.py           (mosque screen)
+    python3 tools/web_manifest.py --diwan   (diwaniya screen)
 The same file set goes into tv.apk's assets."""
 import hashlib, json, os, re, sys, datetime
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOP = ['adhan.mp3', 'adhkar.jpg', 'brand.png', 'parch.jpg']
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# usage: web_manifest.py [--diwan] [version]   (--diwan stamps diwan/index.html and writes diwan/web.json)
+DIWAN = '--diwan' in sys.argv
+if DIWAN: sys.argv.remove('--diwan')
+R = os.path.join(REPO, 'diwan') if DIWAN else REPO
+TOP = ['adhan.mp3', 'adhkar.jpg', 'adhkar-l.jpg', 'brand.png', 'parch.jpg', 'hls.min.js', 'hls.LICENSE'] if DIWAN else ['adhan.mp3', 'adhkar.jpg', 'brand.png', 'parch.jpg']
 DIRS = ['bg', 'days', 'fonts', 'gmonths', 'months', 'thumbs']
 def files():
     out = [f for f in TOP if os.path.isfile(os.path.join(R, f))]

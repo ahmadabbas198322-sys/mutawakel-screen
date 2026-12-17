@@ -1,0 +1,102 @@
+version: 2.10.0
+apkFileName: diwan.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 24
+  targetSdkVersion: 34
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: com.mutawakel.diwan
+versionInfo:
+  versionCode: 27
+  versionName: 3.6
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- resources.arsc
+- ogg
+- png
+- jpg
+- mp3
+- assets/fonts/amiri-quran-arabic-400-normal.woff2
+- assets/fonts/lemonada-arabic-700-normal.woff2
+- assets/fonts/aref-ruqaa-latin-700-normal.woff2
+- assets/fonts/amiri-quran-latin-400-normal.woff2
+- assets/fonts/marhey-arabic-700-normal.woff2
+- assets/fonts/dseg7.woff2
+- assets/fonts/amiri-arabic-400-normal.woff2
+- assets/fonts/amiri-latin-700-normal.woff2
+- assets/fonts/tajawal-arabic-700-normal.woff2
+- assets/fonts/lemonada-latin-700-normal.woff2
+- assets/fonts/reem-kufi-latin-500-normal.woff2
+- assets/fonts/noto-naskh-arabic-math-500-normal.woff2
+- assets/fonts/tajawal-latin-800-normal.woff2
+- assets/fonts/noto-naskh-arabic-symbols-500-normal.woff2
+- assets/fonts/tajawal-latin-400-normal.woff2
+- assets/fonts/changa-arabic-700-normal.woff2
+- assets/fonts/tajawal-latin-700-normal.woff2
+- assets/fonts/amiri-arabic-700-normal.woff2
+- assets/fonts/tajawal-arabic-500-normal.woff2
+- assets/fonts/changa-latin-700-normal.woff2
+- assets/fonts/noto-naskh-arabic-math-700-normal.woff2
+- assets/fonts/reem-kufi-arabic-700-normal.woff2
+- assets/fonts/aref-ruqaa-arabic-700-normal.woff2
+- assets/fonts/tajawal-arabic-400-normal.woff2
+- assets/fonts/aref-ruqaa-arabic-400-normal.woff2
+- assets/fonts/amiri-latin-400-normal.woff2
+- assets/fonts/tajawal-latin-500-normal.woff2
+- assets/fonts/lalezar-latin-400-normal.woff2
+- assets/fonts/cairo-latin-700-normal.woff2
+- assets/fonts/rakkas-arabic-400-normal.woff2
+- assets/fonts/cairo-arabic-400-normal.woff2
+- assets/fonts/el-messiri-latin-700-normal.woff2
+- assets/fonts/cairo-latin-400-normal.woff2
+- assets/fonts/cairo-latin-900-normal.woff2
+- assets/fonts/noto-naskh-arabic-latin-500-normal.woff2
+- assets/fonts/noto-naskh-arabic-latin-700-normal.woff2
+- assets/fonts/noto-naskh-arabic-symbols-700-normal.woff2
+- assets/fonts/noto-naskh-arabic-latin-ext-500-normal.woff2
+- assets/fonts/tajawal-arabic-800-normal.woff2
+- assets/fonts/noto-naskh-arabic-latin-ext-700-normal.woff2
+- assets/fonts/cairo-arabic-700-normal.woff2
+- assets/fonts/aref-ruqaa-latin-400-normal.woff2
+- assets/fonts/marhey-latin-700-normal.woff2
+- assets/fonts/lalezar-arabic-400-normal.woff2
+- assets/fonts/el-messiri-arabic-700-normal.woff2
+- assets/fonts/cairo-arabic-900-normal.woff2
+- assets/fonts/noto-naskh-arabic-arabic-500-normal.woff2
+- assets/fonts/reem-kufi-arabic-500-normal.woff2
+- assets/fonts/rakkas-latin-400-normal.woff2
+- assets/fonts/noto-naskh-arabic-arabic-700-normal.woff2
+- assets/fonts/reem-kufi-latin-700-normal.woff2
+- assets/fonts/custom/jawad.woff2
+- assets/fonts/custom/mada.woff2
+- assets/fonts/custom/forma.woff2
+- assets/fonts/qcf/QCF4_Hafs_33_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_02_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_15_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_21_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_08_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_43_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_22_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_18_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_31_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_04_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_14_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_16_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_03_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_01_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_20_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_44_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_05_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_19_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_26_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_06_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_47_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_24_W.woff2
+- assets/fonts/qcf/QCF4_Hafs_40_W.woff2
