@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-18T13:58:08.822Z",
+ "updated": "2026-12-18T14:53:40.537Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
    "title": "ملتقى (لتطمئن قلوبكم)",
    "type": "multaqa",
-   "count": 0
+   "count": 8
   },
   {
    "id": "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ",
@@ -868,13 +868,15 @@
    "seconds": 878,
    "short": false,
    "published": "2026-04-30",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "6XODqw7Wgck",
@@ -885,16 +887,18 @@
    "seconds": 1888,
    "short": false,
    "published": "2026-04-23",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "الثبات والابتلاء",
     "المعاملات المالية"
    ],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "MhoGSzUneu0",
@@ -905,15 +909,17 @@
    "seconds": 1104,
    "short": false,
    "published": "2026-04-20",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "lcicpt9UjjE",
@@ -945,16 +951,18 @@
    "seconds": 846,
    "short": false,
    "published": "2026-04-18",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "الصلاة",
     "الثبات والابتلاء"
    ],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "GPyNgbYc2bU",
@@ -965,13 +973,15 @@
    "seconds": 1481,
    "short": false,
    "published": "2026-04-14",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "yacvIsQV5ek",
@@ -1003,15 +1013,17 @@
    "seconds": 1869,
    "short": false,
    "published": "2026-04-10",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "NXHhTSYmWE8",
@@ -1022,15 +1034,17 @@
    "seconds": 1443,
    "short": false,
    "published": "2026-04-06",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "vvA2C6t5yUc",
@@ -1041,16 +1055,18 @@
    "seconds": 1098,
    "short": false,
    "published": "2026-04-03",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد",
     "الثبات والابتلاء"
    ],
-   "series": "",
+   "series": "ملتقى (لتطمئن قلوبكم)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
+   ]
   },
   {
    "id": "93S6xotTpAY",
