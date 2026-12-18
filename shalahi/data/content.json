@@ -1,67 +1,6 @@
 {
- "updated": "2026-12-18T14:53:40.537Z",
- "playlists": [
-  {
-   "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
-   "title": "ملتقى (لتطمئن قلوبكم)",
-   "type": "multaqa",
-   "count": 8
-  },
-  {
-   "id": "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ",
-   "title": "دروس التفسير الرمضانية",
-   "type": "dars",
-   "count": 7
-  },
-  {
-   "id": "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG",
-   "title": "الملتقى الرمضاني 1447ه",
-   "type": "multaqa",
-   "count": 3
-  },
-  {
-   "id": "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb",
-   "title": "صلاة التراويح 1447 هـ",
-   "type": "tilawa",
-   "count": 25
-  },
-  {
-   "id": "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs",
-   "title": "سلسلة التعليق على (مختصرات كتب ابن القيم)",
-   "type": "dars",
-   "count": 2
-  },
-  {
-   "id": "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO",
-   "title": "ملتقى (التوحيد أولاً)",
-   "type": "multaqa",
-   "count": 19
-  },
-  {
-   "id": "PLx2oJf9bWa-szucvuSNapA287HlobvspT",
-   "title": "برنامج الكتاب الواحد (الأول)",
-   "type": "dars",
-   "count": 6
-  },
-  {
-   "id": "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26",
-   "title": "المجالس الفقهية",
-   "type": "majlis",
-   "count": 3
-  },
-  {
-   "id": "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-",
-   "title": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
-   "type": "dars",
-   "count": 6
-  },
-  {
-   "id": "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT",
-   "title": "خطب الجمعة",
-   "type": "khutba",
-   "count": 34
-  }
- ],
+ "updated": "2026-12-18T17:42:10.024Z",
+ "playlists": [],
  "items": [
   {
    "id": "es8YWo23sg0",
@@ -563,10 +502,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "CtScv9-hBY0",
@@ -736,10 +673,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "wYIanIXpkL4",
@@ -793,10 +728,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "efWUmK_Aa4A",
@@ -833,10 +766,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "IFEZhZ5tb74",
@@ -854,10 +785,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "cyUq6cwOFvY",
@@ -868,15 +797,13 @@
    "seconds": 878,
    "short": false,
    "published": "2026-04-30",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "6XODqw7Wgck",
@@ -887,18 +814,16 @@
    "seconds": 1888,
    "short": false,
    "published": "2026-04-23",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الثبات والابتلاء",
     "المعاملات المالية"
    ],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "MhoGSzUneu0",
@@ -909,17 +834,15 @@
    "seconds": 1104,
    "short": false,
    "published": "2026-04-20",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "lcicpt9UjjE",
@@ -937,10 +860,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "knJNTELevPI",
@@ -951,18 +872,16 @@
    "seconds": 846,
    "short": false,
    "published": "2026-04-18",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصلاة",
     "الثبات والابتلاء"
    ],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "GPyNgbYc2bU",
@@ -973,15 +892,13 @@
    "seconds": 1481,
    "short": false,
    "published": "2026-04-14",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "yacvIsQV5ek",
@@ -999,10 +916,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "-raOE8e3R8Q",
@@ -1013,17 +928,15 @@
    "seconds": 1869,
    "short": false,
    "published": "2026-04-10",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "NXHhTSYmWE8",
@@ -1034,17 +947,15 @@
    "seconds": 1443,
    "short": false,
    "published": "2026-04-06",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "vvA2C6t5yUc",
@@ -1055,18 +966,16 @@
    "seconds": 1098,
    "short": false,
    "published": "2026-04-03",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد",
     "الثبات والابتلاء"
    ],
-   "series": "ملتقى (لتطمئن قلوبكم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "93S6xotTpAY",
@@ -1084,10 +993,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "WtZOhbj1AoQ",
@@ -1120,12 +1027,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "emOzKrw6UVs",
@@ -1141,12 +1046,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "luN2drppmFE",
@@ -1162,10 +1065,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "5PWAGpm3Ymg",
@@ -1181,10 +1082,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "U6QGKbR0Tu8",
@@ -1200,10 +1099,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "OKAF4eX4RQI",
@@ -1219,10 +1116,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "N0HamePM90U",
@@ -1238,10 +1133,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "YswfAcWIFJM",
@@ -1257,10 +1150,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "uZEi51-KaBw",
@@ -1276,12 +1167,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "5p4W-2jBpJE",
@@ -1297,12 +1186,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "F4OtLwaML50",
@@ -1318,12 +1205,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "BPxWZgnBCJk",
@@ -1339,48 +1224,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "rXOKYkJ9vdA",
-   "src": "youtube",
-   "title": "دعاء القارئ عبدالله السعدي",
-   "rawTitle": "دعاء القارئ عبدالله السعدي | صلاة التراويح (ليلة 10 رمضان 1447ه)",
-   "speaker": "القارئ عبدالله السعدي",
-   "seconds": 320,
-   "short": false,
-   "published": "2026-03-04",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "F_0CkKvGaXc",
-   "src": "youtube",
-   "title": "ما تيسر من سورة الأحزاب",
-   "rawTitle": "ما تيسر من سورة الأحزاب | القارئ عبدالله السعدي | (ليلة 10 رمضان 1447ه)",
-   "speaker": "القارئ عبدالله السعدي",
-   "seconds": 415,
-   "short": false,
-   "published": "2026-03-04",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "9Tuyw0casqE",
@@ -1396,12 +1241,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "QxF1MVsUVks",
@@ -1417,12 +1260,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "4Za3_0dr9vw",
@@ -1433,15 +1274,13 @@
    "seconds": 1099,
    "short": false,
    "published": "2026-02-28",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "الملتقى الرمضاني 1447ه",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "K4557GH7xzk",
@@ -1459,10 +1298,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "x3GXvW4PAco",
@@ -1495,10 +1332,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "HlIHS7Cnfyw",
@@ -1509,36 +1344,15 @@
    "seconds": 1564,
    "short": false,
    "published": "2026-02-24",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "الملتقى الرمضاني 1447ه",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
-   ]
-  },
-  {
-   "id": "1eZefAeQF4g",
-   "src": "youtube",
-   "title": "دعاء القارئ الشيخ أحمد المتوكل",
-   "rawTitle": "دعاء القارئ الشيخ أحمد المتوكل | صلاة التراويح (ليلة 8 رمضان 1447ه)",
-   "speaker": "الشيخ أحمد المتوكل",
-   "seconds": 323,
-   "short": false,
-   "published": "2026-02-24",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "9t9gTmBvs7Y",
@@ -1554,10 +1368,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "tr7AtS0AU7k",
@@ -1573,10 +1385,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "LFLpUcm1BvM",
@@ -1592,29 +1402,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "qmATj9J6eLk",
-   "src": "youtube",
-   "title": "دعاء القارئ الشيخ هشام المقدشي",
-   "rawTitle": "دعاء القارئ الشيخ هشام المقدشي | صلاة التراويح (ليلة 5 رمضان 1447ه)",
-   "speaker": "الشيخ هشام المقدشي",
-   "seconds": 377,
-   "short": false,
-   "published": "2026-02-21",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "MFLkdPiq8gs",
@@ -1632,10 +1421,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "95q6qQZ0CJ8",
@@ -1651,10 +1438,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "rcmLfaB65rM",
@@ -1670,10 +1455,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "fdTq_5uHVU0",
@@ -1684,15 +1467,13 @@
    "seconds": 615,
    "short": false,
    "published": "2026-02-20",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "R8s_Td6S2O4",
@@ -1703,55 +1484,15 @@
    "seconds": 1088,
    "short": false,
    "published": "2026-02-20",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "الملتقى الرمضاني 1447ه",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
-   ]
-  },
-  {
-   "id": "oya6ysWgA_Y",
-   "src": "youtube",
-   "title": "دعاء القارئ سلطان الجمعان ليلة 4 رمضان 1447هـ",
-   "rawTitle": "دعاء القارئ سلطان الجمعان من صلاة التراويح ليلة 4 رمضان 1447هـ.",
-   "speaker": "القارئ سلطان الجمعان",
-   "seconds": 166,
-   "short": false,
-   "published": "2026-02-20",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "kjURWlCSCGg",
-   "src": "youtube",
-   "title": "دعاء القارئ نواف النومس",
-   "rawTitle": "دعاء القارئ نواف النومس |صلاة التراويح (ليلة 3 رمضان 1447ه)",
-   "speaker": "القارئ نواف النومس",
-   "seconds": 425,
-   "short": false,
-   "published": "2026-02-20",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "J1CtSlEySwc",
@@ -1786,48 +1527,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "L1A7EawaWk0",
-   "src": "youtube",
-   "title": "دعاء القارئ عبدالرحمن شلبي ليلة 2 رمضان 1447هـ",
-   "rawTitle": "دعاء القارئ عبدالرحمن شلبي من صلاة التراويح ليلة 2 رمضان 1447هـ.",
-   "speaker": "القارئ عبدالرحمن شلبي",
-   "seconds": 305,
-   "short": false,
-   "published": "2026-02-18",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "KxwTH2eTytU",
-   "src": "youtube",
-   "title": "سورة الأعلى",
-   "rawTitle": "سورة الأعلى | القارئ عبدالرحمن شلبي |صلاة التراويح (ليلة 2 رمضان 1447ه)",
-   "speaker": "القارئ عبدالرحمن شلبي",
-   "seconds": 90,
-   "short": false,
-   "published": "2026-02-18",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "llhD5irfqYQ",
@@ -1843,67 +1544,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "-Ykvrmq5-TQ",
-   "src": "youtube",
-   "title": "دعاء القارئ أحمد المتوكل ليلة 1 رمضان 1447هـ",
-   "rawTitle": "دعاء القارئ أحمد المتوكل من صلاة التراويح ليلة 1 رمضان 1447هـ.",
-   "speaker": "القارئ أحمد المتوكل",
-   "seconds": 268,
-   "short": false,
-   "published": "2026-02-17",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "EhQg17w1pNc",
-   "src": "youtube",
-   "title": "سورة الكافرون",
-   "rawTitle": "سورة الكافرون | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
-   "speaker": "القارئ أحمد المتوكل",
-   "seconds": 32,
-   "short": false,
-   "published": "2026-02-17",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
-  },
-  {
-   "id": "-BetL-wnWuo",
-   "src": "youtube",
-   "title": "سورة القدر",
-   "rawTitle": "سورة القدر | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
-   "speaker": "القارئ أحمد المتوكل",
-   "seconds": 36,
-   "short": false,
-   "published": "2026-02-17",
-   "type": "tilawa",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "cn94BJdy_KE",
@@ -1914,17 +1556,15 @@
    "seconds": 892,
    "short": false,
    "published": "2026-02-14",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "cEjbvNg3kME",
@@ -1942,10 +1582,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "8L9aLWC5glc",
@@ -1956,15 +1594,13 @@
    "seconds": 906,
    "short": false,
    "published": "2026-02-02",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "1rddIODeIzQ",
@@ -1978,12 +1614,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "Yd8QC_LJCL8",
@@ -2001,10 +1635,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "6CDq2aOPDN8",
@@ -2015,17 +1647,15 @@
    "seconds": 1385,
    "short": false,
    "published": "2026-01-26",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "NsYDwTkHi-8",
@@ -2039,12 +1669,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "سلسلة التعليق على (مختصرات كتب ابن القيم)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "zi9P8qwIdCY",
@@ -2063,10 +1691,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "pCk9GnCFhpw",
@@ -2085,10 +1711,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "MKL2Xw8icjs",
@@ -2099,18 +1723,16 @@
    "seconds": 543,
    "short": false,
    "published": "2026-01-11",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد",
     "الأخلاق"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "X7okvd3EFSo",
@@ -2138,17 +1760,15 @@
    "seconds": 498,
    "short": false,
    "published": "2026-01-03",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "evvJRvli-4c",
@@ -2159,17 +1779,15 @@
    "seconds": 598,
    "short": false,
    "published": "2025-12-28",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "5Kj6v3TqprU",
@@ -2180,17 +1798,15 @@
    "seconds": 743,
    "short": false,
    "published": "2025-12-28",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "ouDcZY11KAw",
@@ -2208,10 +1824,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "Da7_dlBI5s0",
@@ -2227,10 +1841,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "5jac5khyivk",
@@ -2241,15 +1853,13 @@
    "seconds": 732,
    "short": false,
    "published": "2025-12-16",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "Fh_dFNibg_8",
@@ -2265,10 +1875,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "w7miuIYceDM",
@@ -2279,17 +1887,15 @@
    "seconds": 839,
    "short": false,
    "published": "2025-12-03",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "KVIl_0e-lhs",
@@ -2300,17 +1906,15 @@
    "seconds": 2041,
    "short": false,
    "published": "2025-12-02",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "T6RkCr537ew",
@@ -2326,10 +1930,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "Zuwi_m8a8oM",
@@ -2340,15 +1942,13 @@
    "seconds": 808,
    "short": false,
    "published": "2025-11-18",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "LMQDfdmaQn8",
@@ -2364,10 +1964,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "wBjS4lCxmL4",
@@ -2378,15 +1976,13 @@
    "seconds": 915,
    "short": false,
    "published": "2025-11-11",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "byp9NSc5Y5E",
@@ -2421,10 +2017,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "h3RY1mX2HgY",
@@ -2435,15 +2029,13 @@
    "seconds": 703,
    "short": false,
    "published": "2025-11-04",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "nNE45FpqPxM",
@@ -2471,15 +2063,13 @@
    "seconds": 594,
    "short": false,
    "published": "2025-10-28",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "T4LMQ_MOT70",
@@ -2497,10 +2087,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "se2pQb6wjQ0",
@@ -2511,17 +2099,15 @@
    "seconds": 668,
    "short": false,
    "published": "2025-10-21",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "TclTTUvYtV4",
@@ -2539,10 +2125,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "FfDE6aIn3KU",
@@ -2553,15 +2137,13 @@
    "seconds": 741,
    "short": false,
    "published": "2025-10-14",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "vfv3MCur0W4",
@@ -2591,18 +2173,16 @@
    "seconds": 472,
    "short": false,
    "published": "2025-10-09",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد",
     "الرقائق"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "85uE52Zp8rc",
@@ -2613,17 +2193,15 @@
    "seconds": 718,
    "short": false,
    "published": "2025-10-02",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "ملتقى (التوحيد أولاً)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "-G81RbXyThU",
@@ -2641,10 +2219,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "obeBeYr9baQ",
@@ -2662,10 +2238,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "mZwgP5bIR1E",
@@ -2696,12 +2270,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "برنامج الكتاب الواحد (الأول)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "eX-K8omOWbA",
@@ -2717,10 +2289,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "VIFOuwR6GQg",
@@ -2736,12 +2306,10 @@
    "topics": [
     "الصلاة"
    ],
-   "series": "برنامج الكتاب الواحد (الأول)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "X7fKJdIbjPM",
@@ -2755,12 +2323,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "برنامج الكتاب الواحد (الأول)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "nAA3-f7zDb0",
@@ -2774,12 +2340,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "برنامج الكتاب الواحد (الأول)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "dWc2aU8W5QQ",
@@ -2793,12 +2357,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "برنامج الكتاب الواحد (الأول)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "Z_t6JIylI1E",
@@ -2812,12 +2374,10 @@
    "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "برنامج الكتاب الواحد (الأول)",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-szucvuSNapA287HlobvspT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "YkVr7tdx5gQ",
@@ -2901,10 +2461,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "YBTeO1An_EM",
@@ -2922,10 +2480,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "20cNEekgcOw",
@@ -2943,10 +2499,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "kATVCtinj1o",
@@ -2962,10 +2516,8 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "tLxhh99mIV4",
@@ -2976,17 +2528,15 @@
    "seconds": 1393,
    "short": false,
    "published": "2025-03-21",
-   "type": "majlis",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "المجالس الفقهية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "DVQcmumgIqo",
@@ -3003,12 +2553,10 @@
     "الصيام ورمضان",
     "الزكاة والصدقة"
    ],
-   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "W0zHu3wI85c",
@@ -3025,12 +2573,10 @@
     "الصيام ورمضان",
     "الزكاة والصدقة"
    ],
-   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "egyrYtGv7_I",
@@ -3047,12 +2593,10 @@
     "الصيام ورمضان",
     "الزكاة والصدقة"
    ],
-   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "4bZPrgwh6M4",
@@ -3063,17 +2607,15 @@
    "seconds": 990,
    "short": false,
    "published": "2025-03-14",
-   "type": "majlis",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "المجالس الفقهية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "WSashDJxvho",
@@ -3091,10 +2633,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "srTrX-rEMcA",
@@ -3128,12 +2668,10 @@
     "الصيام ورمضان",
     "الزكاة والصدقة"
    ],
-   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "WxCbFndAiyY",
@@ -3150,12 +2688,10 @@
     "الصيام ورمضان",
     "الزكاة والصدقة"
    ],
-   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "HVB6oYAjoK8",
@@ -3166,17 +2702,15 @@
    "seconds": 555,
    "short": false,
    "published": "2025-03-07",
-   "type": "majlis",
+   "type": "khutba",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "المجالس الفقهية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "ou8CXWm2nVQ",
@@ -3194,10 +2728,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "vtXlK4hQj6o",
@@ -3214,12 +2746,10 @@
     "الصيام ورمضان",
     "الزكاة والصدقة"
    ],
-   "series": "شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "mBYzdpBO_J0",
@@ -3271,10 +2801,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "Z5uLYiH04rk",
@@ -3311,10 +2839,8 @@
    ],
    "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "UFcxqMTPn7A",
