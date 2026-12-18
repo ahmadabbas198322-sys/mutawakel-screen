@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:54:08.232Z",
+ "updated": "2026-12-18T22:41:07.709Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
@@ -17,7 +17,7 @@
    "id": "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG",
    "title": "الملتقى الرمضاني 1447ه",
    "type": "multaqa",
-   "count": 3
+   "count": 0
   },
   {
    "id": "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb",
@@ -1433,15 +1433,13 @@
    "seconds": 1099,
    "short": false,
    "published": "2026-02-28",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [],
-   "series": "الملتقى الرمضاني 1447ه",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "K4557GH7xzk",
@@ -1509,17 +1507,15 @@
    "seconds": 1564,
    "short": false,
    "published": "2026-02-24",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "الملتقى الرمضاني 1447ه",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "1eZefAeQF4g",
@@ -1703,17 +1699,15 @@
    "seconds": 1088,
    "short": false,
    "published": "2026-02-20",
-   "type": "multaqa",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "الملتقى الرمضاني 1447ه",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "oya6ysWgA_Y",
