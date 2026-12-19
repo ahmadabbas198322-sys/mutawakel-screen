@@ -11,6 +11,16 @@ function makeClient(fetchFn) {
     cookie: 'CONSENT=YES+1; SOCS=CAI',
   };
   let cfg = null;
+  let channelId = null;
+  async function rssDates() {
+    const out = {};
+    if (!channelId) return out;
+    try {
+      const xml = await (await fetchFn(`${YT}/feeds/videos.xml?channel_id=${channelId}`, { headers })).text();
+      for (const m of xml.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>[\s\S]*?<published>(\d{4}-\d{2}-\d{2})/g)) out[m[1]] = m[2];
+    } catch (e) {}
+    return out;
+  }
   async function page(path) {
     const r = await fetchFn(YT + path, { headers });
     const html = await r.text();
@@ -18,6 +28,8 @@ function makeClient(fetchFn) {
     const key = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/);
     const ver = html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/);
     if (key && ver) cfg = { key: key[1], version: ver[1] };
+    const ch = html.match(/"externalId":"(UC[\w-]{22})"/) || html.match(/"channelId":"(UC[\w-]{22})"/);
+    if (ch && !channelId) channelId = ch[1];
     const pr = html.match(/var ytInitialPlayerResponse = (\{.*?\});(?:var|<\/script>)/s);
     return {
       data: m ? JSON.parse(m[1]) : null,
@@ -36,7 +48,7 @@ function makeClient(fetchFn) {
     });
     return r.json();
   }
-  return { page, browseCont };
+  return { page, browseCont, rssDates };
 }
 
 function lockups(d) {
@@ -128,7 +140,7 @@ async function videoDetails(client, id) {
   return {
     description: vd.shortDescription || '',
     seconds: Number(vd.lengthSeconds || 0),
-    published: (mf.publishDate || mf.uploadDate || '').slice(0, 10),
+    published: (mf.publishDate || mf.uploadDate || mf.liveBroadcastDetails?.startTimestamp || '').slice(0, 10),
     live: !!vd.isLiveContent,
   };
 }
@@ -294,16 +306,23 @@ async function scrapeChannel(fetchFn, handle, cache, log = () => {}) {
   tabs.shorts.forEach((v) => add(v, { short: true }));
   for (const p of playlists) for (const v of p.vids) { add(v); items.get(v.id).playlists.push({ id: p.id, title: p.title }); }
 
+  const rss = await client.rssDates();
+  log(`rss dates: ${Object.keys(rss).length}`);
+  const today = new Date().toISOString().slice(0, 10);
   const out = [];
   for (const v of items.values()) {
     let d = cache[v.id];
-    if (!d || d.v !== 2) {
+    if (!d || d.v !== 2 || (!d.published && !rss[v.id] && !d.tried)) {
+      const firstSeen = (d && d.firstSeen) || today;
       try { d = { v: 2, ...(await videoDetails(client, v.id)) }; } catch (e) { d = { v: 0, description: '', seconds: 0, published: '' }; }
+      d.firstSeen = firstSeen;
+      d.tried = true;
       cache[v.id] = d;
     }
+    if (!d.published && rss[v.id]) d.published = rss[v.id];
     v.description = d.description;
     v.seconds = d.seconds || toSeconds(v.len);
-    v.published = d.published;
+    v.published = d.published || d.firstSeen || today;
     const c = classify(v);
     out.push({
       id: v.id,
