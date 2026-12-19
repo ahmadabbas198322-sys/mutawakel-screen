@@ -37,6 +37,9 @@
 
     const/4 v4, 0x1
 
+    const-wide/32 v2, 0x493e0
+    invoke-static {v0, v2, v3}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
+
     :try_start_0
     invoke-virtual {p3}, Landroid/webkit/WebChromeClient$FileChooserParams;->createIntent()Landroid/content/Intent;
 

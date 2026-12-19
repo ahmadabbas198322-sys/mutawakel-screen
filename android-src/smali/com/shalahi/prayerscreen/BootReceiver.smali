@@ -12,8 +12,7 @@
     const/4 v0, 0x1
     :try_b
     invoke-static {p1}, Lcom/shalahi/prayerscreen/Scheduler;->apply(Landroid/content/Context;)V
-    invoke-static {p1}, Lcom/shalahi/prayerscreen/Scheduler;->isTv(Landroid/content/Context;)Z
-    move-result v0
+    const/4 v0, 0x1
     :try_b_end
     .catch Ljava/lang/Throwable; {:try_b .. :try_b_end} :b_err
     goto :b_chk

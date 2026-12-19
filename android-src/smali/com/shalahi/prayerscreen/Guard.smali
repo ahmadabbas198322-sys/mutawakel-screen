@@ -291,3 +291,22 @@
     move-result-object v0
     return-object v0
 .end method
+
+# يطلّع للواجهة الرئيسية حق الرسيفر ويوقف الحارس المدة المعطاة
+.method public static home(Landroid/content/Context;J)V
+    .registers 6
+    invoke-static {p0, p1, p2}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
+    :try_h
+    new-instance v0, Landroid/content/Intent;
+    const-string v1, "android.intent.action.MAIN"
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    const-string v1, "android.intent.category.HOME"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+    const/high16 v1, 0x10000000
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_h_end
+    .catch Ljava/lang/Throwable; {:try_h .. :try_h_end} :e
+    :e
+    return-void
+.end method

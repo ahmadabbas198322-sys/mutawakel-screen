@@ -662,3 +662,55 @@
     const/4 v1, 0x0
     return v1
 .end method
+
+.method public guardSet(ZIZ)V
+    .registers 5
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    iget-object v0, p0, Lcom/shalahi/prayerscreen/Bridge;->ctx:Landroid/content/Context;
+    invoke-static {v0, p1, p2, p3}, Lcom/shalahi/prayerscreen/Guard;->setCfg(Landroid/content/Context;ZIZ)V
+    return-void
+.end method
+
+.method public guardPause(I)V
+    .registers 7
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    iget-object v0, p0, Lcom/shalahi/prayerscreen/Bridge;->ctx:Landroid/content/Context;
+    int-to-long v1, p1
+    const-wide/32 v3, 0xea60
+    mul-long/2addr v1, v3
+    invoke-static {v0, v1, v2}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
+    return-void
+.end method
+
+.method public guardState()Ljava/lang/String;
+    .registers 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    iget-object v0, p0, Lcom/shalahi/prayerscreen/Bridge;->ctx:Landroid/content/Context;
+    invoke-static {v0}, Lcom/shalahi/prayerscreen/Guard;->state(Landroid/content/Context;)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public overlayOpen()V
+    .registers 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    iget-object v0, p0, Lcom/shalahi/prayerscreen/Bridge;->ctx:Landroid/content/Context;
+    invoke-static {v0}, Lcom/shalahi/prayerscreen/Guard;->openOverlay(Landroid/content/Context;)V
+    return-void
+.end method
+
+.method public goHome(I)V
+    .registers 7
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    iget-object v0, p0, Lcom/shalahi/prayerscreen/Bridge;->ctx:Landroid/content/Context;
+    int-to-long v1, p1
+    const-wide/32 v3, 0xea60
+    mul-long/2addr v1, v3
+    invoke-static {v0, v1, v2}, Lcom/shalahi/prayerscreen/Guard;->home(Landroid/content/Context;J)V
+    return-void
+.end method

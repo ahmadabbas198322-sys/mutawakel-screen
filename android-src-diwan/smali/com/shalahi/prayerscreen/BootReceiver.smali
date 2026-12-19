@@ -21,9 +21,7 @@
     :try_start_0
     invoke-static {p1}, Lcom/shalahi/prayerscreen/Scheduler;->apply(Landroid/content/Context;)V
 
-    invoke-static {p1}, Lcom/shalahi/prayerscreen/Scheduler;->isTv(Landroid/content/Context;)Z
-
-    move-result v0
+    const/4 v0, 0x1
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -38,6 +36,16 @@
     return-void
 
     :cond_0
+    const/4 v0, 0x1
+    :try_gb
+    invoke-static {p1}, Lcom/shalahi/prayerscreen/Guard;->boot(Landroid/content/Context;)Z
+    move-result v0
+    :try_gb_end
+    .catch Ljava/lang/Throwable; {:try_gb .. :try_gb_end} :gbe
+    :gbe
+    if-nez v0, :go
+    return-void
+    :go
     new-instance v0, Landroid/content/Intent;
 
     const-class v1, Lcom/shalahi/prayerscreen/MainActivity;

@@ -111,9 +111,6 @@
 
 .method private askOverlayOnce()V
     .registers 6
-    invoke-static {p0}, Lcom/shalahi/prayerscreen/Scheduler;->isTv(Landroid/content/Context;)Z
-    move-result v0
-    if-eqz v0, :done
     const-string v0, "p"
     const/4 v1, 0x0
     invoke-virtual {p0, v0, v1}, Lcom/shalahi/prayerscreen/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;

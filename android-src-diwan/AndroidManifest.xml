@@ -23,5 +23,6 @@
             </intent-filter>
         </receiver>
         <receiver android:exported="false" android:name="com.shalahi.prayerscreen.AlarmReceiver"/>
+        <receiver android:exported="false" android:name="com.shalahi.prayerscreen.GuardReceiver"/>
     </application>
 </manifest>

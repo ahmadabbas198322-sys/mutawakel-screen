@@ -12,8 +12,8 @@ packageInfo:
   forcedPackageId: 127
   renameManifestPackage: com.mutawakel.diwan
 versionInfo:
-  versionCode: 28
-  versionName: 3.7
+  versionCode: 29
+  versionName: 3.8
 resourcesAreCompressed: false
 sharedLibrary: false
 sparseResources: false

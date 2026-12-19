@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.shalahi.prayerscreen" android:versionCode="48" android:versionName="7.5">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.shalahi.prayerscreen" android:versionCode="50" android:versionName="7.6">
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
