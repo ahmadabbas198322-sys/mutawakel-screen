@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:38:28.441Z",
+ "updated": "2026-12-19T03:46:58.269Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
@@ -59,7 +59,7 @@
    "id": "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT",
    "title": "خطب الجمعة",
    "type": "khutba",
-   "count": 34
+   "count": 35
   }
  ],
  "items": [
@@ -3334,6 +3334,25 @@
    "tagged": false,
    "needsReview": true,
    "playlists": []
+  },
+  {
+   "id": "5f3dH10eyhc",
+   "src": "youtube",
+   "title": "ولا تبغ الفساد في الأرض",
+   "rawTitle": "ولا تبغ الفساد في الأرض/ د. أحمد المتوكل",
+   "speaker": "د. أحمد المتوكل",
+   "seconds": 1026,
+   "short": false,
+   "published": "",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
   }
  ]
 }
