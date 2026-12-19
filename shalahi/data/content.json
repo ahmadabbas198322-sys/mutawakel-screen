@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T03:46:58.269Z",
+ "updated": "2026-12-19T04:22:56.195Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
@@ -63,6 +63,25 @@
   }
  ],
  "items": [
+  {
+   "id": "5f3dH10eyhc",
+   "src": "youtube",
+   "title": "ولا تبغ الفساد في الأرض",
+   "rawTitle": "ولا تبغ الفساد في الأرض/ د. أحمد المتوكل",
+   "speaker": "د. أحمد المتوكل",
+   "seconds": 1026,
+   "short": false,
+   "published": "2026-12-19",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
   {
    "id": "es8YWo23sg0",
    "src": "youtube",
@@ -3334,25 +3353,6 @@
    "tagged": false,
    "needsReview": true,
    "playlists": []
-  },
-  {
-   "id": "5f3dH10eyhc",
-   "src": "youtube",
-   "title": "ولا تبغ الفساد في الأرض",
-   "rawTitle": "ولا تبغ الفساد في الأرض/ د. أحمد المتوكل",
-   "speaker": "د. أحمد المتوكل",
-   "seconds": 1026,
-   "short": false,
-   "published": "",
-   "type": "khutba",
-   "bab": "",
-   "topics": [],
-   "series": "",
-   "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
-   ]
   }
  ]
 }
