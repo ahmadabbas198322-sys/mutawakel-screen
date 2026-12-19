@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:46:45.378Z",
+ "updated": "2026-12-19T09:43:23.569Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
@@ -23,7 +23,7 @@
    "id": "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb",
    "title": "صلاة التراويح 1447 هـ",
    "type": "tilawa",
-   "count": 0
+   "count": 25
   },
   {
    "id": "PLx2oJf9bWa-sNvXOnlPgp0sdRrGf37LKs",
@@ -63,6 +63,23 @@
   }
  ],
  "items": [
+  {
+   "id": "DNuVRwCa68o",
+   "src": "youtube",
+   "title": "دحض الغفلة بذكر موت الفجأة",
+   "rawTitle": "دحض الغفلة بذكر موت الفجأة",
+   "speaker": "",
+   "seconds": 580,
+   "short": false,
+   "published": "2026-12-19",
+   "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
   {
    "id": "5f3dH10eyhc",
    "src": "youtube",
@@ -1181,8 +1198,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "5PWAGpm3Ymg",
@@ -1198,8 +1217,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "U6QGKbR0Tu8",
@@ -1215,8 +1236,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "OKAF4eX4RQI",
@@ -1232,8 +1255,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "N0HamePM90U",
@@ -1249,8 +1274,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "YswfAcWIFJM",
@@ -1348,8 +1375,48 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "rXOKYkJ9vdA",
+   "src": "youtube",
+   "title": "دعاء القارئ عبدالله السعدي",
+   "rawTitle": "دعاء القارئ عبدالله السعدي | صلاة التراويح (ليلة 10 رمضان 1447ه)",
+   "speaker": "القارئ عبدالله السعدي",
+   "seconds": 320,
+   "short": false,
+   "published": "2026-03-04",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "F_0CkKvGaXc",
+   "src": "youtube",
+   "title": "ما تيسر من سورة الأحزاب",
+   "rawTitle": "ما تيسر من سورة الأحزاب | القارئ عبدالله السعدي | (ليلة 10 رمضان 1447ه)",
+   "speaker": "القارئ عبدالله السعدي",
+   "seconds": 415,
+   "short": false,
+   "published": "2026-03-04",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "9Tuyw0casqE",
@@ -1464,8 +1531,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "HlIHS7Cnfyw",
@@ -1489,6 +1558,25 @@
    ]
   },
   {
+   "id": "1eZefAeQF4g",
+   "src": "youtube",
+   "title": "دعاء القارئ الشيخ أحمد المتوكل",
+   "rawTitle": "دعاء القارئ الشيخ أحمد المتوكل | صلاة التراويح (ليلة 8 رمضان 1447ه)",
+   "speaker": "الشيخ أحمد المتوكل",
+   "seconds": 323,
+   "short": false,
+   "published": "2026-02-24",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
    "id": "9t9gTmBvs7Y",
    "src": "youtube",
    "title": "ما تيسر من سورة الأعراف",
@@ -1502,8 +1590,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "tr7AtS0AU7k",
@@ -1519,8 +1609,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "LFLpUcm1BvM",
@@ -1536,8 +1628,29 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "qmATj9J6eLk",
+   "src": "youtube",
+   "title": "دعاء القارئ الشيخ هشام المقدشي",
+   "rawTitle": "دعاء القارئ الشيخ هشام المقدشي | صلاة التراويح (ليلة 5 رمضان 1447ه)",
+   "speaker": "الشيخ هشام المقدشي",
+   "seconds": 377,
+   "short": false,
+   "published": "2026-02-21",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "MFLkdPiq8gs",
@@ -1574,8 +1687,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "rcmLfaB65rM",
@@ -1591,8 +1706,10 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "fdTq_5uHVU0",
@@ -1635,6 +1752,44 @@
    ]
   },
   {
+   "id": "oya6ysWgA_Y",
+   "src": "youtube",
+   "title": "دعاء القارئ سلطان الجمعان ليلة 4 رمضان 1447هـ",
+   "rawTitle": "دعاء القارئ سلطان الجمعان من صلاة التراويح ليلة 4 رمضان 1447هـ.",
+   "speaker": "القارئ سلطان الجمعان",
+   "seconds": 166,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "kjURWlCSCGg",
+   "src": "youtube",
+   "title": "دعاء القارئ نواف النومس",
+   "rawTitle": "دعاء القارئ نواف النومس |صلاة التراويح (ليلة 3 رمضان 1447ه)",
+   "speaker": "القارئ نواف النومس",
+   "seconds": 425,
+   "short": false,
+   "published": "2026-02-20",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
    "id": "J1CtSlEySwc",
    "src": "youtube",
    "title": "مرحبا بمطهر القلوب",
@@ -1667,8 +1822,48 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "L1A7EawaWk0",
+   "src": "youtube",
+   "title": "دعاء القارئ عبدالرحمن شلبي ليلة 2 رمضان 1447هـ",
+   "rawTitle": "دعاء القارئ عبدالرحمن شلبي من صلاة التراويح ليلة 2 رمضان 1447هـ.",
+   "speaker": "القارئ عبدالرحمن شلبي",
+   "seconds": 305,
+   "short": false,
+   "published": "2026-02-18",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "KxwTH2eTytU",
+   "src": "youtube",
+   "title": "سورة الأعلى",
+   "rawTitle": "سورة الأعلى | القارئ عبدالرحمن شلبي |صلاة التراويح (ليلة 2 رمضان 1447ه)",
+   "speaker": "القارئ عبدالرحمن شلبي",
+   "seconds": 90,
+   "short": false,
+   "published": "2026-02-18",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "llhD5irfqYQ",
@@ -1684,8 +1879,67 @@
    "topics": [],
    "series": "",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "-Ykvrmq5-TQ",
+   "src": "youtube",
+   "title": "دعاء القارئ أحمد المتوكل ليلة 1 رمضان 1447هـ",
+   "rawTitle": "دعاء القارئ أحمد المتوكل من صلاة التراويح ليلة 1 رمضان 1447هـ.",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 268,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "EhQg17w1pNc",
+   "src": "youtube",
+   "title": "سورة الكافرون",
+   "rawTitle": "سورة الكافرون | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 32,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
+  },
+  {
+   "id": "-BetL-wnWuo",
+   "src": "youtube",
+   "title": "سورة القدر",
+   "rawTitle": "سورة القدر | القارئ أحمد المتوكل |صلاة التراويح (ليلة 1 رمضان 1447ه)",
+   "speaker": "القارئ أحمد المتوكل",
+   "seconds": 36,
+   "short": false,
+   "published": "2026-02-17",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-sUiSUWHMPKbgeTT3i0QNTb"
+   ]
   },
   {
    "id": "cn94BJdy_KE",
