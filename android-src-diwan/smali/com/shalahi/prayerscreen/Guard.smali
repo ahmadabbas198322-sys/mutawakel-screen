@@ -294,7 +294,7 @@
 
 # يطلّع للواجهة الرئيسية حق الرسيفر ويوقف الحارس المدة المعطاة
 .method public static home(Landroid/content/Context;J)V
-    .registers 6
+    .registers 12
     invoke-static {p0, p1, p2}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
     :try_h
     new-instance v0, Landroid/content/Intent;
@@ -302,11 +302,63 @@
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
     const-string v1, "android.intent.category.HOME"
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    move-result-object v1
+    const/4 v2, 0x0
+    invoke-virtual {v1, v0, v2}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
+    move-result-object v3
+    invoke-interface {v3}, Ljava/util/List;->size()I
+    move-result v4
+    const/4 v5, 0x0
+    :loop
+    if-ge v5, v4, :go
+    invoke-interface {v3, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v6
+    check-cast v6, Landroid/content/pm/ResolveInfo;
+    iget-object v6, v6, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    iget-object v7, v6, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+    const-string v8, "settings"
+    invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v8
+    if-nez v8, :next
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object v8
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v8
+    if-nez v8, :next
+    const-string v8, "android"
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v8
+    if-nez v8, :next
+    iget-object v8, v6, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
+    invoke-virtual {v0, v7, v8}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    goto :go
+    :next
+    add-int/lit8 v5, v5, 0x1
+    goto :loop
+    :go
     const/high16 v1, 0x10000000
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_h_end
     .catch Ljava/lang/Throwable; {:try_h .. :try_h_end} :e
+    :e
+    return-void
+.end method
+
+# يفتح الإعدادات الرئيسية حق الرسيفر ويوقف الحارس المدة المعطاة
+.method public static settings(Landroid/content/Context;J)V
+    .registers 6
+    invoke-static {p0, p1, p2}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
+    :try_s
+    new-instance v0, Landroid/content/Intent;
+    const-string v1, "android.settings.SETTINGS"
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    const/high16 v1, 0x10000000
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_s_end
+    .catch Ljava/lang/Throwable; {:try_s .. :try_s_end} :e
     :e
     return-void
 .end method
