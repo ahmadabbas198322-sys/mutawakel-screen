@@ -3,6 +3,7 @@
 
 .field private web:Landroid/webkit/WebView;
 .field public static cb:Landroid/webkit/ValueCallback;
+.field public static fg:Z
 
 .method public constructor <init>()V
     .registers 1
@@ -74,11 +75,26 @@
 .method protected onResume()V
     .registers 2
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
+    const/4 v0, 0x1
+    sput-boolean v0, Lcom/shalahi/prayerscreen/MainActivity;->fg:Z
     invoke-direct {p0}, Lcom/shalahi/prayerscreen/MainActivity;->hideUi()V
     iget-object v0, p0, Lcom/shalahi/prayerscreen/MainActivity;->web:Landroid/webkit/WebView;
     if-eqz v0, :n
     invoke-virtual {v0}, Landroid/webkit/WebView;->onResume()V
     :n
+    return-void
+.end method
+
+.method protected onPause()V
+    .registers 2
+    invoke-super {p0}, Landroid/app/Activity;->onPause()V
+    const/4 v0, 0x0
+    sput-boolean v0, Lcom/shalahi/prayerscreen/MainActivity;->fg:Z
+    :try_g
+    invoke-static {p0}, Lcom/shalahi/prayerscreen/Guard;->paused(Landroid/content/Context;)V
+    :try_g_end
+    .catch Ljava/lang/Throwable; {:try_g .. :try_g_end} :c
+    :c
     return-void
 .end method
 
@@ -125,6 +141,8 @@
     new-instance v3, Landroid/content/Intent;
     const-string v4, "android.settings.action.MANAGE_OVERLAY_PERMISSION"
     invoke-direct {v3, v4, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+    const-wide/32 v0, 0x2bf20
+    invoke-static {p0, v0, v1}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
     invoke-virtual {p0, v3}, Lcom/shalahi/prayerscreen/MainActivity;->startActivity(Landroid/content/Intent;)V
     :try_end
     .catch Ljava/lang/Exception; {:try_start .. :try_end} :done

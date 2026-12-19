@@ -23,6 +23,16 @@
     if-nez v0, :tv
     return-void
     :tv
+    const/4 v0, 0x1
+    :try_gb
+    invoke-static {p1}, Lcom/shalahi/prayerscreen/Guard;->boot(Landroid/content/Context;)Z
+    move-result v0
+    :try_gb_end
+    .catch Ljava/lang/Throwable; {:try_gb .. :try_gb_end} :gbe
+    :gbe
+    if-nez v0, :go
+    return-void
+    :go
     new-instance v0, Landroid/content/Intent;
     const-class v1, Lcom/shalahi/prayerscreen/MainActivity;
     invoke-direct {v0, p1, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V

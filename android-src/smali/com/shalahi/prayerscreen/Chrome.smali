@@ -20,6 +20,8 @@
     :nocb
     sput-object p2, Lcom/shalahi/prayerscreen/MainActivity;->cb:Landroid/webkit/ValueCallback;
     const/4 v4, 0x1
+    const-wide/32 v2, 0x493e0
+    invoke-static {v0, v2, v3}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
     :try1
     invoke-virtual {p3}, Landroid/webkit/WebChromeClient$FileChooserParams;->createIntent()Landroid/content/Intent;
     move-result-object v1
