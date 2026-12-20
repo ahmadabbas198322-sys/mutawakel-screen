@@ -9,7 +9,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIWAN = '--diwan' in sys.argv
 if DIWAN: sys.argv.remove('--diwan')
 R = os.path.join(REPO, 'diwan') if DIWAN else REPO
-TOP = ['adhan.mp3', 'adhkar.jpg', 'adhkar-l.jpg', 'brand.png', 'parch.jpg', 'hls.min.js', 'hls.LICENSE'] if DIWAN else ['adhan.mp3', 'adhkar.jpg', 'brand.png', 'parch.jpg']
+TOP = ['adhan.mp3', 'adhkar.jpg', 'adhkar-l.jpg', 'brand.png', 'parch.jpg', 'hls.min.js', 'hls.LICENSE'] if DIWAN else ['adhan.mp3', 'takbir.mp3', 'adhkar.jpg', 'brand.png', 'parch.jpg']
 DIRS = ['bg', 'days', 'fonts', 'gmonths', 'months', 'thumbs']
 def files():
     out = [f for f in TOP if os.path.isfile(os.path.join(R, f))]
