@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:51:47.598Z",
+ "updated": "2026-12-20T04:53:49.274Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
@@ -193,6 +193,23 @@
    "playlists": []
   },
   {
+   "id": "M4M-Gy0Jckk",
+   "src": "youtube",
+   "title": "الاستعجال في الطلاق",
+   "rawTitle": "الاستعجال في الطلاق د علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 79,
+   "short": true,
+   "published": "2026-11-24",
+   "type": "fatwa",
+   "bab": "الطلاق",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
    "id": "tZAnfY-Pspo",
    "src": "youtube",
    "title": "العجلة أم الندامات",
@@ -203,6 +220,23 @@
    "published": "2026-11-21",
    "type": "khutba",
    "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "bAr-pCdhG4A",
+   "src": "youtube",
+   "title": "حكم إبرة النضارة",
+   "rawTitle": "حكم إبرة النضارة. د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 50,
+   "short": true,
+   "published": "2026-11-18",
+   "type": "fatwa",
+   "bab": "اللباس والزينة",
    "topics": [],
    "series": "",
    "tagged": false,
@@ -244,6 +278,40 @@
    "playlists": []
   },
   {
+   "id": "iWDrz6GXwBY",
+   "src": "youtube",
+   "title": "أحكام الطلاق الخمسة",
+   "rawTitle": "أحكام الطلاق الخمسة. د. مطلق الجاسر",
+   "speaker": "د. مطلق الجاسر",
+   "seconds": 134,
+   "short": true,
+   "published": "2026-11-13",
+   "type": "fatwa",
+   "bab": "الطلاق",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "eAdz61n8QxM",
+   "src": "youtube",
+   "title": "صلاة المغرب القارئ احمد المتوكل",
+   "rawTitle": "صلاة المغرب القارئ احمد المتوكل",
+   "speaker": "القارئ احمد المتوكل",
+   "seconds": 90,
+   "short": true,
+   "published": "2026-11-11",
+   "type": "tilawa",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
    "id": "xKUKgZOzuHc",
    "src": "youtube",
    "title": "الطلاق الجاسر",
@@ -255,6 +323,25 @@
    "type": "dars",
    "bab": "",
    "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "sSjVY97V6p4",
+   "src": "youtube",
+   "title": "أـهزأ بالدعاء وتزدريه؟!",
+   "rawTitle": "أـهزأ بالدعاء وتزدريه؟!",
+   "speaker": "",
+   "seconds": 80,
+   "short": true,
+   "published": "2026-11-10",
+   "type": "fatwa",
+   "bab": "",
+   "topics": [
+    "الدعاء"
+   ],
    "series": "",
    "tagged": false,
    "needsReview": true,
@@ -325,6 +412,23 @@
    "short": false,
    "published": "2026-10-27",
    "type": "dars",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "76Ax29s5BMg",
+   "src": "youtube",
+   "title": "لماذا الرجال قوامون على النساء ؟",
+   "rawTitle": "لماذا الرجال قوامون على النساء ؟ د. مساعد الجمهور",
+   "speaker": "د. مساعد الجمهور",
+   "seconds": 134,
+   "short": true,
+   "published": "2026-10-27",
+   "type": "fatwa",
    "bab": "",
    "topics": [],
    "series": "",
@@ -405,6 +509,25 @@
    "playlists": []
   },
   {
+   "id": "2_2Qrt_mCFQ",
+   "src": "youtube",
+   "title": "معنى حديث تنكح المرأة لأربع خصال",
+   "rawTitle": "معنى حديث تنكح المرأة لأربع خصال",
+   "speaker": "",
+   "seconds": 48,
+   "short": true,
+   "published": "2026-10-13",
+   "type": "fatwa",
+   "bab": "النكاح",
+   "topics": [
+    "الأسرة"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
    "id": "au9zg1B8Lsg",
    "src": "youtube",
    "title": "مداخل الشيطان. وطرق الوقاية منها",
@@ -422,15 +545,54 @@
    "playlists": []
   },
   {
+   "id": "48Q16gRPrw8",
+   "src": "youtube",
+   "title": "وهل يلعن الرجل والديه؟",
+   "rawTitle": "وهل يلعن الرجل والديه؟",
+   "speaker": "",
+   "seconds": 90,
+   "short": true,
+   "published": "2026-10-09",
+   "type": "fatwa",
+   "bab": "",
+   "topics": [
+    "بر الوالدين",
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "KNs0MaFp6Us",
+   "src": "youtube",
+   "title": "حفلات الطلاق",
+   "rawTitle": "حفلات الطلاق",
+   "speaker": "",
+   "seconds": 78,
+   "short": true,
+   "published": "2026-10-07",
+   "type": "fatwa",
+   "bab": "الطلاق",
+   "topics": [
+    "المناسبات والبدع"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
    "id": "yD5UVwhxPlA",
    "src": "youtube",
    "title": "هوس الاحتفالات",
    "rawTitle": "هوس الاحتفالات",
    "speaker": "",
    "seconds": 65,
-   "short": false,
+   "short": true,
    "published": "2026-10-06",
-   "type": "khutba",
+   "type": "clip",
    "bab": "",
    "topics": [
     "المناسبات والبدع"
@@ -2971,6 +3133,23 @@
    ]
   },
   {
+   "id": "srTrX-rEMcA",
+   "src": "youtube",
+   "title": "احرص على تدبر",
+   "rawTitle": "احرص على تدبر",
+   "speaker": "",
+   "seconds": 84,
+   "short": true,
+   "published": "2025-03-10",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
    "id": "XzIs9mxGa-4",
    "src": "youtube",
    "title": "المجلس الثاني: شرح كتاب الصيام والزكاة من كتاب اخصر المختصرات",
@@ -3079,6 +3258,40 @@
    ]
   },
   {
+   "id": "mBYzdpBO_J0",
+   "src": "youtube",
+   "title": "اللصقات العلاجية تفطر أم لا",
+   "rawTitle": "اللصقات العلاجية تفطر أم لا",
+   "speaker": "",
+   "seconds": 9,
+   "short": true,
+   "published": "2025-03-06",
+   "type": "fatwa",
+   "bab": "الصيام",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
+   "id": "6BaGOdCOtm0",
+   "src": "youtube",
+   "title": "احرص على التبر ولا تستعجل",
+   "rawTitle": "احرص على التبر ولا تستعجل",
+   "speaker": "",
+   "seconds": 110,
+   "short": true,
+   "published": "2025-03-06",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
+  {
    "id": "Xi-KLIJrb_w",
    "src": "youtube",
    "title": "يا من أدرك رمضان",
@@ -3098,6 +3311,25 @@
    "playlists": [
     "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
    ]
+  },
+  {
+   "id": "Z5uLYiH04rk",
+   "src": "youtube",
+   "title": "وخيرهم الذي يبدأ بالسلام",
+   "rawTitle": "وخيرهم الذي يبدأ بالسلام",
+   "speaker": "",
+   "seconds": 89,
+   "short": true,
+   "published": "2025-03-03",
+   "type": "clip",
+   "bab": "",
+   "topics": [
+    "الأخلاق"
+   ],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "aI9AiQ8kZDg",
