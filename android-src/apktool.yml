@@ -23,5 +23,5 @@ usesFramework:
   tag: null
 version: 2.10.0
 versionInfo:
-  versionCode: '51'
-  versionName: '7.7'
+  versionCode: '52'
+  versionName: '7.8'

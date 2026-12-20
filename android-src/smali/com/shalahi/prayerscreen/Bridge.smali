@@ -357,13 +357,14 @@
     return-object v0
 .end method
 
-.method public overlayOpen()V
+.method public overlayOpen()I
     .registers 2
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
     iget-object v0, p0, Lcom/shalahi/prayerscreen/Bridge;->ctx:Landroid/content/Context;
-    invoke-static {v0}, Lcom/shalahi/prayerscreen/Guard;->openOverlay(Landroid/content/Context;)V
-    return-void
+    invoke-static {v0}, Lcom/shalahi/prayerscreen/Guard;->openOverlay(Landroid/content/Context;)I
+    move-result v0
+    return v0
 .end method
 
 .method public goHome(I)V

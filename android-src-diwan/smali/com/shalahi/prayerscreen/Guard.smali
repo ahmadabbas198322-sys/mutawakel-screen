@@ -239,11 +239,43 @@
 .end method
 
 # يفتح صفحة إذن «الظهور فوق التطبيقات» ويوقف الحارس 3 دقائق عشان ما يقاطعها
-.method public static openOverlay(Landroid/content/Context;)V
+.method public static tryStart(Landroid/content/Context;Landroid/content/Intent;)Z
+    .registers 4
+    :try_a
+    const/high16 v0, 0x10000000
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    move-result-object v0
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->resolveActivity(Landroid/content/pm/PackageManager;)Landroid/content/ComponentName;
+    move-result-object v0
+    if-eqz v0, :no
+    invoke-virtual {v0}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "ResolverActivity"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-nez v1, :ok
+    const-string v1, "Unsupported"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v1
+    if-nez v1, :no
+    :ok
+    invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    const/4 v0, 0x1
+    return v0
+    :try_a_end
+    .catch Ljava/lang/Throwable; {:try_a .. :try_a_end} :no
+    :no
+    const/4 v0, 0x0
+    return v0
+.end method
+
+# يفتح صفحة إذن الظهور فوق التطبيقات، وإذا ما لقاها يجرب صفحة معلومات التطبيق ثم الإعدادات العامة
+# يرجع 1 صفحة الإذن، 2 صفحة الإذن العامة، 3 معلومات التطبيق، 4 الإعدادات، 0 ما انفتح شي
+.method public static openOverlay(Landroid/content/Context;)I
     .registers 6
     const-wide/32 v0, 0x2bf20
     invoke-static {p0, v0, v1}, Lcom/shalahi/prayerscreen/Guard;->hold(Landroid/content/Context;J)V
-    :try_s
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
     move-result-object v0
     const-string v1, "package"
@@ -253,13 +285,40 @@
     new-instance v1, Landroid/content/Intent;
     const-string v2, "android.settings.action.MANAGE_OVERLAY_PERMISSION"
     invoke-direct {v1, v2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-    const/high16 v2, 0x10000000
-    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-    invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-    :try_s_end
-    .catch Ljava/lang/Throwable; {:try_s .. :try_s_end} :e
-    :e
-    return-void
+    invoke-static {p0, v1}, Lcom/shalahi/prayerscreen/Guard;->tryStart(Landroid/content/Context;Landroid/content/Intent;)Z
+    move-result v3
+    if-eqz v3, :t2
+    const/4 v3, 0x1
+    return v3
+    :t2
+    new-instance v1, Landroid/content/Intent;
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    invoke-static {p0, v1}, Lcom/shalahi/prayerscreen/Guard;->tryStart(Landroid/content/Context;Landroid/content/Intent;)Z
+    move-result v3
+    if-eqz v3, :t3
+    const/4 v3, 0x2
+    return v3
+    :t3
+    new-instance v1, Landroid/content/Intent;
+    const-string v2, "android.settings.APPLICATION_DETAILS_SETTINGS"
+    invoke-direct {v1, v2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+    invoke-static {p0, v1}, Lcom/shalahi/prayerscreen/Guard;->tryStart(Landroid/content/Context;Landroid/content/Intent;)Z
+    move-result v3
+    if-eqz v3, :t4
+    const/4 v3, 0x3
+    return v3
+    :t4
+    new-instance v1, Landroid/content/Intent;
+    const-string v2, "android.settings.SETTINGS"
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    invoke-static {p0, v1}, Lcom/shalahi/prayerscreen/Guard;->tryStart(Landroid/content/Context;Landroid/content/Intent;)Z
+    move-result v3
+    if-eqz v3, :t5
+    const/4 v3, 0x4
+    return v3
+    :t5
+    const/4 v3, 0x0
+    return v3
 .end method
 
 # "on|sec|boot|overlay|ثواني الإيقاف الباقية"
