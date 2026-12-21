@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T04:53:49.274Z",
+ "updated": "2026-12-21T05:29:36.589Z",
  "playlists": [
   {
    "id": "PLx2oJf9bWa-sQ39n8efMKpnmxUy3VWLWr",
@@ -63,6 +63,23 @@
   }
  ],
  "items": [
+  {
+   "id": "ZLrVMAxkbLA",
+   "src": "youtube",
+   "title": "الموعد الذي لا يؤجل",
+   "rawTitle": "الموعد الذي لا يؤجل. فضيلة الشيخ د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 0,
+   "short": true,
+   "published": "2026-12-21",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": true,
+   "playlists": []
+  },
   {
    "id": "DNuVRwCa68o",
    "src": "youtube",
