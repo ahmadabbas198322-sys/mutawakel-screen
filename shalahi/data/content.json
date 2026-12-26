@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:48:22.171Z",
+ "updated": "2026-12-26T12:55:30.658Z",
  "playlists": [
   {
    "id": "PLIqc1M-FdGYc",
@@ -17,7 +17,7 @@
    "id": "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ",
    "title": "دروس التفسير الرمضانية",
    "type": "dars",
-   "count": 7
+   "count": 0
   },
   {
    "id": "PLx2oJf9bWa-tq03M2ZGrFjgqoqE_DufmG",
@@ -1215,12 +1215,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "emOzKrw6UVs",
@@ -1236,12 +1234,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "luN2drppmFE",
@@ -1371,12 +1367,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "5p4W-2jBpJE",
@@ -1392,12 +1386,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "F4OtLwaML50",
@@ -1413,12 +1405,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "BPxWZgnBCJk",
@@ -1491,12 +1481,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "QxF1MVsUVks",
@@ -1512,12 +1500,10 @@
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "دروس التفسير الرمضانية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-tKAW_5Fvq-TvAyfIGIxGzJ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "4Za3_0dr9vw",
