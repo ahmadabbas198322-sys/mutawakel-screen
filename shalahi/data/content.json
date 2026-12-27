@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T16:07:02.956Z",
+ "updated": "2026-12-27T20:38:39.264Z",
  "playlists": [
   {
    "id": "PLIqc1M-FdGYc",
@@ -41,7 +41,7 @@
    "id": "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO",
    "title": "ملتقى (التوحيد أولاً)",
    "type": "multaqa",
-   "count": 0
+   "count": 19
   },
   {
    "id": "PLx2oJf9bWa-szucvuSNapA287HlobvspT",
@@ -1779,13 +1779,15 @@
    "seconds": 615,
    "short": false,
    "published": "2026-02-20",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "R8s_Td6S2O4",
@@ -2007,15 +2009,17 @@
    "seconds": 892,
    "short": false,
    "published": "2026-02-14",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "cEjbvNg3kME",
@@ -2047,13 +2051,15 @@
    "seconds": 906,
    "short": false,
    "published": "2026-02-02",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "1rddIODeIzQ",
@@ -2104,15 +2110,17 @@
    "seconds": 1385,
    "short": false,
    "published": "2026-01-26",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "NsYDwTkHi-8",
@@ -2186,16 +2194,18 @@
    "seconds": 543,
    "short": false,
    "published": "2026-01-11",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد",
     "الأخلاق"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "X7okvd3EFSo",
@@ -2223,15 +2233,17 @@
    "seconds": 498,
    "short": false,
    "published": "2026-01-03",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "evvJRvli-4c",
@@ -2242,15 +2254,17 @@
    "seconds": 598,
    "short": false,
    "published": "2025-12-28",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "5Kj6v3TqprU",
@@ -2261,15 +2275,17 @@
    "seconds": 743,
    "short": false,
    "published": "2025-12-28",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "ouDcZY11KAw",
@@ -2320,13 +2336,15 @@
    "seconds": 732,
    "short": false,
    "published": "2025-12-16",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "Fh_dFNibg_8",
@@ -2356,15 +2374,17 @@
    "seconds": 839,
    "short": false,
    "published": "2025-12-03",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "KVIl_0e-lhs",
@@ -2375,15 +2395,17 @@
    "seconds": 2041,
    "short": false,
    "published": "2025-12-02",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "T6RkCr537ew",
@@ -2413,13 +2435,15 @@
    "seconds": 808,
    "short": false,
    "published": "2025-11-18",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "LMQDfdmaQn8",
@@ -2449,13 +2473,15 @@
    "seconds": 915,
    "short": false,
    "published": "2025-11-11",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "byp9NSc5Y5E",
@@ -2504,13 +2530,15 @@
    "seconds": 703,
    "short": false,
    "published": "2025-11-04",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "nNE45FpqPxM",
@@ -2538,13 +2566,15 @@
    "seconds": 594,
    "short": false,
    "published": "2025-10-28",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "T4LMQ_MOT70",
@@ -2576,15 +2606,17 @@
    "seconds": 668,
    "short": false,
    "published": "2025-10-21",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "الثبات والابتلاء"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "TclTTUvYtV4",
@@ -2616,13 +2648,15 @@
    "seconds": 741,
    "short": false,
    "published": "2025-10-14",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "vfv3MCur0W4",
@@ -2652,16 +2686,18 @@
    "seconds": 472,
    "short": false,
    "published": "2025-10-09",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد",
     "الرقائق"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "85uE52Zp8rc",
@@ -2672,15 +2708,17 @@
    "seconds": 718,
    "short": false,
    "published": "2025-10-02",
-   "type": "dars",
+   "type": "multaqa",
    "bab": "",
    "topics": [
     "العقيدة والتوحيد"
    ],
-   "series": "",
+   "series": "ملتقى (التوحيد أولاً)",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-vbeFBiNhcLMgx2p6jGQAvO"
+   ]
   },
   {
    "id": "-G81RbXyThU",
