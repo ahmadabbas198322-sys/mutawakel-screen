@@ -28,7 +28,7 @@ nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}nav button{flex:1;te
 .row{width:100%;text-align:right;gap:12px}.row strong{white-space:nowrap}.tap{min-height:60px}.busy{opacity:.45}.two{display:flex;flex-direction:column;gap:2px;font-size:14px;white-space:nowrap}.two i{font-style:normal;display:flex;justify-content:space-between;gap:9px}.two b{font-size:15.5px}.bad{color:#A2431F}
 .empty{color:#4A6663;padding:14px 2px;font-size:15px;line-height:1.7}.big0{font-size:20px}.status{background:#F6E3B4;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:700}
 .months .late{background:#F6E3B4;border-color:#E3B341}.months .fut,.months .none{background:#E9F0EE;border-color:#CFDCD9;color:#5B7572}
-.btn{width:100%;align-items:center;min-height:52px}.btn.line{background:none;border:1.5px solid #0E4F4D;color:#0E4F4D}.btn.red{border-color:#A2431F;color:#A2431F}
+.btn{width:100%;align-items:center;min-height:52px}.btn.line{background:none;border:1.5px solid #0E4F4D;color:#0E4F4D}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn.red{border-color:#A2431F;color:#A2431F}
 .tiles{margin-bottom:10px}.tiles button{background:#fff;border-radius:14px;padding:15px;text-align:right}.tiles svg{width:30px;color:#0E4F4D}
 .seg button{flex:1;text-align:center;padding:9px 4px;font-size:15px;border-radius:8px;min-height:42px}.seg .on{background:#fff;font-weight:700}
 .find{width:100%;background:#fff;border:1.5px solid #A9C0BB;border-radius:11px;padding:12px 14px;font-size:17px;margin-bottom:12px}
@@ -141,7 +141,7 @@ function bioOffer(){
 }
 function pinAsk(note='',auto=true){
   const go=async()=>{const c=await bio.open();if(data)return;if(c)enter(c,true);else pinAsk('لم يتم التحقق. أدخل رقمك السريع',false)}, hb=bio.has();
-  keypad(esc(NAME),note||'أدخل رقمك السريع',['الدخول بالرمز السري',()=>{store.clear();login()}],async p=>{const c=await openPin(p);if(c)return enter(c,true);const v=store.get();if(!v)return login('أُلغي الرقم السريع بعد 5 محاولات. ادخل برمزك السري.');pinAsk(`الرقم غير صحيح. بقي ${5-v.n} محاولات`,false)},hb?go:null);
+  keypad(esc(NAME),note||'أدخل رقمك السريع',['نسيت الرقم؟ ادخل برمزك السري',()=>{store.clear();login()}],async p=>{const c=await openPin(p);if(c)return enter(c,true);const v=store.get();if(!v)return login('أُلغي الرقم السريع بعد 5 محاولات. ادخل برمزك السري.');pinAsk(`الرقم غير صحيح. بقي ${5-v.n} محاولات`,false)},hb?go:null);
   if(hb&&auto&&window.Android) go();
 }
 
@@ -193,7 +193,7 @@ function aHome(d){const s=d.summary,pc=s.lent?s.repaid/s.lent*100:0,n=d.members.
   const tile=(t,k,a,b)=>`<button data-go="${t}">${I[k]}<b>${a}</b><small>${b}</small></button>`;
   return `<section class="book"><div><small>الموجود في الحساب</small><strong>${f(s.cash)}</strong></div><div class="owe"><small>المتبقي على الأعضاء</small><strong>${f(s.left)}</strong></div></section>
   <div class="bar"><div><b>سداد القروض</b><b>${pc.toFixed(1)}%</b></div><p><i style="width:${pc}%"></i></p><small>${f(s.repaid)} من ${f(s.lent)}</small></div>
-  <div class="tiles">${tile('1','ppl','الأعضاء',f(s.members)+' عضوًا')}${tile('2','late','المتأخرون',`${d.late.subs.length} عن الاشتراك`)}${tile('3','bag','المناديب',f(d.collectors.reduce((a,c)=>a+c.held,0))+' بأيديهم')}${tile('1L','loan','القروض',`على ${n} عضوًا`)}</div>${row('إجمالي المدخرات',f(s.saved))}`}
+  <div class="tiles">${tile('1','ppl','الأعضاء',f(s.members)+' عضوًا')}${tile('2','late','المتأخرون',`${d.late.subs.length} عن الاشتراك`)}${tile('3','bag','المناديب',f(d.collectors.reduce((a,c)=>a+c.held,0))+' بأيديهم')}${tile('1L','loan','القروض',`على ${n} عضوًا`)}</div>${row('إجمالي المدخرات',f(s.saved))}<div class="pair"><button class="btn line" data-set>إعدادات الدخول</button><button class="btn line red" data-out>تسجيل الخروج</button></div>`}
 function aList(d){return `<input class="find" type="search" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم" value="${esc(filter)}"><div class="seg">${[['all','الكل'],['loan','عليهم قروض'],['off','معلّق ومنسحب']].map(([k,t])=>`<button class="${pick===k?'on':''}" data-pick="${k}">${t}</button>`).join('')}</div><div id="ls">${aRows(d)}</div>`}
 const plain=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 function aRows(d){const q=plain(filter);const l=d.members.filter(m=>(!q||plain(m.name).includes(q))&&(pick==='all'||(pick==='loan'?m.left>0:!active(m))));
@@ -201,7 +201,7 @@ function aRows(d){const q=plain(filter);const l=d.members.filter(m=>(!q||plain(m
 function aLate(d){const rows=d.late[lateTab].map(r=>d.members.find(m=>m.row===r)).filter(Boolean),mn=MON[d.late.month-1]||'';
   const msg=m=>encodeURIComponent(`السلام عليكم ورحمة الله، الأخ/الأخت ${m.name}\nنذكّركم ب${lateTab==='subs'?'اشتراك':'قسط القرض عن'} شهر ${mn} في ${NAME}.${lateTab==='loans'?`\nالمتبقي من القرض: ${f(m.left)}`:''}\nجزاكم الله خيرًا.`);
   return `<div class="seg"><button class="${lateTab==='subs'?'on':''}" data-l="subs">الاشتراك (${d.late.subs.length})</button><button class="${lateTab==='loans'?'on':''}" data-l="loans">قسط القرض (${d.late.loans.length})</button></div>${rows.map(m=>`<div class="row"><div><b>${esc(m.name)}</b>${lateTab==='loans'?`<small>المتبقي ${f(m.left)}</small>`:''}</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${msg(m)}">${I.wa}تذكير</a></div>`).join('')||'<p class="empty">لا يوجد متأخرون هذا الشهر.</p>'}<p class="empty">القائمة حسب الشهر المختار في شيت «المتأخرون».</p>`}
-function aColl(d){return `<div class="big"><strong>${f(d.collectors.reduce((a,c)=>a+c.held,0))}</strong><span>مجموع ما بأيديهم</span></div>${d.collectors.map(c=>row(esc(c.name),f(c.held))).join('')||'<p class="empty">لا توجد مبالغ بيد المناديب.</p>'}<button class="btn line" data-set>إعدادات الدخول</button>`}
+function aColl(d){return `<div class="big"><strong>${f(d.collectors.reduce((a,c)=>a+c.held,0))}</strong><span>مجموع ما بأيديهم</span></div>${d.collectors.map(c=>row(esc(c.name),f(c.held))).join('')||'<p class="empty">لا توجد مبالغ بيد المناديب.</p>'}`}
 
 /* ---------- الرسم والتنقل ---------- */
 const MT=[['home','الرئيسية'],['loan','قرضي'],['cal','اشتراكاتي'],['me','حسابي']], AT=[['home','الملخص'],['ppl','الأعضاء'],['late','المتأخرون'],['bag','المناديب']];
