@@ -111,6 +111,7 @@ function login(err=''){
   <input id="c" dir="ltr" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" required>
   <p class="err" role="alert">${esc(err)}</p><button class="gold">دخول</button></form>
   ${DEMO?`<div class="demo"><p>نسخة تجربة ببيانات وهمية</p><button data-d="member">ادخل كعضو</button><button data-d="admin">ادخل كأمين الصندوق</button></div>`:`<p class="hint">نسيت الرمز؟ راسل أمين الصندوق</p>${/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone?'<p class="tip">للتثبيت على الآيفون: من Safari اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»، وافتحه من أيقونته قبل كتابة الرمز.</p>':''}`}</div>`;
+  if(store.get()&&canPin()){const b=document.createElement('button');b.className='link';b.textContent='رجوع إلى الرقم السريع';b.onclick=()=>pinAsk('',false);$('.login').append(b)}
   $('form').onsubmit=e=>{e.preventDefault();enter($('#c').value)};
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>enter(b.dataset.d));
 }
@@ -119,7 +120,7 @@ async function enter(v,fromPin){
   const r=await call({code});
   if(!r.ok){ if(fromPin&&r.error!=='code') return fail(r.error,()=>enter(v,true)); if(fromPin) store.clear(); return login(MSG[r.error]||MSG.server) }
   data=r;tab=0;sub=null;stack=[];
-  if(!fromPin&&canPin()&&!store.get()) return pinSet();
+  if(!fromPin){store.clear();if(canPin()) return pinSet()}
   draw();
 }
 function wait(){app.innerHTML=`<div class="login center">${mark.replace('mark','mark run')}<p role="status">جارٍ فتح الحساب…</p></div>`}
@@ -143,7 +144,7 @@ function bioOffer(){
 }
 function pinAsk(note='',auto=true){
   const go=async()=>{const c=await bio.open();if(data)return;if(c)enter(c,true);else pinAsk('لم يتم التحقق. أدخل رقمك السريع',false)}, hb=bio.has();
-  keypad(esc(NAME),note||'أدخل رقمك السريع',['نسيت الرقم؟ ادخل برمزك السري',()=>{store.clear();login()}],async p=>{const c=await openPin(p);if(c)return enter(c,true);const v=store.get();if(!v)return login('أُلغي الرقم السريع بعد 5 محاولات. ادخل برمزك السري.');pinAsk(`الرقم غير صحيح. بقي ${5-v.n} محاولات`,false)},hb?go:null);
+  keypad(esc(NAME),note||'أدخل رقمك السريع',['نسيت الرقم؟ ادخل برمزك السري',()=>login()],async p=>{const c=await openPin(p);if(c)return enter(c,true);const v=store.get();if(!v)return login('أُلغي الرقم السريع بعد 5 محاولات. ادخل برمزك السري.');pinAsk(`الرقم غير صحيح. بقي ${5-v.n} محاولات`,false)},hb?go:null);
   if(hb&&auto&&window.Android) go();
 }
 
@@ -195,7 +196,7 @@ function vMe(m,admin){const has=!!store.get();return `${row('الاسم',esc(m?m
   ${m?`<button class="btn" data-print>${I.pdf}كشف الحساب PDF</button>`:''}
   ${canPin()?`<button class="btn line" data-pin>${has?'إلغاء رقم الدخول السريع':'تفعيل رقم دخول سريع'}</button>`:''}
   ${bioOK&&store.get()?`<button class="btn line" data-bio>${bio.has()?'إلغاء الدخول بالبصمة أو الوجه':'تفعيل الدخول بالبصمة أو الوجه'}</button>`:''}
-  <button class="btn line red" data-out>تسجيل الخروج</button>${m?'<p class="empty">إذا لاحظت خطأ في الأرقام فراسل أمين الصندوق.</p>':''}`}
+  ${store.get()?'<button class="btn" data-lock>قفل التطبيق</button><button class="btn line red" data-forget>إزالة الحساب من هذا الجوال</button>':'<button class="btn line red" data-out>تسجيل الخروج</button>'}${m?'<p class="empty">إذا لاحظت خطأ في الأرقام فراسل أمين الصندوق.</p>':''}`}
 function sheet(m){const L=m.loan;return `<h1>${esc(NAME)}</h1><h2>كشف حساب ${esc(m.name)}، ${m.year}</h2><p>تاريخ الكشف: <bdi>${new Date().toLocaleDateString('en-GB')}</bdi></p>
   <table><tr><th>المدخرات</th><td>${f(m.saved)}</td></tr><tr><th>المتبقي من القرض</th><td>${f(L.left)}</td></tr><tr><th>رصيد العام الماضي</th><td>${f(m.lastYear)}</td></tr>${m.extra?`<tr><th>إيداعات إضافية</th><td>${f(m.extra)}</td></tr>`:''}<tr><th>إجمالي القروض في ${m.year}</th><td>${f(L.total)}</td></tr><tr><th>المسدّد في ${m.year}</th><td>${f(L.paidYear)}</td></tr></table>
   <table><tr><th>الشهر</th><th>الاشتراك</th><th>سداد القرض</th></tr>${MON.map((x,i)=>`<tr><td>${x}</td><td>${f(m.subs[i])}</td><td>${f(L.pays[i])}</td></tr>`).join('')}</table>`}
@@ -205,7 +206,7 @@ function aHome(d){const s=d.summary,pc=s.lent?s.repaid/s.lent*100:0,n=d.members.
   const tile=(t,k,a,b)=>`<button data-go="${t}">${I[k]}<b>${a}</b><small>${b}</small></button>`;
   return `<section class="book"><div><small>الموجود في الحساب</small><strong>${f(s.cash)}</strong></div><div class="owe"><small>المتبقي على الأعضاء</small><strong>${f(s.left)}</strong></div></section>
   <div class="bar"><div><b>سداد القروض</b><b>${pc.toFixed(1)}%</b></div><p><i style="width:${pc}%"></i></p><small>${f(s.repaid)} من ${f(s.lent)}</small></div>
-  <div class="tiles">${tile('1','ppl','الأعضاء',f(s.members)+' عضوًا')}${tile('2','late','المتأخرون',`${d.late.subs.length} عن الاشتراك`)}${tile('3','bag','المناديب',f(d.collectors.reduce((a,c)=>a+c.held,0))+' بأيديهم')}${tile('1L','loan','القروض',`على ${n} عضوًا`)}</div>${row('إجمالي المدخرات',f(s.saved))}<div class="pair"><button class="btn line" data-set>إعدادات الدخول</button><button class="btn line red" data-out>تسجيل الخروج</button></div>`}
+  <div class="tiles">${tile('1','ppl','الأعضاء',f(s.members)+' عضوًا')}${tile('2','late','المتأخرون',`${d.late.subs.length} عن الاشتراك`)}${tile('3','bag','المناديب',f(d.collectors.reduce((a,c)=>a+c.held,0))+' بأيديهم')}${tile('1L','loan','القروض',`على ${n} عضوًا`)}</div>${row('إجمالي المدخرات',f(s.saved))}<div class="pair"><button class="btn line" data-set>إعدادات الدخول</button>${store.get()?'<button class="btn" data-lock>قفل التطبيق</button>':'<button class="btn line red" data-out>تسجيل الخروج</button>'}</div>`}
 function aList(d){return `<input class="find" type="search" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم" value="${esc(filter)}"><div class="seg">${[['all','الكل'],['loan','عليهم قروض'],['off','معلّق ومنسحب']].map(([k,t])=>`<button class="${pick===k?'on':''}" data-pick="${k}">${t}</button>`).join('')}</div><div id="ls">${aRows(d)}</div>`}
 const plain=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 function aRows(d){const q=plain(filter);const l=d.members.filter(m=>(!q||plain(m.name).includes(q))&&(pick==='all'||(pick==='loan'?m.left>0:!active(m))));
@@ -242,10 +243,17 @@ app.addEventListener('click',async e=>{
   else if('print' in d){window.Android?Android.print('كشف حساب'):window.print()}
   else if('pin' in d){if(store.get()){store.clear();draw();toast('أُلغي رقم الدخول السريع')}else pinSet()}
   else if('bio' in d){if(bio.has()){bio.clear();draw();toast('أُلغي الدخول بالبصمة أو الوجه')}else{b.disabled=true;const ok=await bio.save(code);if(!data)return;draw();toast(ok?'فُعّل الدخول بالبصمة أو الوجه':'لم يتم التفعيل. جوالك قد لا يدعمه، أو أُلغي الطلب.')}}
+  else if('lock' in d) lock();
+  else if('forget' in d) forget();
   else if('out' in d){store.clear();login()}
 });
 app.addEventListener('input',e=>{if(e.target.matches('.amt'))e.target.nextElementSibling.innerHTML=calcOut(e.target.value,+e.target.dataset.max,+e.target.dataset.left);
   else if(e.target.matches('.find')){filter=e.target.value;$('#ls').innerHTML=aRows(data)}});
+function lock(){data=null;code='';sub=null;stack=[];$('#print').innerHTML='';pinAsk('',false)}
+function forget(){
+  app.innerHTML=`<div class="login center"><h2>إزالة الحساب من هذا الجوال؟</h2><p>سيُمسح رقمك السريع والبصمة من هذا الجوال، وتحتاج رمزك السري الطويل للدخول مرة أخرى. حسابك في الصندوق لا يتأثر.</p><button class="gold">رجوع</button><button class="link">نعم، أزل الحساب</button></div>`;
+  $('.gold').onclick=draw; $('.link').onclick=()=>{store.clear();$('#print').innerHTML='';login()};
+}
 function toast(t){const o=$('#toast');o.textContent=t;o.className='show';clearTimeout(o.t);o.t=setTimeout(()=>o.className='',3500)}
 function open_(x){stack.push(x);sub=x;draw();$('main').scrollTop=0}
 function back(){if(data&&sub){stack.pop();sub=stack[stack.length-1]||null;draw();return true}if(data&&tab&&$('nav')){tab=0;draw();return true}return false}
