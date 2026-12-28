@@ -44,7 +44,8 @@ nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}nav button{flex:1;te
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{html,body{overflow:visible;height:auto;background:#fff}#app,#toast{display:none!important}#print{display:block;color:#000;font-size:13pt}#print h1{font:700 22pt E}#print h2{font:700 16pt E;margin:4pt 0}#print table{width:100%;border-collapse:collapse;margin-top:14pt}#print th,#print td{border:1px solid #888;padding:5pt 8pt;text-align:right}@page{size:A4;margin:16mm}}
 
-.login h1{font-size:clamp(28px,8.6vw,38px);line-height:1.4;text-wrap:balance}</style></head><body><div id="app"></div><div id="print"></div><div id="toast" role="status"></div><script>const API="https://script.google.com/macros/s/AKfycbx5z7WWo2NTBokwBTqaGEZnmB9J7CDAnm__cGXpqOyaINNt8CggBY1kTjRzxpK6nKDb/exec",NAME="صندوق القرض الحسن";
+.login h1{font-size:clamp(28px,8.6vw,38px);line-height:1.4;text-wrap:balance}
+.held.in{margin-top:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}.held.in strong{font-size:28px}.held.in small{font-size:16px}</style></head><body><div id="app"></div><div id="print"></div><div id="toast" role="status"></div><script>const API="https://script.google.com/macros/s/AKfycbx5z7WWo2NTBokwBTqaGEZnmB9J7CDAnm__cGXpqOyaINNt8CggBY1kTjRzxpK6nKDb/exec",NAME="صندوق القرض الحسن";
 'use strict';
 const $=s=>document.querySelector(s), app=$('#app');
 const MON='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ');
@@ -163,7 +164,7 @@ function vHome(m,other){
   for(let i=11;i>=0&&mv.length<6;i--){if(L.pays[i])mv.push(row('سداد من القرض',f(L.pays[i]),MON[i],'ok'));if(m.subs[i])mv.push(row('اشتراك شهري',f(m.subs[i]),MON[i],'ok'))}
   const st=(t,v)=>`<div class="due ${v?'done':''}"><div><b>${t} ${MON[mi]}</b><small>${v?'سُجّل في الصندوق':'لم يُسجّل بعد'}</small></div>${v?`<strong>${f(v)}</strong>`:''}</div>`;
   return `${m.status?`<p class="status">حالة العضوية: ${esc(m.status)}</p>`:''}<section class="book"><div><small>${other?'ما له':'ما لك'}</small><strong>${f(m.saved)}</strong><em>${other?'المدخرات في الصندوق':'مدخراتك في الصندوق'}</em></div><div class="owe ${L.left>0?'':'zero'}"><small>${other?'ما عليه':'ما عليك'}</small><strong>${f(L.left)}</strong><em>${L.left>0?(other?'المتبقي من القرض':'المتبقي من قرضك'):'لا يوجد قرض'}</em></div></section>
-  ${m.collector===undefined&&m.held>0?row('المبلغ الذي بيدك للصندوق',f(m.held)):''}
+  ${other&&data.role==='admin'&&m.collector?`<div class="held in"><small>بيده الآن للصندوق (مندوب)</small><strong>${f(m.held)}</strong></div>`:''}
   ${active(m)?st('اشتراك',m.subs[mi])+(L.left>0||L.pays[mi]?st('قسط',L.pays[mi]):''):''}
   ${m.owed&&m.owed.length?`<div class="due"><div><b>اشتراكات متأخرة (${mw(m.owed.length)})</b><small>${m.owed.map(i=>MON[i]).join('، ')}</small></div></div>`:''}${fam(m)}
   <h3>آخر الحركات</h3>${mv.slice(0,6).join('')||`<p class="empty">لا توجد حركات مسجّلة في ${m.year}.</p>`}`;
