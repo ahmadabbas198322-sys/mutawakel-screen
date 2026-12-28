@@ -28,7 +28,7 @@ nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}nav button{flex:1;te
 .row{width:100%;text-align:right;gap:12px}.row strong{white-space:nowrap}.tap{min-height:60px}.busy{opacity:.45}.two{display:flex;flex-direction:column;gap:2px;font-size:14px;white-space:nowrap}.two i{font-style:normal;display:flex;justify-content:space-between;gap:9px}.two b{font-size:15.5px}.bad{color:#A2431F}
 .empty{color:#4A6663;padding:14px 2px;font-size:15px;line-height:1.7}.big0{font-size:20px}.status{background:#F6E3B4;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:700}
 .months .late{background:#F6E3B4;border-color:#E3B341}.months .fut,.months .none{background:#E9F0EE;border-color:#CFDCD9;color:#5B7572}
-.btn{width:100%;align-items:center;min-height:52px}.btn.line{background:none;border:1.5px solid #0E4F4D;color:#0E4F4D}.held{background:#0E4F4D;color:#fff;border-radius:14px;padding:22px 20px}.held small{font-size:17px;color:#D3E5E1}.held strong{display:block;font:800 48px/1.25 T;color:#E3B341}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn.red{border-color:#A2431F;color:#A2431F}
+.btn{width:100%;align-items:center;min-height:52px}.btn.line{background:none;border:1.5px solid #0E4F4D;color:#0E4F4D}.fam{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:2px solid #0E4F4D;border-radius:14px;padding:13px 14px;margin-top:14px}.fam>svg{width:32px;color:#0E4F4D;flex:none}.fam div{flex:1}.fam b{display:block;font-size:17px}.fam small{font-size:14px;color:#4A6663}.fam i svg{width:20px;transform:scaleX(-1);display:block}.due+.due{margin-top:8px}.due small{display:block;line-height:1.6}.amt{margin-top:12px}.held{background:#0E4F4D;color:#fff;border-radius:14px;padding:22px 20px}.held small{font-size:17px;color:#D3E5E1}.held strong{display:block;font:800 48px/1.25 T;color:#E3B341}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn.red{border-color:#A2431F;color:#A2431F}
 .tiles{margin-bottom:10px}.tiles button{background:#fff;border-radius:14px;padding:15px;text-align:right}.tiles svg{width:30px;color:#0E4F4D}
 .seg button{flex:1;text-align:center;padding:9px 4px;font-size:15px;border-radius:8px;min-height:42px}.seg .on{background:#fff;font-weight:700}
 .find{width:100%;background:#fff;border:1.5px solid #A9C0BB;border-radius:11px;padding:12px 14px;font-size:17px;margin-bottom:12px}
@@ -52,7 +52,7 @@ const ic=p=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="cur
 const I={home:ic('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),loan:ic('<path d="M4 7h16v11H4zM4 11h16M8 15h3"/>'),cal:ic('<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/>'),me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'),ppl:ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 010 6.500M18 14.500c2 .8 3.200 2.500 3.600 5.500"/>'),bag:ic('<path d="M5 8h14l1 12H4zM9 8a3 3 0 016 0"/>'),late:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),wa:ic('<path d="M4 20l1.300-4A8 8 0 118.500 19z"/>'),pdf:ic('<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>'),re:ic('<path d="M19 12a7 7 0 11-2-5l2 2M19 4v5h-5"/>'),bio:ic('<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9.500v1M15 9.500v1M12 9.500v3.500h-1M9 15.500c2 1.300 4 1.300 6 0"/>'),back:ic('<path d="M9 5l7 7-7 7"/>'),del:ic('<path d="M9 6h12v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5"/>')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:3});
-let code='',data=null,tab=0,sub=null,lateTab='subs',filter='',pick='all';
+let code='',data=null,tab=0,sub=null,stack=[],lateTab='subs',filter='',pick='all';
 
 /* ---------- الاتصال ---------- */
 async function call(body){
@@ -103,7 +103,7 @@ const canPin=()=>!!(window.crypto&&crypto.subtle);
 /* ---------- شاشات الدخول ---------- */
 const mark='<div class="mark" aria-hidden="true">'+'<i></i>'.repeat(9)+'</div>';
 function login(err=''){
-  data=null;code='';sub=null;
+  data=null;code='';sub=null;stack=[];
   app.innerHTML=`<div class="login">${mark}<h1>${esc(NAME)}</h1>
   <form><label for="c">أدخل رمزك السري لعرض حسابك</label>
   <input id="c" dir="ltr" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" required>
@@ -116,7 +116,7 @@ async function enter(v,fromPin){
   code=v.replace(/\s+/g,''); wait();
   const r=await call({code});
   if(!r.ok){ if(fromPin&&r.error!=='code') return fail(r.error,()=>enter(v,true)); if(fromPin) store.clear(); return login(MSG[r.error]||MSG.server) }
-  data=r;tab=0;sub=null;
+  data=r;tab=0;sub=null;stack=[];
   if(!fromPin&&canPin()&&!store.get()) return pinSet();
   draw();
 }
@@ -153,32 +153,41 @@ const active=m=>!/منسحب|معل/.test(m.status);
 const T=['مرحّل من العام الماضي','قرض جديد','قرض جديد آخر'];
 
 /* ---------- شاشات العضو ---------- */
-function vHome(m){
+const ppl=n=>n===2?'فردان':n<=10?n+' أفراد':n+' فردًا', mw=n=>n===1?'شهر':n===2?'شهرين':n<=10?n+' أشهر':n+' شهرًا';
+const fam=m=>m.family?`<button class="fam" data-fam>${I.ppl}<div><b>${data.role==='admin'?'الأسرة':'أسرتي'} (${ppl(m.family.members.length)})</b><small>المدخرات ${f(m.family.saved)}، والديون ${f(m.family.left)}</small></div><i>${I.back}</i></button>`:'';
+function vFam(F){const mine=data.member?data.member.row:0;return `<section class="book"><div><small>مدخرات الأسرة</small><strong>${f(F.saved)}</strong><em>${ppl(F.members.length)}</em></div><div class="owe ${F.left>0?'':'zero'}"><small>ديون الأسرة</small><strong>${f(F.left)}</strong><em>المتبقي من القروض</em></div></section>
+  ${row('عليهم اشتراكات متأخرة',F.late?`${F.late} من ${F.members.length}`:'لا أحد','',F.late?'bad':'ok')}${row('متأخرون في سداد القرض',F.behind?`${F.behind} من ${F.members.length}`:'لا أحد','',F.behind?'bad':'ok')}<h3>أفراد الأسرة</h3>${F.members.map(x=>`<button class="row tap" ${x.row===mine?'data-self':`data-m="${x.row}"`}><div><b>${esc(x.name)}</b><small>${x.self?'رب الأسرة':esc(x.status)}</small></div><span class="two"><i>له <b class="ok">${f(x.saved)}</b></i><i>عليه <b class="${x.left>0?'bad':''}">${f(x.left)}</b></i></span></button>`).join('')}`}
+function vHome(m,other){
   const L=m.loan,mi=m.month-1,mv=[];
   for(let i=11;i>=0&&mv.length<6;i--){if(L.pays[i])mv.push(row('سداد من القرض',f(L.pays[i]),MON[i],'ok'));if(m.subs[i])mv.push(row('اشتراك شهري',f(m.subs[i]),MON[i],'ok'))}
   const st=(t,v)=>`<div class="due ${v?'done':''}"><div><b>${t} ${MON[mi]}</b><small>${v?'سُجّل في الصندوق':'لم يُسجّل بعد'}</small></div>${v?`<strong>${f(v)}</strong>`:''}</div>`;
-  return `${m.status?`<p class="status">حالة العضوية: ${esc(m.status)}</p>`:''}<section class="book"><div><small>ما لك</small><strong>${f(m.saved)}</strong><em>مدخراتك في الصندوق</em></div><div class="owe ${L.left>0?'':'zero'}"><small>ما عليك</small><strong>${f(L.left)}</strong><em>${L.left>0?'المتبقي من قرضك':'لا يوجد قرض عليك'}</em></div></section>
+  return `${m.status?`<p class="status">حالة العضوية: ${esc(m.status)}</p>`:''}<section class="book"><div><small>${other?'ما له':'ما لك'}</small><strong>${f(m.saved)}</strong><em>${other?'المدخرات في الصندوق':'مدخراتك في الصندوق'}</em></div><div class="owe ${L.left>0?'':'zero'}"><small>${other?'ما عليه':'ما عليك'}</small><strong>${f(L.left)}</strong><em>${L.left>0?(other?'المتبقي من القرض':'المتبقي من قرضك'):'لا يوجد قرض'}</em></div></section>
   ${m.collector===undefined&&m.held>0?row('المبلغ الذي بيدك للصندوق',f(m.held)):''}
   ${active(m)?st('اشتراك',m.subs[mi])+(L.left>0||L.pays[mi]?st('قسط',L.pays[mi]):''):''}
+  ${m.owed&&m.owed.length?`<div class="due"><div><b>اشتراكات متأخرة (${mw(m.owed.length)})</b><small>${m.owed.map(i=>MON[i]).join('، ')}</small></div></div>`:''}${fam(m)}
   <h3>آخر الحركات</h3>${mv.slice(0,6).join('')||`<p class="empty">لا توجد حركات مسجّلة في ${m.year}.</p>`}`;
 }
 function vLoan(m){
   const L=m.loan;
-  const parts=[L.carried,L.second,L.third].map((v,i)=>v?row(T[i],f(v)):'').join('');
-  const pays=`<h3>ما سددته في ${m.year}</h3>${months(L.pays,m.month,true)}`;
-  if(!(L.left>0)) return `<p class="empty big0">لا يوجد عليك قرض قائم.</p>${L.total>0?parts+row('سددته في '+m.year,f(L.paidYear),'','ok')+pays:''}`;
+  const P=L.plan, parts=[L.carried,L.second,L.third].map((v,i)=>v?row(T[i],f(v)):'').join('');
+  const pays=`<h3>السداد في ${m.year}</h3>${months(L.pays,m.month,true)}`;
+  if(!(L.left>0)) return `<p class="empty big0">لا يوجد قرض قائم.</p>${L.total>0?parts+row('المسدّد في '+m.year,f(L.paidYear),'','ok')+pays:''}${calc(m)}`;
   const base=L.base||L.total, paid=base-L.left; let mid;
-  if(L.base){
+  if(P){
     const n=L.months, done=Math.min(n,Math.floor(paid/(base/n)+1e-6));
-    mid=`<h3>ما سددته يعادل ${done} من ${n} قسطًا</h3><div class="g24">${Array.from({length:n},(_,i)=>`<i class="${i<done?'p':i===done?'n':''}">${i+1}</i>`).join('')}</div>
-    <div class="key"><span><i class="p"></i>مسدّد</span><span><i class="n"></i>القسط القادم</span><span><i></i>متبقٍ</span></div>${row('القسط الشهري على '+n+' شهرًا',f(Math.ceil(base/n)),'تقريبًا')}`;
+    mid=`<h3>المسدّد يعادل ${done} من ${n} قسطًا</h3><div class="g24">${Array.from({length:n},(_,i)=>`<i class="${i<done?'p':i===done?'n':''}">${i+1}</i>`).join('')}</div>
+    <div class="key"><span><i class="p"></i>مسدّد</span><span><i class="n"></i>القسط القادم</span><span><i></i>متبقٍ</span></div>${row('القسط الشهري على '+n+' شهرًا',f(P.monthly),'تقريبًا')}${P.status==='paused'?'':row('حالة السداد حتى '+MON[m.lateMonth-1],{ahead:'متقدم ',behind:'متأخر ',ontrack:'على الموعد'}[P.status]+(P.status==='ontrack'?'':mw(P.months)),'',P.status==='behind'?'bad':'ok')}`;
   } else { const pc=base?Math.round(paid/base*100):0; mid=`<div class="bar"><div><b>نسبة السداد</b><b>${pc}%</b></div><p><i style="width:${pc}%"></i></p></div>`; }
   return `<div class="big"><strong>${f(L.left)}</strong><span>متبقٍ من أصل ${f(base)}</span></div>${mid}
-  ${row('إجمالي ما سددته',f(paid),'','ok')}${L.start?row('بداية القرض',esc(L.start)):''}${L.end?row('نهاية القرض',esc(L.end)):''}
-  ${parts&&!L.base?'<h3>تفصيل القرض</h3>'+parts:''}${pays}`;
+  ${row('إجمالي المسدّد',f(paid),'','ok')}${L.start?row('بداية القرض',esc(L.start)):''}${L.end?row('نهاية القرض',esc(L.end)):''}
+  ${parts?`<h3>تفصيل القرض</h3>${parts}${L.oldDone?'<p class="empty">المرحّل من العام الماضي مسدّد كله، والمتبقي من القرض الجديد.</p>':''}`:''}${pays}${calc(m)}`;
 }
-function months(a,cur,loan,from=0){return `<div class="months">${a.map((v,i)=>`<div class="${v?'':i+1>cur?'fut':loan||i<from?'none':'late'}"><span>${MON[i]}</span><b>${v?f(v):i+1>cur||loan||i<from?'—':'لم يُسجّل'}</b></div>`).join('')}</div>`}
-function vSubs(m){const s=m.subs.reduce((a,b)=>a+b,0);return `<div class="big"><strong>${f(s)}</strong><span>مجموع اشتراكاتك في ${m.year}</span></div>${months(m.subs,m.month,!active(m),m.lastYear?0:Math.max(0,m.subs.findIndex(x=>x)))}${row('رصيد العام الماضي',f(m.lastYear))}${m.extra?row('إيداعات إضافية',f(m.extra)):''}${row('مجموع مدخراتك',f(m.saved),'','ok')}<button class="btn" data-print>${I.pdf}كشف الحساب PDF</button>`}
+function limit(m){const by=Math.max(0,(m.saved-(m.deposits||0))*m.ratio);return m.cap>0?Math.min(by,m.cap):by}
+const ratioW=r=>r===1?'بقدر المدخرات':r===1.5?'مرة ونصف المدخرات':r===2?'ضعف المدخرات':f(r)+' أضعاف المدخرات';
+function calc(m){if(!m.ratio)return '';const mx=Math.floor(limit(m));return `<h3>حاسبة القرض</h3>${row('أقصى مبلغ مسموح',f(mx),ratioW(m.ratio)+(m.cap?'، والسقف الأعلى '+f(m.cap):''))}<input class="find amt" inputmode="numeric" placeholder="اكتب مبلغ القرض" aria-label="مبلغ القرض" data-max="${mx}" data-left="${m.loan.left}"><div class="res" aria-live="polite"></div>`}
+function calcOut(v,mx,left){const n=Number(v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,''));if(!n)return '';if(n>mx)return `<p class="empty bad">المبلغ أكبر من المسموح. أقصى مبلغ ${f(mx)}.</p>`;const d=new Date(),nm=i=>{const x=new Date(d.getFullYear(),d.getMonth()+i,1);return MON[x.getMonth()]+' '+x.getFullYear()};return row('القسط الشهري',f(Math.round(n/24*100)/100),'على 24 شهرًا','ok')+row('أول قسط',nm(1))+row('آخر قسط',nm(24))+`<p class="empty">${left>0?`يوجد متبقٍ ${f(left)} من قرض حالي. `:''}الموافقة النهائية عند أمين الصندوق.</p>`}
+function months(a,cur,loan,from=0,owed){return `<div class="months">${a.map((v,i)=>`<div class="${v?'':i+1>cur?'fut':loan||i<from||(owed&&!owed.includes(i)&&i+1!==cur)?'none':'late'}"><span>${MON[i]}</span><b>${v?f(v):i+1>cur||loan||i<from||(owed&&!owed.includes(i)&&i+1!==cur)?'—':'لم يُسجّل'}</b></div>`).join('')}</div>`}
+function vSubs(m){const s=m.subs.reduce((a,b)=>a+b,0);return `<div class="big"><strong>${f(s)}</strong><span>مجموع الاشتراكات في ${m.year}</span></div>${months(m.subs,m.month,!active(m),m.lastYear?0:Math.max(0,m.subs.findIndex(x=>x)),m.owed)}${row('رصيد العام الماضي',f(m.lastYear))}${m.extra?row('إيداعات إضافية',f(m.extra)):''}${row('مجموع المدخرات',f(m.saved),'','ok')}<button class="btn" data-print>${I.pdf}كشف الحساب PDF</button>`}
 function vHeld(m){return `<div class="held"><small>بيدك الآن للصندوق</small><strong>${f(m.held)}</strong></div><p class="empty">${m.held>0?'هذا ما جمعته من الأعضاء ولم يُسجّل تسليمه بعد.':'لا يوجد بيدك مبلغ للصندوق.'} إذا كان المبلغ غير صحيح فراسل أمين الصندوق.</p>`}
 function vMe(m,admin){const has=!!store.get();return `${row('الاسم',esc(m?m.name:'أمين الصندوق'))}${m&&m.status?row('الحالة',esc(m.status)):''}
   ${m?`<button class="btn" data-print>${I.pdf}كشف الحساب PDF</button>`:''}
@@ -186,7 +195,7 @@ function vMe(m,admin){const has=!!store.get();return `${row('الاسم',esc(m?m
   ${bioOK&&store.get()?`<button class="btn line" data-bio>${bio.has()?'إلغاء الدخول بالبصمة أو الوجه':'تفعيل الدخول بالبصمة أو الوجه'}</button>`:''}
   <button class="btn line red" data-out>تسجيل الخروج</button>${m?'<p class="empty">إذا لاحظت خطأ في الأرقام فراسل أمين الصندوق.</p>':''}`}
 function sheet(m){const L=m.loan;return `<h1>${esc(NAME)}</h1><h2>كشف حساب ${esc(m.name)}، ${m.year}</h2><p>تاريخ الكشف: <bdi>${new Date().toLocaleDateString('en-GB')}</bdi></p>
-  <table><tr><th>ما لك (المدخرات)</th><td>${f(m.saved)}</td></tr><tr><th>ما عليك (المتبقي من القرض)</th><td>${f(L.left)}</td></tr><tr><th>رصيد العام الماضي</th><td>${f(m.lastYear)}</td></tr>${m.extra?`<tr><th>إيداعات إضافية</th><td>${f(m.extra)}</td></tr>`:''}<tr><th>إجمالي القروض في ${m.year}</th><td>${f(L.total)}</td></tr><tr><th>المسدّد في ${m.year}</th><td>${f(L.paidYear)}</td></tr></table>
+  <table><tr><th>المدخرات</th><td>${f(m.saved)}</td></tr><tr><th>المتبقي من القرض</th><td>${f(L.left)}</td></tr><tr><th>رصيد العام الماضي</th><td>${f(m.lastYear)}</td></tr>${m.extra?`<tr><th>إيداعات إضافية</th><td>${f(m.extra)}</td></tr>`:''}<tr><th>إجمالي القروض في ${m.year}</th><td>${f(L.total)}</td></tr><tr><th>المسدّد في ${m.year}</th><td>${f(L.paidYear)}</td></tr></table>
   <table><tr><th>الشهر</th><th>الاشتراك</th><th>سداد القرض</th></tr>${MON.map((x,i)=>`<tr><td>${x}</td><td>${f(m.subs[i])}</td><td>${f(L.pays[i])}</td></tr>`).join('')}</table>`}
 
 /* ---------- شاشات أمين الصندوق ---------- */
@@ -208,10 +217,12 @@ function aColl(d){return `<div class="big"><strong>${f(d.collectors.reduce((a,c)
 const MT=[['home','الرئيسية'],['loan','قرضي'],['cal','اشتراكاتي'],['me','حسابي']], AT=[['home','الملخص'],['ppl','الأعضاء'],['late','المتأخرون'],['bag','المناديب']];
 function draw(){
   let h,m;
-  if(data.role==='member'){m=data.member;
+  if(sub==='set') h=head('إعدادات الدخول','',true,true)+'<main>'+vMe(null)+'</main>';
+  else if(sub&&sub.fam) h=head(data.role==='admin'?'أسرة '+esc(sub.fam.members[0].name):'أسرتي','',data.role==='admin',true)+'<main>'+vFam(sub.fam)+'</main>';
+  else if(sub){m=sub;h=head(esc(m.name),data.role==='admin'?'كشف عضو':'من أفراد الأسرة',data.role==='admin',true)+'<main>'+vHome(m,true)+`<h2 class="sec">القرض</h2>`+vLoan(m)+`<h2 class="sec">الاشتراكات</h2>`+vSubs(m)+'</main>';}
+  else if(data.role==='member'){m=data.member;
     h=[()=>head(esc(m.name),'السلام عليكم')+'<main>'+vHome(m),()=>head('قرضي')+'<main>'+vLoan(m),()=>head('اشتراكاتي '+m.year)+'<main>'+vSubs(m),...(m.collector?[()=>head('عهدتي')+'<main>'+vHeld(m)]:[]),()=>head('حسابي')+'<main>'+vMe(m)][tab]()+'</main>'+nav(m.collector?[...MT.slice(0,3),['bag','عهدتي'],MT[3]]:MT);
-  } else if(sub==='set') h=head('إعدادات الدخول','',true,true)+'<main>'+vMe(null)+'</main>';
-  else if(sub){m=sub;h=head(esc(m.name),'كشف عضو',true,true)+'<main>'+vHome(m)+`<h2 class="sec">القرض</h2>`+vLoan(m)+`<h2 class="sec">الاشتراكات</h2>`+vSubs(m)+'</main>';}
+  }
   else h=[()=>head('ملخص '+MON[data.month-1],'أمين الصندوق',true)+'<main>'+aHome(data),()=>head('الأعضاء','',true)+'<main>'+aList(data),()=>head('المتأخرون في '+(MON[data.late.month-1]||''),'',true)+'<main>'+aLate(data),()=>head('المناديب','',true)+'<main>'+aColl(data)][tab]()+'</main>'+nav(AT);
   app.innerHTML=(DEMO?'<div class="trial">نسخة تجربة ببيانات وهمية</div>':'')+h;
   $('#print').innerHTML=m?sheet(m):'';
@@ -221,26 +232,30 @@ app.addEventListener('click',async e=>{
   if(d.t!==undefined){tab=+d.t;draw()}
   else if(d.go){tab=+d.go[0];pick=d.go[1]?'loan':'all';filter='';draw()}
   else if(d.pick){pick=d.pick;draw()} else if(d.l){lateTab=d.l;draw()}
-  else if('set' in d){sub='set';draw()} else if('back' in d) back();
+  else if('set' in d) open_('set');
+  else if('fam' in d) open_({fam:(sub||data.member).family});
+  else if('self' in d){stack=[];sub=null;tab=0;draw()} else if('back' in d) back();
   else if('re' in d){b.classList.add('spin');b.disabled=true;const r=await call({code});if(r.ok){data=r;draw()}else{b.classList.remove('spin');b.disabled=false;toast(MSG[r.error]||MSG.server)}}
-  else if(d.m){b.disabled=true;b.classList.add('busy');const r=await call({code,row:+d.m});if(r.ok){sub=r.member;draw();$('main').scrollTop=0}else{b.disabled=false;b.classList.remove('busy');toast(MSG[r.error]||MSG.server)}}
+  else if(d.m){b.disabled=true;b.classList.add('busy');const r=await call({code,row:+d.m});if(r.ok) open_(r.member);else{b.disabled=false;b.classList.remove('busy');toast(MSG[r.error]||MSG.server)}}
   else if('print' in d){window.Android?Android.print('كشف حساب'):window.print()}
   else if('pin' in d){if(store.get()){store.clear();draw();toast('أُلغي رقم الدخول السريع')}else pinSet()}
   else if('bio' in d){if(bio.has()){bio.clear();draw();toast('أُلغي الدخول بالبصمة أو الوجه')}else{b.disabled=true;const ok=await bio.save(code);if(!data)return;draw();toast(ok?'فُعّل الدخول بالبصمة أو الوجه':'لم يتم التفعيل. جوالك قد لا يدعمه، أو أُلغي الطلب.')}}
   else if('out' in d){store.clear();login()}
 });
-app.addEventListener('input',e=>{if(e.target.matches('.find')){filter=e.target.value;$('#ls').innerHTML=aRows(data)}});
+app.addEventListener('input',e=>{if(e.target.matches('.amt'))e.target.nextElementSibling.innerHTML=calcOut(e.target.value,+e.target.dataset.max,+e.target.dataset.left);
+  else if(e.target.matches('.find')){filter=e.target.value;$('#ls').innerHTML=aRows(data)}});
 function toast(t){const o=$('#toast');o.textContent=t;o.className='show';clearTimeout(o.t);o.t=setTimeout(()=>o.className='',3500)}
-function back(){if(data&&sub){sub=null;draw();return true}if(data&&tab&&$('nav')){tab=0;draw();return true}return false}
+function open_(x){stack.push(x);sub=x;draw();$('main').scrollTop=0}
+function back(){if(data&&sub){stack.pop();sub=stack[stack.length-1]||null;draw();return true}if(data&&tab&&$('nav')){tab=0;draw();return true}return false}
 window.appBack=back;
 /* قفل التطبيق إذا بقي في الخلفية أكثر من دقيقتين */
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(data&&store.get()&&Date.now()-hid>120000){data=null;code='';$('#print').innerHTML='';pinAsk()}});
 
 function demo(b){
-  const M={row:9,name:'محمد سالم',status:'',year:2026,month:12,lastYear:900,subs:[10,10,10,10,10,10,10,10,10,10,20,0],extra:0,saved:1020,held:350,collector:true,loan:{carried:0,second:2400,third:0,total:2400,paidYear:1100,left:900,pays:[100,100,100,100,100,100,100,100,100,100,100,0],base:2400,months:24,start:'سبتمبر 2025',end:'أغسطس 2027'}};
+  const M={row:9,name:'محمد سالم',status:'',year:2026,month:12,lastYear:900,subs:[10,10,10,10,10,10,10,10,10,10,20,0],extra:0,saved:1020,held:350,collector:true,deposits:0,cap:3500,ratio:1.5,owed:[],lateMonth:11,family:{saved:2450,left:1500,late:1,behind:0,members:[{row:9,name:'محمد سالم',status:'',self:true,saved:1020,left:900},{row:10,name:'سعاد علي',status:'',saved:830,left:600},{row:11,name:'سالم محمد',status:'',saved:600,left:0}]},loan:{carried:0,second:2400,third:0,total:2400,paidYear:1100,left:900,pays:[100,100,100,100,100,100,100,100,100,100,100,0],base:2400,months:24,plan:{term:24,monthly:100,status:'ontrack',months:1},start:'سبتمبر 2025',end:'أغسطس 2027'}};
   const N=['محمد سالم','سعيد ناصر','خالد يوسف','ياسر حمد','عمر فهد','طارق علي','حسن إبراهيم','ماجد راشد'];
   const ms=N.map((n,i)=>({row:9+i,name:n,status:i===7?'معلق':'',saved:1020+i*130,left:i%3===1?0:900+i*150}));
-  const r=b.code==='admin'?(b.row!==undefined?{ok:true,member:{...M,name:N[b.row-9],status:ms[b.row-9].status,saved:ms[b.row-9].saved,lastYear:ms[b.row-9].saved-120,loan:ms[b.row-9].left?{...M.loan,base:0,carried:500,second:ms[b.row-9].left+600,total:ms[b.row-9].left+1100,left:ms[b.row-9].left,start:'',end:''}:{...M.loan,carried:0,second:0,total:0,paidYear:0,left:0,base:0,pays:Array(12).fill(0)}}}:{ok:true,role:'admin',year:2026,month:12,summary:{members:8,saved:11800,lent:12000,repaid:4800,left:ms.reduce((a,m)=>a+m.left,0),cash:4600},members:ms,late:{month:12,subs:[10,11,12,13],loans:[11,14]},collectors:[{row:9,name:'محمد سالم',held:2400},{row:12,name:'ياسر حمد',held:900}]}):b.code==='member'?{ok:true,role:'member',member:M}:{ok:false,error:'code'};
+  const r=b.code==='admin'?(b.row!==undefined?{ok:true,member:{...M,family:null,name:N[b.row-9],status:ms[b.row-9].status,saved:ms[b.row-9].saved,lastYear:ms[b.row-9].saved-120,loan:ms[b.row-9].left?{...M.loan,base:0,plan:null,carried:500,second:ms[b.row-9].left+600,total:ms[b.row-9].left+1100,left:ms[b.row-9].left,start:'',end:''}:{...M.loan,carried:0,second:0,total:0,paidYear:0,left:0,base:0,pays:Array(12).fill(0)}}}:{ok:true,role:'admin',year:2026,month:12,summary:{members:8,saved:11800,lent:12000,repaid:4800,left:ms.reduce((a,m)=>a+m.left,0),cash:4600},members:ms,late:{month:12,subs:[10,11,12,13],loans:[11,14]},collectors:[{row:9,name:'محمد سالم',held:2400},{row:12,name:'ياسر حمد',held:900}]}):b.code==='member'?{ok:true,role:'member',member:b.row!==undefined?(x=>({...M,...x,family:null,collector:false,held:0,lastYear:x.saved-120,loan:{...M.loan,left:x.left}}))(M.family.members.find(x=>x.row===b.row)):M}:{ok:false,error:'code'};
   return new Promise(z=>setTimeout(()=>z(r),350));
 }
 let bioOK=false;bio.can().then(v=>bioOK=v);
