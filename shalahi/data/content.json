@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T20:38:39.264Z",
+ "updated": "2026-12-29T18:47:48.480Z",
  "playlists": [
   {
    "id": "PLIqc1M-FdGYc",
@@ -53,7 +53,7 @@
    "id": "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26",
    "title": "المجالس الفقهية",
    "type": "majlis",
-   "count": 3
+   "count": 0
   },
   {
    "id": "PLx2oJf9bWa-vPnt2pSHCPHp5haSZIw7u-",
@@ -3071,17 +3071,15 @@
    "seconds": 1393,
    "short": false,
    "published": "2025-03-21",
-   "type": "majlis",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "المجالس الفقهية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "DVQcmumgIqo",
@@ -3158,17 +3156,15 @@
    "seconds": 990,
    "short": false,
    "published": "2025-03-14",
-   "type": "majlis",
+   "type": "dars",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "المجالس الفقهية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "WSashDJxvho",
@@ -3261,17 +3257,15 @@
    "seconds": 555,
    "short": false,
    "published": "2025-03-07",
-   "type": "majlis",
+   "type": "khutba",
    "bab": "",
    "topics": [
     "الصيام ورمضان"
    ],
-   "series": "المجالس الفقهية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLx2oJf9bWa-uzV6_Ydc0ac2BJPrdWND26"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "ou8CXWm2nVQ",
