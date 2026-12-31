@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-30T07:53:19.137Z",
+ "updated": "2026-12-31T18:41:26.539Z",
  "playlists": [
+  {
+   "id": "PLTbQrw1AjmTQ",
+   "title": "مقاطع دعوية",
+   "type": "dars",
+   "count": 2
+  },
   {
    "id": "PLIqc1M-FdGYc",
    "title": "ملتقى الثبات في زمن الفتن",
@@ -69,6 +75,46 @@
   }
  ],
  "items": [
+  {
+   "id": "qoQtaH-aIJ0",
+   "src": "youtube",
+   "title": "احذر استدراج الشيطان",
+   "rawTitle": "احذر استدراج الشيطان",
+   "speaker": "",
+   "seconds": 0,
+   "short": true,
+   "published": "2026-12-31",
+   "type": "clip",
+   "bab": "",
+   "topics": [],
+   "series": "مقاطع دعوية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLTbQrw1AjmTQ"
+   ]
+  },
+  {
+   "id": "-KBwSbzcl9Q",
+   "src": "youtube",
+   "title": "اتهزأ بالدعاء",
+   "rawTitle": "اتهزأ بالدعاء . د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 0,
+   "short": true,
+   "published": "2026-12-31",
+   "type": "clip",
+   "bab": "",
+   "topics": [
+    "الدعاء"
+   ],
+   "series": "مقاطع دعوية",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLTbQrw1AjmTQ"
+   ]
+  },
   {
    "id": "yPCuMWOf-Y8",
    "src": "youtube",
