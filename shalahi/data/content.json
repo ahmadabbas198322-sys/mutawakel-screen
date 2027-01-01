@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-31T18:41:26.539Z",
+ "updated": "2027-01-01T22:42:38.822Z",
  "playlists": [
   {
    "id": "PLTbQrw1AjmTQ",
    "title": "مقاطع دعوية",
    "type": "dars",
-   "count": 2
+   "count": 0
   },
   {
    "id": "PLIqc1M-FdGYc",
@@ -87,12 +87,10 @@
    "type": "clip",
    "bab": "",
    "topics": [],
-   "series": "مقاطع دعوية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLTbQrw1AjmTQ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "-KBwSbzcl9Q",
@@ -108,12 +106,10 @@
    "topics": [
     "الدعاء"
    ],
-   "series": "مقاطع دعوية",
+   "series": "",
    "tagged": false,
-   "needsReview": false,
-   "playlists": [
-    "PLTbQrw1AjmTQ"
-   ]
+   "needsReview": true,
+   "playlists": []
   },
   {
    "id": "yPCuMWOf-Y8",
