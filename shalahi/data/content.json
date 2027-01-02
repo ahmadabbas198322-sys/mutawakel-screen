@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01T22:42:38.822Z",
+ "updated": "2027-01-02T03:26:22.663Z",
  "playlists": [
   {
    "id": "PLTbQrw1AjmTQ",
    "title": "مقاطع دعوية",
    "type": "dars",
-   "count": 0
+   "count": 2
   },
   {
    "id": "PLIqc1M-FdGYc",
@@ -71,10 +71,29 @@
    "id": "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT",
    "title": "خطب الجمعة",
    "type": "khutba",
-   "count": 35
+   "count": 36
   }
  ],
  "items": [
+  {
+   "id": "89ioX3kwgjE",
+   "src": "youtube",
+   "title": "المواساة شيمة الفضلاء",
+   "rawTitle": "المواساة شيمة الفضلاء فضيلة الشيخ د. علي الوسمي",
+   "speaker": "د. علي الوسمي",
+   "seconds": 596,
+   "short": false,
+   "published": "2027-01-02",
+   "type": "khutba",
+   "bab": "",
+   "topics": [],
+   "series": "",
+   "tagged": false,
+   "needsReview": false,
+   "playlists": [
+    "PLx2oJf9bWa-tZs7ZsF1rkRa6EmBdtrxkT"
+   ]
+  },
   {
    "id": "qoQtaH-aIJ0",
    "src": "youtube",
@@ -87,10 +106,12 @@
    "type": "clip",
    "bab": "",
    "topics": [],
-   "series": "",
+   "series": "مقاطع دعوية",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLTbQrw1AjmTQ"
+   ]
   },
   {
    "id": "-KBwSbzcl9Q",
@@ -106,10 +127,12 @@
    "topics": [
     "الدعاء"
    ],
-   "series": "",
+   "series": "مقاطع دعوية",
    "tagged": false,
-   "needsReview": true,
-   "playlists": []
+   "needsReview": false,
+   "playlists": [
+    "PLTbQrw1AjmTQ"
+   ]
   },
   {
    "id": "yPCuMWOf-Y8",
